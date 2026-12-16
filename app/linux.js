@@ -165,6 +165,28 @@ function hyprDisplay(displays, monitor) {
       ),
   );
   if (byBounds.length === 1) return byBounds[0];
+  // Under XWayland with display scaling (e.g. scaleFactor 2), Electron divides
+  // bounds into DIPs and leaves label empty while nativeOrigin + scaled bounds
+  // still match Hyprland's monitor rectangle.
+  const byNative = displays.filter(({ bounds, scaleFactor, nativeOrigin }) => {
+    if (!bounds || !Number.isFinite(scaleFactor) || scaleFactor <= 0)
+      return false;
+    const x = Number.isFinite(nativeOrigin?.x)
+      ? nativeOrigin.x
+      : Math.round(bounds.x * scaleFactor);
+    const y = Number.isFinite(nativeOrigin?.y)
+      ? nativeOrigin.y
+      : Math.round(bounds.y * scaleFactor);
+    const width = Math.round(bounds.width * scaleFactor);
+    const height = Math.round(bounds.height * scaleFactor);
+    return (
+      x === monitor.x &&
+      y === monitor.y &&
+      width === monitor.width &&
+      height === monitor.height
+    );
+  });
+  if (byNative.length === 1) return byNative[0];
   if (typeof monitor.name === "string" && monitor.name) {
     const suffix = "(" + monitor.name + ")";
     const byName = displays.filter(

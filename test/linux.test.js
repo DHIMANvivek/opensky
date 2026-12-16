@@ -184,6 +184,53 @@ test("match the selected Hyprland monitor to Electron displays by bounds or conn
     }),
     null,
   );
+  // XWayland with scaleFactor 2 reports halved DIP bounds and empty labels; match nativeOrigin + scaled size.
+  const scaled = [
+    {
+      id: 0,
+      label: "",
+      scaleFactor: 2,
+      nativeOrigin: { x: 0, y: 0 },
+      bounds: { x: 0, y: 0, width: 960, height: 540 },
+    },
+    {
+      id: 1,
+      label: "",
+      scaleFactor: 2,
+      nativeOrigin: { x: 1920, y: 0 },
+      bounds: { x: 960, y: 0, width: 960, height: 540 },
+    },
+  ];
+  assert.equal(
+    hyprDisplay(scaled, {
+      name: "DP-3",
+      x: 1920,
+      y: 0,
+      width: 1920,
+      height: 1080,
+    }),
+    scaled[1],
+  );
+  assert.equal(
+    hyprDisplay(scaled, {
+      name: "HDMI-A-1",
+      x: 0,
+      y: 0,
+      width: 1920,
+      height: 1080,
+    }),
+    scaled[0],
+  );
+  assert.equal(
+    hyprDisplay([scaled[0]], {
+      name: "DP-3",
+      x: 1920,
+      y: 0,
+      width: 1920,
+      height: 1080,
+    }),
+    null,
+  );
   // Recording source selection requires a single matching source for the pinned display.
   const sources = [{ display_id: "1" }, { display_id: "2" }];
   const dp3 = { name: "DP-3", x: 1920, y: 0, width: 1920, height: 1080 };
