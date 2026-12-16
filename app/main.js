@@ -80,6 +80,7 @@ const {
 } = require("./controls/review");
 const { paste } = require("./paste");
 const { portalDisplay, portalSource } = require("./gnome");
+const { hyprDisplay } = require("./linux");
 const { Login, LOGIN_FLAG } = require("./login");
 const {
   pointerMode,
@@ -172,18 +173,36 @@ let config = {},
   configPath,
   shortcut,
   barReady = false,
-  startedAtLogin = false;
+  startedAtLogin = false,
+  hyprTarget = null;
 const ui = (name, data) =>
   bar && !bar.isDestroyed() && bar.webContents.send("ui", name, data);
 const status = (text) => ui("status", text);
 const primary = () => screen.getPrimaryDisplay();
-// On GNOME the person picks which display to share.
+// On GNOME the person picks which display to share; on Hyprland we follow the
+// focused output and keep it pinned for the active command.
 const shared = () => {
-  if (!driver.gnome) return primary();
-  const display = portalDisplay(screen.getAllDisplays(), driver.portal.bounds);
-  if (!display) throw Error("Can't verify the display selected in GNOME.");
-  return display;
+  if (driver.gnome) {
+    const display = portalDisplay(
+      screen.getAllDisplays(),
+      driver.portal.bounds,
+    );
+    if (!display) throw Error("Can't verify the display selected in GNOME.");
+    return display;
+  }
+  if (driver.hypr && hyprTarget) {
+    const display = hyprDisplay(screen.getAllDisplays(), hyprTarget);
+    if (display) return display;
+  }
+  return primary();
 };
+async function hyprMonitor(refresh = false) {
+  if (!refresh && hyprTarget) return hyprTarget;
+  const token = epoch;
+  const selected = await driver.monitor();
+  if (token === epoch) hyprTarget = selected;
+  return selected;
+}
 const apiKey = () => readKey(provider(), config, safeStorage, providerEnv);
 const guard = new Guard({
   access: platformAccess(),
@@ -400,8 +419,10 @@ setupHandler("permissions", async (_, action) => {
 });
 setupHandler("testScreen", async () => {
   if (driver.gnome) await testSharing();
-  else if (driver.hypr) await capture();
-  else return false;
+  else if (driver.hypr) {
+    hyprTarget = null;
+    await capture();
+  } else return false;
   return true;
 });
 const layout = new BarBounds();
@@ -422,6 +443,26 @@ async function show() {
       const target = await wayland.target(signal).catch((error) => ({ error }));
       if (signal.aborted || bar.isDestroyed()) return;
       previous = target;
+    } else if (driver.hypr) {
+      const token = epoch;
+      const selected = await driver.monitor().catch(() => null);
+      if (token !== epoch || bar.isDestroyed()) return;
+      if (selected) {
+        if (!busy) hyprTarget = selected;
+        const display = hyprDisplay(screen.getAllDisplays(), selected);
+        if (display) {
+          const current = bar.getBounds();
+          if (screen.getDisplayMatching(current).id !== display.id)
+            bar.setBounds(
+              layout.place(
+                display.workArea,
+                null,
+                current.height,
+                showingSettings,
+              ),
+            );
+        }
+      }
     } else previous = driver.active?.();
   }
   bar.show();
@@ -522,6 +563,7 @@ function stop(message = "") {
   live = null;
   // Ends GNOME's screen sharing. Only a new command or voice session opens it.
   driver.close?.();
+  hyprTarget = null;
   voice = busy = false;
   visibility?.restore();
   tray?.setToolTip("Opensky");
@@ -541,6 +583,7 @@ function finish(message) {
   visibility?.restore();
   tray?.setToolTip(voice ? listeningTip() : "Opensky");
   disarm();
+  hyprTarget = null;
   busy = false;
   status(message);
   ui("busy", false);
@@ -593,7 +636,7 @@ let requestId = 0;
 const requests = new Map();
 ipcMain.on("result", (_, id, value, error) => requests.get(id)?.(value, error));
 async function capture() {
-  const output = await driver.monitor();
+  const output = driver.hypr ? await hyprMonitor() : await driver.monitor();
   const shot = await driver.screenshot(output.name);
   const img = driver.gnome
     ? nativeImage.createFromBitmap(shot.image, {
@@ -642,7 +685,13 @@ async function media(kind, arg) {
 }
 function mark(s) {
   if (!overlay || overlay.isDestroyed()) return;
-  if (!overlay.isVisible()) overlay.setBounds(shared().bounds);
+  const target = shared().bounds;
+  const current = overlay.getBounds();
+  if (
+    !overlay.isVisible() ||
+    ["x", "y", "width", "height"].some((k) => current[k] !== target[k])
+  )
+    overlay.setBounds(target);
   overlay.showInactive();
   overlay.webContents.send("mark", s);
   clearTimeout(clearMarks);
@@ -695,7 +744,11 @@ async function execute(steps, localOnly, resolveStep) {
   if (!localOnly) shortcuts.reset();
   const token = epoch;
   const { signal } = guard;
-  const bounds = compositor ? await driver.monitor() : primary().bounds;
+  const bounds = driver.hypr
+    ? await hyprMonitor()
+    : compositor
+      ? await driver.monitor()
+      : primary().bounds;
   const mode = pointerMode(config.pointerMode);
   let last = await cursor(),
     result = "";
@@ -735,7 +788,11 @@ async function execute(steps, localOnly, resolveStep) {
       const x = ((last.x - bounds.x) * 1000) / bounds.width,
         y = ((last.y - bounds.y) * 1000) / bounds.height;
       if (!(x >= 0 && y >= 0 && x < 1000 && y < 1000))
-        throw Error("Pointer outside the primary display.");
+        throw Error(
+          compositor
+            ? "Pointer outside the active display."
+            : "Pointer outside the primary display.",
+        );
       s = { ...s, x, y };
     }
     const before = localOnly
@@ -1000,6 +1057,7 @@ function connect() {
       await settled;
       if (token !== epoch || reviewing()) return "";
       const count = reviewCount();
+      if (driver.hypr && background === true && !busy) hyprTarget = null;
       const frame =
         (background !== true && guard.takeFrame()) || (await media("frame"));
       return token === epoch && count === reviewCount() && !reviewing()
@@ -1256,6 +1314,10 @@ ipcMain.on("command", async (event, input) => {
     // Only grant a release window to Enter already held at submission.
     // A button submit or a later keypress must use the normal input guard.
     const enterHeld = driver.enterHeld?.();
+    if (driver.hypr) {
+      await hyprMonitor(true);
+      if (token !== epoch) return;
+    }
     // Wayland has no local control map. Don't open GNOME's screen-sharing
     // dialog just to report that a number command has no matching control.
     if (command === undefined || !compositor) await release();
@@ -1412,8 +1474,9 @@ else
               portalSource(sources, screen.getAllDisplays(), selected);
             return callback(source ? { video: source } : {});
           }
+          const display = shared();
           const video =
-            sources.find((s) => s.display_id === String(primary().id)) ||
+            sources.find((s) => s.display_id === String(display.id)) ||
             (sources.length === 1 ? sources[0] : null);
           callback(video ? { video } : {});
         } catch {
@@ -1497,6 +1560,7 @@ else
         show();
     });
     function displayChanged() {
+      hyprTarget = null;
       if (bar.isDestroyed()) return;
       if (busy || reviewing() || numbers.active || numberedEpoch === epoch)
         stop(tr("Display changed. Ask again."));
@@ -1504,7 +1568,7 @@ else
     }
     screen.on("display-metrics-changed", displayChanged);
     screen.on("display-removed", displayChanged);
-    if (waylandOnly) screen.on("display-added", displayChanged);
+    if (waylandOnly || driver.hypr) screen.on("display-added", displayChanged);
     // A login launch waits in the tray; the shortcut and tray menu still work.
     bar.once("ready-to-show", () => {
       barReady = true;

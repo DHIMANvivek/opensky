@@ -110,6 +110,66 @@ function launch(name, list = apps) {
     });
   });
 }
+function hyprMonitor(monitors) {
+  if (!Array.isArray(monitors)) throw Error("Cannot read Hyprland monitors.");
+  const active = monitors.filter((m) => m && !m.disabled);
+  if (active.length === 0) throw Error("No active Hyprland monitor found.");
+  let output;
+  if (active.length === 1) {
+    output = active[0];
+  } else {
+    const focused = active.filter((m) => m.focused === true);
+    if (focused.length !== 1)
+      throw Error("Cannot determine the focused Hyprland monitor.");
+    output = focused[0];
+  }
+  const { name, x, y, width, height, scale = 1, transform = 0 } = output;
+  if (
+    typeof name !== "string" ||
+    !name ||
+    !Number.isFinite(x) ||
+    !Number.isFinite(y) ||
+    !Number.isFinite(width) ||
+    width <= 0 ||
+    !Number.isFinite(height) ||
+    height <= 0 ||
+    !Number.isFinite(scale) ||
+    scale <= 0
+  )
+    throw Error("Invalid Hyprland monitor layout.");
+  const rotated = transform % 2 === 1;
+  return {
+    name,
+    x,
+    y,
+    width: Math.round((rotated ? height : width) / scale),
+    height: Math.round((rotated ? width : height) / scale),
+  };
+}
+
+function hyprDisplay(displays, monitor) {
+  if (!monitor || !Array.isArray(displays) || displays.length === 0)
+    return null;
+  const byBounds = displays.filter(
+    ({ bounds }) =>
+      bounds &&
+      ["x", "y", "width", "height"].every(
+        (key) => Number.isFinite(monitor[key]) && bounds[key] === monitor[key],
+      ),
+  );
+  if (byBounds.length === 1) return byBounds[0];
+  if (typeof monitor.name === "string" && monitor.name) {
+    const suffix = "(" + monitor.name + ")";
+    const byName = displays.filter(
+      ({ label }) =>
+        typeof label === "string" &&
+        (label === monitor.name || label.endsWith(suffix)),
+    );
+    if (byName.length === 1) return byName[0];
+  }
+  return displays.length === 1 ? displays[0] : null;
+}
+
 function linux(env = process.env, exec = run) {
   if (isGnomeWayland(env)) {
     const driver = gnome();
@@ -153,19 +213,7 @@ function linux(env = process.env, exec = run) {
     },
     async monitor() {
       const monitors = JSON.parse(await exec("hyprctl", ["-j", "monitors"]));
-      if (monitors.length !== 1)
-        throw Error(
-          "Hyprland control currently requires a single active output.",
-        );
-      const { x, y, width, height, scale, transform, name } = monitors[0];
-      const rotated = transform % 2 === 1;
-      return {
-        name,
-        x,
-        y,
-        width: Math.round((rotated ? height : width) / scale),
-        height: Math.round((rotated ? width : height) / scale),
-      };
+      return hyprMonitor(monitors);
     },
     async screenshot(output) {
       return exec("grim", ["-o", output, "-t", "png", "-l", "1", "-"]);
@@ -231,4 +279,4 @@ function linux(env = process.env, exec = run) {
     },
   };
 }
-module.exports = { linux, chord };
+module.exports = { linux, chord, hyprMonitor, hyprDisplay };

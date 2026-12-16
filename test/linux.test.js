@@ -1,6 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { linux, chord } = require("../app/linux");
+const { linux, chord, hyprMonitor, hyprDisplay } = require("../app/linux");
 const hypr = {
   HYPRLAND_INSTANCE_SIGNATURE: "test",
   WAYLAND_DISPLAY: "wayland-1",
@@ -25,7 +25,140 @@ test("map a rotated, fractional-scale Hyprland monitor to logical coordinates", 
   });
   await assert.rejects(
     linux(hypr, async () => "[{},{}]").monitor(),
-    /single active output/,
+    /focused Hyprland monitor/,
+  );
+});
+test("select the focused active Hyprland monitor across multi-monitor layouts", async () => {
+  const left = {
+    name: "HDMI-A-1",
+    x: -1920,
+    y: 0,
+    width: 1920,
+    height: 1080,
+    scale: 1,
+    transform: 0,
+    focused: false,
+    disabled: false,
+  };
+  const right = {
+    name: "DP-3",
+    x: 0,
+    y: 0,
+    width: 2560,
+    height: 1440,
+    scale: 1,
+    transform: 0,
+    focused: true,
+    disabled: false,
+  };
+  const off = {
+    name: "eDP-1",
+    x: 0,
+    y: 1440,
+    width: 1920,
+    height: 1200,
+    scale: 1,
+    transform: 0,
+    focused: false,
+    disabled: true,
+  };
+  assert.deepEqual(
+    await linux(hypr, async () => JSON.stringify([left, right, off])).monitor(),
+    { name: "DP-3", x: 0, y: 0, width: 2560, height: 1440 },
+  );
+  assert.deepEqual(
+    hyprMonitor([
+      { ...left, focused: true },
+      { ...right, focused: false },
+    ]),
+    { name: "HDMI-A-1", x: -1920, y: 0, width: 1920, height: 1080 },
+  );
+  // A single active monitor works even when disabled outputs are also listed.
+  assert.deepEqual(hyprMonitor([{ ...left, focused: false }, off]), {
+    name: "HDMI-A-1",
+    x: -1920,
+    y: 0,
+    width: 1920,
+    height: 1080,
+  });
+  // Fail closed when multiple outputs are active without one focused output, or none are active.
+  assert.throws(() => hyprMonitor([]), /No active Hyprland monitor/);
+  assert.throws(() => hyprMonitor([off]), /No active Hyprland monitor/);
+  assert.throws(
+    () =>
+      hyprMonitor([
+        { ...left, focused: false },
+        { ...right, focused: false },
+      ]),
+    /focused Hyprland monitor/,
+  );
+  assert.throws(
+    () =>
+      hyprMonitor([
+        { ...left, focused: true },
+        { ...right, focused: true },
+      ]),
+    /focused Hyprland monitor/,
+  );
+  assert.throws(
+    () => hyprMonitor([{ ...right, scale: 0 }]),
+    /Invalid Hyprland monitor layout/,
+  );
+});
+test("match the selected Hyprland monitor to Electron displays by bounds or connector name", () => {
+  const displays = [
+    {
+      id: 1,
+      label: "Dell Inc. DELL U2414H (HDMI-A-1)",
+      bounds: { x: 0, y: 0, width: 1920, height: 1080 },
+    },
+    {
+      id: 2,
+      label: "Dell Inc. DELL U2414H (DP-3)",
+      bounds: { x: 1920, y: 0, width: 1920, height: 1080 },
+    },
+  ];
+  assert.equal(
+    hyprDisplay(displays, {
+      name: "DP-3",
+      x: 1920,
+      y: 0,
+      width: 1920,
+      height: 1080,
+    }),
+    displays[1],
+  );
+  // Fractional-scale XWayland layouts may report physical bounds; match unique connector suffix.
+  assert.equal(
+    hyprDisplay(displays, {
+      name: "HDMI-A-1",
+      x: 0,
+      y: 0,
+      width: 1280,
+      height: 720,
+    }),
+    displays[0],
+  );
+  // Fail closed when multiple displays exist and neither bounds nor connector name matches uniquely.
+  assert.equal(
+    hyprDisplay(displays, {
+      name: "DP-9",
+      x: 3840,
+      y: 0,
+      width: 1920,
+      height: 1080,
+    }),
+    null,
+  );
+  assert.equal(
+    hyprDisplay([displays[0]], {
+      name: "DP-9",
+      x: 0,
+      y: 0,
+      width: 1280,
+      height: 720,
+    }),
+    displays[0],
   );
 });
 test("Hyprland dispatch accepts integer coordinates only and keeps text on stdin", async () => {
