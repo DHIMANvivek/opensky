@@ -164,7 +164,6 @@ function hyprDisplay(displays, monitor) {
         (key) => Number.isFinite(monitor[key]) && bounds[key] === monitor[key],
       ),
   );
-  if (byBounds.length === 1) return byBounds[0];
   // Under XWayland with display scaling (e.g. scaleFactor 2), Electron divides
   // bounds into DIPs and leaves label empty while nativeOrigin + scaled bounds
   // still match Hyprland's monitor rectangle.
@@ -186,16 +185,26 @@ function hyprDisplay(displays, monitor) {
       height === monitor.height
     );
   });
-  if (byNative.length === 1) return byNative[0];
-  if (typeof monitor.name === "string" && monitor.name) {
-    const suffix = "(" + monitor.name + ")";
-    const byName = displays.filter(
-      ({ label }) =>
-        typeof label === "string" &&
-        (label === monitor.name || label.endsWith(suffix)),
-    );
-    if (byName.length === 1) return byName[0];
+  const byName =
+    typeof monitor.name === "string" && monitor.name
+      ? displays.filter(({ label }) => {
+          if (typeof label !== "string") return false;
+          return (
+            label === monitor.name || label.endsWith("(" + monitor.name + ")")
+          );
+        })
+      : [];
+  if (byBounds.length > 1 || byNative.length > 1) return null;
+  const geometric = [...new Set([...byBounds, ...byNative])];
+  if (geometric.length === 1) {
+    if (byName.length > 0 && !byName.includes(geometric[0])) return null;
+    return geometric[0];
   }
+  if (
+    byName.length === 1 &&
+    (geometric.length === 0 || geometric.includes(byName[0]))
+  )
+    return byName[0];
   return null;
 }
 

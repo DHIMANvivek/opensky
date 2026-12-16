@@ -154,9 +154,10 @@ async function loadHyprMain(t, options = {}) {
     { ...DP3, focused: true },
   ];
   const captures = [];
+  const keys = [];
   const driver = realLinux.linux(
     { HYPRLAND_INSTANCE_SIGNATURE: "test", WAYLAND_DISPLAY: "wayland-1" },
-    async (file, args) => {
+    async (file, args, stdin) => {
       if (file === "hyprctl" && args[1] === "monitors")
         return Buffer.from(JSON.stringify(monitors));
       if (file === "hyprctl" && args[1] === "cursorpos")
@@ -164,6 +165,10 @@ async function loadHyprMain(t, options = {}) {
       if (file === "grim") {
         captures.push(args[1]);
         return Buffer.from("fake-png:" + args[1]);
+      }
+      if (file === "wtype") {
+        keys.push({ args, stdin });
+        return Buffer.from("");
       }
       return Buffer.from("ok");
     },
@@ -249,6 +254,14 @@ async function loadHyprMain(t, options = {}) {
     },
     LOGIN_FLAG: "--login",
   });
+  if (options.onApprove) {
+    const review = require("../app/controls/review");
+    stub("../app/controls/review", {
+      ...review,
+      approve: (...a) => options.onApprove(...a),
+      patchMatches: () => true,
+    });
+  }
   stub("../app/linux", { ...realLinux, linux: () => driver });
   stub("../app/controls/platform", { platformAccess: () => ({ close() {} }) });
   stub("../app/providers", {
@@ -292,6 +305,7 @@ async function loadHyprMain(t, options = {}) {
     ipcMain,
     handlers,
     captures,
+    keys,
     clients,
     uiEvents,
     videosDir,
@@ -430,4 +444,170 @@ test("Hyprland recording rejects mismatched or missing displays, rechecks after 
   await command(null, "record 1");
   assert.equal(mediaRequests.at(-1).fresh, true);
   assert.deepEqual(granted.at(-1), { video: { display_id: "1" } });
+});
+
+test("Hyprland refuses conflicting logical vs native displays for both review and recording", async (t) => {
+  const reviewDisplays = [];
+  const env = await loadHyprMain(t, {
+    onApprove: async (_proposal, _tr, opts) => {
+      reviewDisplays.push(opts.display);
+      return true;
+    },
+  });
+  const [command] = env.ipcMain.listeners("command");
+
+  // Three adjacent displays with scaleFactor 2 and empty labels:
+  // display 2's native rect (1920,0 1920x1080) collides with display 3's DIP rect.
+  const left = {
+    name: "DP-1",
+    x: 0,
+    y: 0,
+    width: 1920,
+    height: 1080,
+    scale: 1,
+    transform: 0,
+    disabled: false,
+    focused: false,
+  };
+  const middle = {
+    name: "DP-2",
+    x: 1920,
+    y: 0,
+    width: 1920,
+    height: 1080,
+    scale: 1,
+    transform: 0,
+    disabled: false,
+    focused: true,
+  };
+  const right = {
+    name: "DP-3",
+    x: 3840,
+    y: 0,
+    width: 3840,
+    height: 2160,
+    scale: 1,
+    transform: 0,
+    disabled: false,
+    focused: false,
+  };
+  env.setMonitors([left, middle, right]);
+  env.setDisplays([
+    {
+      id: 1,
+      label: "",
+      scaleFactor: 2,
+      nativeOrigin: { x: 0, y: 0 },
+      bounds: { x: 0, y: 0, width: 960, height: 540 },
+      workArea: { x: 0, y: 0, width: 960, height: 540 },
+    },
+    {
+      id: 2,
+      label: "",
+      scaleFactor: 2,
+      nativeOrigin: { x: 1920, y: 0 },
+      bounds: { x: 960, y: 0, width: 960, height: 540 },
+      workArea: { x: 960, y: 0, width: 960, height: 540 },
+    },
+    {
+      id: 3,
+      label: "",
+      scaleFactor: 2,
+      nativeOrigin: { x: 3840, y: 0 },
+      bounds: { x: 1920, y: 0, width: 1920, height: 1080 },
+      workArea: { x: 1920, y: 0, width: 1920, height: 1080 },
+    },
+  ]);
+  env.setGetSources(async () => [
+    { display_id: "1" },
+    { display_id: "2" },
+    { display_id: "3" },
+  ]);
+
+  // Review path (model action calling approve -> shared()): must reject, never pass display 3.
+  await env.handlers.get("voice")();
+  const { act } = env.clients[0].callbacks;
+  await assert.rejects(
+    act([{ action: "press", text: "enter" }], false),
+    /Can't verify the focused display on Hyprland/,
+  );
+  assert.deepEqual(reviewDisplays, []);
+  assert.deepEqual(env.keys, []);
+
+  // Recording path (both media("record") shared() check and display media handler): must deny.
+  assert.deepEqual(await env.requestDisplayMedia(), {});
+  await command(null, "record 1");
+  assert(
+    env.uiEvents.some(
+      ([, ch, kind, msg]) =>
+        ch === "ui" &&
+        kind === "status" &&
+        /Can't verify the focused display on Hyprland/.test(msg),
+    ),
+  );
+});
+
+test("Hyprland rechecks focused output before keyboard input and keeps the camera on the pinned display", async (t) => {
+  let onApprove;
+  const env = await loadHyprMain(t, {
+    onApprove: async (...a) => (onApprove ? onApprove(...a) : true),
+  });
+  const [command] = env.ipcMain.listeners("command");
+
+  // Start voice pinned on DP-3.
+  env.setMonitors([
+    { ...HDMI, focused: false },
+    { ...DP3, focused: true },
+  ]);
+  await env.handlers.get("voice")();
+  const live = env.clients[0];
+
+  // Switch focus to HDMI-A-1 and submit a local Enter command:
+  // must pause without calling wtype, and keep live camera pinned to DP-3.
+  env.setMonitors([
+    { ...HDMI, focused: true },
+    { ...DP3, focused: false },
+  ]);
+  await command(null, "press enter");
+  assert.deepEqual(env.keys, []);
+  assert.equal(live.closed, false);
+  const lastStatus = env.uiEvents
+    .filter(([, ch, kind]) => ch === "ui" && kind === "status")
+    .at(-1)?.[3];
+  assert.match(lastStatus, /Paused · The focused display changed/);
+  await live.callbacks.frame(true);
+  assert.deepEqual(env.captures, ["DP-3"]);
+
+  // Unknown/ambiguous focus before local typing: must also pause with zero keys and keep DP-3 camera.
+  env.setMonitors([
+    { ...HDMI, focused: false },
+    { ...DP3, focused: false },
+  ]);
+  await command(null, "type hello");
+  assert.deepEqual(env.keys, []);
+  assert.equal(live.closed, false);
+  await live.callbacks.frame(true);
+  assert.deepEqual(env.captures, ["DP-3", "DP-3"]);
+
+  // Focus changes during approval of a model keyboard step:
+  // must recheck after approval, send zero keys, and keep DP-3 camera.
+  env.setMonitors([
+    { ...HDMI, focused: false },
+    { ...DP3, focused: true },
+  ]);
+  onApprove = async () => {
+    env.setMonitors([
+      { ...HDMI, focused: true },
+      { ...DP3, focused: false },
+    ]);
+    return true;
+  };
+  await assert.rejects(
+    live.callbacks.act([{ action: "press", text: "enter" }], false),
+    /Paused · The focused display changed/,
+  );
+  assert.deepEqual(env.keys, []);
+  assert.equal(live.closed, false);
+  await live.callbacks.frame(true);
+  assert.deepEqual(env.captures.at(-1), "DP-3");
 });

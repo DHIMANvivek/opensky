@@ -197,6 +197,22 @@ const shared = () => {
   }
   return primary();
 };
+async function verifyHyprFocus(token) {
+  if (!driver.hypr) return;
+  let focused;
+  try {
+    focused = await driver.monitor();
+  } catch {
+    throw Error("Paused · The focused display changed. Ask again.");
+  }
+  if (token !== epoch) throw Error("Cancelled");
+  if (
+    !hyprTarget ||
+    focused.name !== hyprTarget.name ||
+    ["x", "y", "width", "height"].some((k) => focused[k] !== hyprTarget[k])
+  )
+    throw Error("Paused · The focused display changed. Ask again.");
+}
 async function hyprMonitor(refresh = false) {
   const token = epoch;
   if (!refresh && hyprTarget) {
@@ -934,6 +950,8 @@ async function execute(steps, localOnly, resolveStep) {
       await driver.scroll(s.dy);
     }
     if (a === "press") {
+      await check();
+      await verifyHyprFocus(token);
       // Otherwise our global stop shortcut intercepts Escape before it
       // reaches the active app (e.g. leaving a text box in Excalidraw).
       const sendEscape =
@@ -971,6 +989,7 @@ async function execute(steps, localOnly, resolveStep) {
         ? [s.text]
         : s.text.match(/.{1,60}/gsu)) {
         await check();
+        await verifyHyprFocus(token);
         await driver.type(chunk);
         await delay(12);
       }
@@ -1394,7 +1413,11 @@ ipcMain.on("command", async (event, input) => {
       });
     }
   } catch (e) {
-    if (token === epoch) stop(e.message);
+    if (token === epoch) {
+      if (driver.hypr && voice && /^Paused\b/.test(e.message))
+        finish(tr(e.message));
+      else stop(e.message);
+    }
   }
 });
 function windowFor(file, options) {

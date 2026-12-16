@@ -231,6 +231,40 @@ test("match the selected Hyprland monitor to Electron displays by bounds or conn
     }),
     null,
   );
+  // Conflicting logical vs native matches with empty labels must fail closed.
+  const threeScaled = [
+    {
+      id: 1,
+      label: "",
+      scaleFactor: 2,
+      nativeOrigin: { x: 0, y: 0 },
+      bounds: { x: 0, y: 0, width: 960, height: 540 },
+    },
+    {
+      id: 2,
+      label: "",
+      scaleFactor: 2,
+      nativeOrigin: { x: 1920, y: 0 },
+      bounds: { x: 960, y: 0, width: 960, height: 540 },
+    },
+    {
+      id: 3,
+      label: "",
+      scaleFactor: 2,
+      nativeOrigin: { x: 3840, y: 0 },
+      bounds: { x: 1920, y: 0, width: 1920, height: 1080 },
+    },
+  ];
+  const middle = { name: "DP-2", x: 1920, y: 0, width: 1920, height: 1080 };
+  assert.equal(hyprDisplay(threeScaled, middle), null);
+  assert.equal(
+    hyprSource(
+      [{ display_id: "1" }, { display_id: "2" }, { display_id: "3" }],
+      threeScaled,
+      middle,
+    ),
+    null,
+  );
   // Recording source selection requires a single matching source for the pinned display.
   const sources = [{ display_id: "1" }, { display_id: "2" }];
   const dp3 = { name: "DP-3", x: 1920, y: 0, width: 1920, height: 1080 };
