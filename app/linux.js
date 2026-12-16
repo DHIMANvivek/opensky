@@ -110,18 +110,25 @@ function launch(name, list = apps) {
     });
   });
 }
-function hyprMonitor(monitors) {
+function hyprMonitor(monitors, pinnedName = null) {
   if (!Array.isArray(monitors)) throw Error("Cannot read Hyprland monitors.");
   const active = monitors.filter((m) => m && !m.disabled);
-  if (active.length === 0) throw Error("No active Hyprland monitor found.");
   let output;
-  if (active.length === 1) {
-    output = active[0];
+  if (pinnedName != null) {
+    const matches = active.filter((m) => m.name === pinnedName);
+    if (matches.length !== 1)
+      throw Error("The shared Hyprland display is no longer available.");
+    output = matches[0];
   } else {
-    const focused = active.filter((m) => m.focused === true);
-    if (focused.length !== 1)
-      throw Error("Cannot determine the focused Hyprland monitor.");
-    output = focused[0];
+    if (active.length === 0) throw Error("No active Hyprland monitor found.");
+    if (active.length === 1) {
+      output = active[0];
+    } else {
+      const focused = active.filter((m) => m.focused === true);
+      if (focused.length !== 1)
+        throw Error("Cannot determine the focused Hyprland monitor.");
+      output = focused[0];
+    }
   }
   const { name, x, y, width, height, scale = 1, transform = 0 } = output;
   if (
@@ -167,7 +174,18 @@ function hyprDisplay(displays, monitor) {
     );
     if (byName.length === 1) return byName[0];
   }
-  return displays.length === 1 ? displays[0] : null;
+  return null;
+}
+
+function hyprSource(sources, displays, monitor) {
+  const display = hyprDisplay(displays, monitor);
+  if (!display || !Number.isSafeInteger(display.id) || display.id < 0)
+    return null;
+  if (!Array.isArray(sources)) return null;
+  const matches = sources.filter(
+    (s) => s && s.display_id === String(display.id),
+  );
+  return matches.length === 1 ? matches[0] : null;
 }
 
 function linux(env = process.env, exec = run) {
@@ -211,9 +229,9 @@ function linux(env = process.env, exec = run) {
         throw Error("Cannot read the Hyprland pointer.");
       return { x, y };
     },
-    async monitor() {
+    async monitor(pinnedName = null) {
       const monitors = JSON.parse(await exec("hyprctl", ["-j", "monitors"]));
-      return hyprMonitor(monitors);
+      return hyprMonitor(monitors, pinnedName);
     },
     async screenshot(output) {
       return exec("grim", ["-o", output, "-t", "png", "-l", "1", "-"]);
@@ -279,4 +297,4 @@ function linux(env = process.env, exec = run) {
     },
   };
 }
-module.exports = { linux, chord, hyprMonitor, hyprDisplay };
+module.exports = { linux, chord, hyprMonitor, hyprDisplay, hyprSource };

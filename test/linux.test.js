@@ -1,6 +1,12 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { linux, chord, hyprMonitor, hyprDisplay } = require("../app/linux");
+const {
+  linux,
+  chord,
+  hyprMonitor,
+  hyprDisplay,
+  hyprSource,
+} = require("../app/linux");
 const hypr = {
   HYPRLAND_INSTANCE_SIGNATURE: "test",
   WAYLAND_DISPLAY: "wayland-1",
@@ -81,6 +87,24 @@ test("select the focused active Hyprland monitor across multi-monitor layouts", 
     width: 1920,
     height: 1080,
   });
+  // A pinned monitor ignores focus changes to another monitor and fails closed if it disappears.
+  assert.deepEqual(
+    await linux(hypr, async () =>
+      JSON.stringify([
+        { ...left, focused: true },
+        { ...right, focused: false },
+      ]),
+    ).monitor("DP-3"),
+    { name: "DP-3", x: 0, y: 0, width: 2560, height: 1440 },
+  );
+  assert.throws(
+    () => hyprMonitor([{ ...left, focused: true }, off], "DP-3"),
+    /no longer available/,
+  );
+  assert.throws(
+    () => hyprMonitor([{ ...left, focused: true }, off], "eDP-1"),
+    /no longer available/,
+  );
   // Fail closed when multiple outputs are active without one focused output, or none are active.
   assert.throws(() => hyprMonitor([]), /No active Hyprland monitor/);
   assert.throws(() => hyprMonitor([off]), /No active Hyprland monitor/);
@@ -139,7 +163,7 @@ test("match the selected Hyprland monitor to Electron displays by bounds or conn
     }),
     displays[0],
   );
-  // Fail closed when multiple displays exist and neither bounds nor connector name matches uniquely.
+  // Fail closed when neither bounds nor connector name matches uniquely — even with one unrelated display.
   assert.equal(
     hyprDisplay(displays, {
       name: "DP-9",
@@ -158,8 +182,17 @@ test("match the selected Hyprland monitor to Electron displays by bounds or conn
       width: 1280,
       height: 720,
     }),
-    displays[0],
+    null,
   );
+  // Recording source selection requires a single matching source for the pinned display.
+  const sources = [{ display_id: "1" }, { display_id: "2" }];
+  const dp3 = { name: "DP-3", x: 1920, y: 0, width: 1920, height: 1080 };
+  assert.equal(hyprSource(sources, displays, dp3), sources[1]);
+  assert.equal(hyprSource([sources[0]], displays, dp3), null);
+  assert.equal(hyprSource(sources, [displays[0]], dp3), null);
+  assert.equal(hyprSource([sources[1], sources[1]], displays, dp3), null);
+  assert.equal(hyprSource([{ display_id: "" }], displays, dp3), null);
+  assert.equal(hyprSource(sources, displays, null), null);
 });
 test("Hyprland dispatch accepts integer coordinates only and keeps text on stdin", async () => {
   const calls = [];
