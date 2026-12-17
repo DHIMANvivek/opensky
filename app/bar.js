@@ -65,9 +65,11 @@ function refresh() {
   $("go").setAttribute("aria-label", $("go").title);
   $("stop").hidden = !busy && !voice;
   $("state").textContent = voice
-    ? prefs?.liveModels?.[prefs.provider] || prefs?.provider === "minicpm"
-      ? tr("Sharing mic + screen")
-      : wording?.listening || tr("Listening")
+    ? talking && !hearing
+      ? "Starting mic…"
+      : prefs?.liveModels?.[prefs.provider] || prefs?.provider === "minicpm"
+        ? tr("Sharing mic + screen")
+        : wording?.listening || tr("Listening")
     : busy
       ? wording?.working || tr("Working")
       : "";
@@ -120,7 +122,7 @@ function reset() {
   stream?.getTracks().forEach((t) => t.stop());
   stream = source = listenTo = null;
   showLevel(0);
-  voice = busy = talking = false;
+  voice = busy = talking = hearing = false;
   preview("");
   refresh();
 }
@@ -128,12 +130,18 @@ function reset() {
 function showLevel(level) {
   $("go").style.setProperty("--level", level.toFixed(2));
 }
-let shown = 0;
+let shown = 0,
+  hearing = false;
 function hear(buffer) {
   const data = new Int16Array(buffer);
   let power = 0;
   for (const sample of data) power += sample * sample;
   const now = Math.min(1, Math.sqrt(power / data.length) / 1500);
+  // Say so only once there is sound.
+  if (!hearing && power > 0) {
+    hearing = true;
+    refresh();
+  }
   shown = Math.max(now, shown * 0.85);
   showLevel(shown);
 }
@@ -147,22 +155,23 @@ async function micChoices() {
     .map((name) => devices.find((d) => d.label === name)?.deviceId)
     .filter(Boolean);
 }
-async function openMic(choices) {
-  const audio = {
+const micOptions = (id) => ({
+  audio: {
     channelCount: 1,
     echoCancellation: true,
     noiseSuppression: true,
-  };
+    ...(id ? { deviceId: { exact: id } } : {}),
+  },
+});
+async function openMic(choices) {
   for (const id of choices || (await micChoices())) {
     try {
-      return await navigator.mediaDevices.getUserMedia({
-        audio: { ...audio, deviceId: { exact: id } },
-      });
+      return await navigator.mediaDevices.getUserMedia(micOptions(id));
     } catch {
       // It may have just been disconnected. Try the next one.
     }
   }
-  return navigator.mediaDevices.getUserMedia({ audio });
+  return navigator.mediaDevices.getUserMedia(micOptions());
 }
 let source,
   listenTo,
@@ -197,6 +206,14 @@ async function changeMic(lost = false) {
     changing = false;
   }
 }
+// Looking up the microphones takes a moment, so know them before the key goes
+// down. This reads their names only and never opens one.
+let knownMics = [];
+const findMics = async () => {
+  if (prefs?.hypr && !voice) knownMics = await micChoices().catch(() => []);
+};
+setInterval(findMics, 15000);
+setTimeout(findMics, 1500);
 // Electron doesn't report Bluetooth changes on Linux, so look while listening.
 setInterval(() => {
   if (voice && !changing) changeMic();
@@ -217,7 +234,9 @@ async function startVoice(automatic) {
   if (v === version && session.capture) await capture();
 }
 async function record(rate, v) {
-  context = new AudioContext({ sampleRate: rate });
+  // Nothing is played, so don't run on the speakers' clock. A Bluetooth headset
+  // stops it while switching to its microphone, and recording would stop too.
+  context = new AudioContext({ sampleRate: rate, sinkId: { type: "none" } });
   await context.audioWorklet.addModule("audio.js");
   if (v !== version) return;
   const processor = new AudioWorkletNode(context, "pcm");
@@ -245,15 +264,51 @@ async function startTalk() {
   said("");
   refresh();
   try {
-    const mic = await openMic();
+    const choices = knownMics.length ? knownMics : await micChoices();
+    const [headset, ...others] = choices;
+    const mic = await openMic(others.length ? others : choices);
     if (v !== version) {
       mic.getTracks().forEach((t) => t.stop());
       return;
     }
     useMic(mic);
     await record(16000, v);
+    if (v === version && others.length) await joinHeadset(headset, v);
   } catch (e) {
     if (v === version) sky.send("talkFailed", e.message);
+  }
+}
+// A Bluetooth headset is silent for a second or more while it leaves music mode.
+// Record with the computer's own microphone until real sound arrives from it.
+async function joinHeadset(id, v) {
+  changing = true;
+  let mic;
+  try {
+    mic = await navigator.mediaDevices.getUserMedia(micOptions(id));
+    if (v !== version) return;
+    const probe = context.createAnalyser();
+    const input = context.createMediaStreamSource(mic);
+    input.connect(probe);
+    const samples = new Float32Array(probe.fftSize);
+    let alive = 0;
+    for (let i = 0; i < 150 && alive < 4; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 40));
+      if (v !== version) return;
+      probe.getFloatTimeDomainData(samples);
+      alive = samples.some((n) => Math.abs(n) > 1e-6) ? alive + 1 : 0;
+    }
+    input.disconnect();
+    if (alive < 4) return;
+    const before = stream;
+    useMic(mic);
+    listenTo(mic);
+    mic = null;
+    before.getTracks().forEach((t) => t.stop());
+  } catch {
+    // Keep the microphone that already works.
+  } finally {
+    mic?.getTracks().forEach((t) => t.stop());
+    changing = false;
   }
 }
 async function endTalk() {

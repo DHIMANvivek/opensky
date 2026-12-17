@@ -1,7 +1,7 @@
 // Linux input is deliberately unprivileged. Never interpolate a prompt into a shell.
 const { execFile, execFileSync, spawn } = require("node:child_process");
 const { connect } = require("node:net");
-const { commandFor } = require("./linux-apps");
+const { commandFor, pageCommand } = require("./linux-apps");
 const { Windows, keysFor } = require("./windows");
 
 function run(file, args, stdin) {
@@ -70,8 +70,8 @@ function chord(value) {
     throw Error("Unsupported shortcut");
   return { mods: parts.map((k) => modifiers[k]), key: symbols[key] || key };
 }
-function launch(name) {
-  const [bin, ...args] = commandFor(name);
+const launch = (name) => start(commandFor(name));
+function start([bin, ...args]) {
   return new Promise((resolve, reject) => {
     const child = spawn(bin, args, { stdio: "ignore", detached: true });
     child.once("error", () =>
@@ -256,14 +256,36 @@ function linux(env = process.env, exec = run) {
     async focusWindow(address) {
       await dispatch(`hl.dsp.focus({ ${target(address)} })`);
     },
-    // Opening an app can also bring up a window on another display.
-    async opened(before, wait = 1200) {
+    // Open a page where the person is signed in. False leaves it to the desktop.
+    async openPage(url) {
+      const browser = await exec("omarchy-default-browser", [])
+        .catch(() => exec("xdg-settings", ["get", "default-web-browser"]))
+        .catch(() => "");
+      const command = pageCommand(url, browser.toString());
+      if (!command) return false;
+      await start(command);
+      return true;
+    },
+    async front() {
+      const { address, title } = await read("activewindow");
+      return { address: address || null, title: title || "" };
+    },
+    // Wait for a new window or page, then until it stops changing. A browser can
+    // take seconds to start and first show a blank or loading window.
+    async opened(before, wait = 6000, settle = 700) {
+      const same = (a, b) => a.address === b.address && a.title === b.title;
       const until = Date.now() + wait;
+      let last = before,
+        since = Date.now();
       while (Date.now() < until) {
         await new Promise((resolve) => setTimeout(resolve, 60));
-        const now = await this.activeWindow();
-        if (now && now !== before) return;
+        const now = await this.front();
+        if (!same(now, last)) {
+          last = now;
+          since = Date.now();
+        } else if (!same(now, before) && Date.now() - since >= settle) break;
       }
+      return last;
     },
     // Return the keyboard to the window in use before the bar. "The last
     // window" can be on another display, so look only at this one.

@@ -601,7 +601,10 @@ function mark(s, output = view) {
   }, 7000);
 }
 async function openProgram(name) {
-  if (name.startsWith("https://")) return shell.openExternal(name);
+  if (name.startsWith("https://")) {
+    if (driver.hypr && (await driver.openPage(name))) return;
+    return shell.openExternal(name);
+  }
   if (folders.includes(name)) {
     const error = await shell.openPath(app.getPath(name));
     if (error) throw Error("Could not open the " + name + " folder.");
@@ -800,7 +803,7 @@ async function execute(steps, localOnly) {
       continue;
     }
     if (a === "open" || a === "window") {
-      const before = driver.hypr && !localOnly && (await driver.activeWindow());
+      const before = driver.hypr && !localOnly && (await driver.front());
       if (a === "open") await openProgram(s.text);
       else {
         result = tr(await driver.arrange(s.text));
@@ -809,7 +812,12 @@ async function execute(steps, localOnly) {
         if (await driver.hasKeyboard()) await driver.release();
       }
       if (!localOnly) {
-        if (a === "open" && driver.hypr) await driver.opened(before);
+        if (a === "open" && driver.hypr) {
+          const front = await driver.opened(before);
+          const now = (await driver.layout()).active;
+          if (mailAllowed || !mail.isMail(now))
+            result = `Window in front now: ${JSON.stringify(front.title)}. Check in the new image that this is what the user asked for.`;
+        }
         await delay(220);
         if (token !== epoch) throw Error("Cancelled");
         if (output && (await driver.monitor()).name !== output.name) {

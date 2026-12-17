@@ -122,7 +122,11 @@ test("a name that fits two apps, or none, opens nothing", () => {
 });
 
 test("built-in names use an app that is installed", () => {
-  const has = (...bins) => [(bin) => bins.includes(bin), () => undefined];
+  const has = (...bins) => [
+    (bin) => bins.includes(bin),
+    () => undefined,
+    () => [],
+  ];
   assert.deepEqual(commandFor("chrome", ...has("chromium")), ["chromium"]);
   assert.deepEqual(
     commandFor("chrome", ...has("chromium", "google-chrome-stable")),
@@ -178,3 +182,37 @@ test(
     ]);
   },
 );
+
+test("Chrome opens the last profile instead of asking who is using it", () => {
+  const {
+    commandFor,
+    pageCommand,
+    chromeProfile,
+  } = require("../app/linux-apps");
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const home = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "osk-"));
+  const dir = path.join(home, ".config", "google-chrome");
+  fs.mkdirSync(dir, { recursive: true });
+  const save = (last_used) =>
+    fs.writeFileSync(
+      path.join(dir, "Local State"),
+      JSON.stringify({
+        profile: { last_used, info_cache: { "Profile 6": {} } },
+      }),
+    );
+  save("Profile 6");
+  const profile = () => chromeProfile(home);
+  const has = (bin) => bin === "google-chrome-stable";
+  const command = ["google-chrome-stable", "--profile-directory=Profile 6"];
+  const find = () => ({ id: "google-chrome.desktop" });
+  assert.deepEqual(commandFor("chrome", has, find, profile), command);
+  assert.deepEqual(commandFor("Google Chrome", has, find, profile), command);
+  const url = "https://youtube.com";
+  assert.deepEqual(pageCommand(url, "chrome", has, profile), [...command, url]);
+  assert.equal(pageCommand(url, "firefox", has, profile), null);
+  save("gone");
+  assert.deepEqual(profile(), []);
+  fs.rmSync(home, { recursive: true });
+  assert.deepEqual(profile(), []);
+});

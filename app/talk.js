@@ -12,7 +12,7 @@ class Talk {
     fail,
     transcribe,
     rate = 16000,
-    hold = 250,
+    hold = 180,
     every = 450,
     longest = 120000,
   }) {

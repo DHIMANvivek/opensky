@@ -156,6 +156,26 @@ const apps = {
   notepad: [["gnome-text-editor"], ["omawrite"]],
   terminal: [["xdg-terminal-exec"]],
 };
+// With several profiles, Chrome stops at "Who's using Chrome?" when it starts.
+// Open the one used last instead.
+function chromeProfile(home = homedir()) {
+  try {
+    const { profile } = JSON.parse(
+      fs.readFileSync(
+        path.join(home, ".config", "google-chrome", "Local State"),
+        "utf8",
+      ),
+    );
+    const last = profile.last_used;
+    return /^[\w .-]{1,80}$/.test(last) &&
+      Object.hasOwn(profile.info_cache, last)
+      ? ["--profile-directory=" + last]
+      : [];
+  } catch {
+    return [];
+  }
+}
+const isChrome = (bin) => /^google-chrome(?:-stable)?$/.test(bin);
 const onPath = (bin) =>
   (process.env.PATH || "").split(path.delimiter).some((dir) => {
     try {
@@ -166,16 +186,39 @@ const onPath = (bin) =>
     }
   });
 // A known name, or else whatever the desktop's launcher has under that name.
-function commandFor(name, has = onPath, find = findApp) {
+function commandFor(
+  name,
+  has = onPath,
+  find = findApp,
+  profile = chromeProfile,
+) {
   const known = Object.hasOwn(apps, name) ? apps[name] : [];
   const ready = known.find(([bin]) => has(bin));
-  if (ready) return ready;
+  if (ready) return isChrome(ready[0]) ? [...ready, ...profile()] : ready;
   const found = find(name);
+  const chrome = apps.chrome.find(([bin]) => isChrome(bin) && has(bin));
+  if (chrome && found?.id === "google-chrome.desktop")
+    return [...chrome, ...profile()];
   if (found) return ["gtk-launch", found.id];
   if (!known.length) throw Error("Unknown Linux application");
   return known[0];
 }
+// The command for a web page, or nothing to leave it to the desktop.
+function pageCommand(url, browser, has = onPath, profile = chromeProfile) {
+  const chrome = apps.chrome.find(([bin]) => isChrome(bin) && has(bin));
+  return chrome && /chrome/i.test(browser)
+    ? [...chrome, ...profile(), url]
+    : null;
+}
 // Whether a built-in name opens something on this computer.
 const ready = (name) =>
   Object.hasOwn(apps, name) && apps[name].some(([bin]) => onPath(bin));
-module.exports = { installed, findApp, commandFor, ready, key };
+module.exports = {
+  installed,
+  findApp,
+  commandFor,
+  pageCommand,
+  chromeProfile,
+  ready,
+  key,
+};
