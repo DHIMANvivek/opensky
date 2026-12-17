@@ -1291,19 +1291,49 @@ function warm() {
 }
 // Someone who asked by voice can answer by voice, without the key.
 let byVoice = false,
-  question = "";
+  question = "",
+  doubted = "";
 const asks = (message) =>
   /\?["”’')*\s]*$|\?\s/.test(message.trim().split("\n").at(-1));
-function replied(message) {
+function replied(message, checking) {
   finish(message);
   if (!driver.hypr || !byVoice || voice || showingSettings || reviewing())
     return;
   if (!asks(message) || bar.isDestroyed() || !bar.isVisible()) return;
   question = message;
-  talk.answer();
+  setContext(message);
+  talk.answer(checking);
+}
+// Names are the hardest words to hear. The window in front and the question
+// being answered often hold them. This never leaves the computer.
+const examples =
+  "Open WhatsApp. Open the terminal. Take a screenshot. Turn up the volume. Scroll down.";
+let context = examples;
+function setContext(asked = "") {
+  const words = (text) =>
+    text
+      .replace(/[^\p{L}\p{N} .,:'&+-]/gu, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 90);
+  context = [examples, words(asked)].filter(Boolean).join(" ");
+  if (!driver.hypr) return;
+  driver
+    .layout()
+    .then(({ active }) => {
+      const title = active?.pid !== process.pid && !mail.isMail(active);
+      const name = title && words(active?.title || "");
+      if (name) context = `On screen: ${name}. ${context}`;
+    })
+    .catch(() => {});
 }
 // Hold Alt, or the microphone button, and speak. Letting go sends it.
 const talk = new Talk({
+  early() {
+    ui("ear", true);
+    setContext();
+  },
+  late: () => ui("ear", false),
   start(answering) {
     // Speaking again takes over from whatever is still running.
     if (busy) {
@@ -1328,18 +1358,41 @@ const talk = new Talk({
       signal,
       languageCode(config.language),
       app.getLocale().split("-")[0],
+      context,
     );
   },
-  nothing(seconds) {
+  nothing(seconds, unclear) {
     ui("partial", "");
+    if (unclear)
+      return finish("I didn’t catch that. Hold Alt and say it again.");
     finish(seconds < 1.5 ? "" : "I didn’t hear anything. Hold Alt and speak.");
   },
   quiet() {
     ui("reset");
     finish(question);
   },
+  // Half understood. Asking is quicker than saying it again, and safer than
+  // doing it.
+  doubt(text) {
+    ui("partial", "");
+    byVoice = true;
+    if (doubted) {
+      doubted = "";
+      return finish("I didn’t catch that. Hold Alt and say it again.");
+    }
+    doubted = text;
+    replied(`Did you say “${text}”?`, true);
+  },
   async submit(text) {
     byVoice = true;
+    const asked = doubted;
+    doubted = "";
+    if (asked) {
+      if (/^(?:yes|yeah|yep|yup|correct|right)\b.{0,12}$/i.test(text))
+        text = asked;
+      else if (/^(?:no|nope)$/i.test(text)) return replied("What did you say?");
+      else text = text.replace(/^(?:no|nope)\b[,. ]+/i, "");
+    }
     ui("said", text);
     if (/^(?:stop|cancel|never ?mind|nothing)$/i.test(text))
       return finish("Stopped");
@@ -1365,7 +1418,7 @@ function talkKey(down) {
 }
 ipcMain.on("talk", (_, down) => talkKey(down === true));
 ipcMain.on("talkDone", () => {
-  if (!talk.now?.ending) return;
+  if (!talk.now?.ended) return;
   busy = true;
   ui("busy", true);
   watchEscape();
@@ -1382,6 +1435,7 @@ function noAnswer() {
 ipcMain.on("command", (_, input) => {
   noAnswer();
   byVoice = false;
+  doubted = "";
   return runCommand(input);
 });
 async function runCommand(input) {
