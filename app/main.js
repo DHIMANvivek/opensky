@@ -1343,10 +1343,12 @@ const talk = new Talk({
     }
     clearTimeout(idleTimer);
     if (!bar.isVisible()) visibility.reveal();
+    if (showingSettings) ui("closeSettings");
+    showingSettings = false;
     // Keep the question in view while it is being answered.
-    ui("talk", answering ? "answer" : true);
+    ui("talk", answering && question ? "answer" : true);
     if (answering) watchEscape();
-    else status(tr("Listening…"));
+    if (!answering || !question) status(tr("Listening…"));
     warm();
   },
   end: () => ui("talk", false),
@@ -1369,7 +1371,7 @@ const talk = new Talk({
   },
   quiet() {
     ui("reset");
-    finish(question);
+    finish(question || "I didn’t hear anything. Click the mic and speak.");
   },
   // Half understood. Asking is quicker than saying it again, and safer than
   // doing it.
@@ -1412,11 +1414,21 @@ function talkKey(down) {
     tapped = !!talk.now?.waiting;
     return talk.up();
   }
-  if (voice || reviewing() || showingSettings || !config.onboarded) return;
+  if (voice || reviewing() || !config.onboarded) return;
   if (!bar || bar.isDestroyed()) return;
   talk.down();
 }
-ipcMain.on("talk", (_, down) => talkKey(down === true));
+// The button works like the key while it is held. A click listens without
+// holding, and sends after a pause or the next click.
+ipcMain.on("talk", (_, down) => {
+  const clicked = down !== true && !!talk.now?.waiting;
+  talkKey(down === true);
+  if (!clicked) return;
+  tapped = false;
+  question = "";
+  setContext();
+  talk.answer();
+});
 ipcMain.on("talkDone", () => {
   if (!talk.now?.ended) return;
   busy = true;
