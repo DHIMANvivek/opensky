@@ -40,6 +40,8 @@
 
 # An open-source alternative to [OpenAI Skydive](https://openai.com/index/meet-skydive/)
 
+> **About this fork:** on Hyprland it adds hold-to-talk, automatic backup models and full control without approval prompts, except for mail and very important actions. [Read what changed](docs/linux.md#hold-to-talk-permissions-and-backups-on-hyprland) before using it, because it clicks, types and runs commands without asking.
+
 **Opensky lets you control your desktop by voice or text on macOS, Windows and Linux.**
 
 On a video call with an unfamiliar toolbar? Try **“Point to the mute button.”** Browsing a gallery? Try **“Download the one with the rings.”** Opensky can open apps, click, type and work across windows.

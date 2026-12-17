@@ -59,6 +59,7 @@
           ><span class="waves"><i></i><i></i><i></i><i></i><i></i></span>
         </button>
       </form>
+      <div id="said" dir="auto" hidden></div>
       <section id="response" hidden>
         <div role="status" id="answer" dir="auto"></div>
         <button id="dismiss" title="Dismiss">×</button>
@@ -123,6 +124,7 @@
           </div>
           <select id="provider">
             <option value="chatgpt">ChatGPT subscription · Codex</option>
+            <option value="claude">Claude subscription · Claude Code</option>
             <option value="gemini">Gemini Live · Google AI Studio</option>
             <option value="routerlive">Gemini Live · OpenRouter</option>
             <option value="api">OpenAI API · Realtime</option>
@@ -258,14 +260,15 @@
           <label class="row" for="pointerMode">
             Pointer tolerance
             <select id="pointerMode" aria-describedby="pointerHint">
+              <option value="ignore">Ignore my mouse</option>
               <option value="sensitive">Sensitive · 5 px</option>
               <option value="standard">Standard · 10 px</option>
               <option value="controller">Controller · 16 px</option>
             </select>
           </label>
           <p id="pointerHint">
-            Choose Controller for stick drift. Larger movements still pause
-            Opensky. Changes apply immediately.
+            With Ignore my mouse, only Esc or Stop interrupts Opensky. Otherwise
+            larger movements pause it. Choose Controller for stick drift.
           </p>
           <div class="permission">
             <div>
@@ -301,6 +304,16 @@
             rows="3"
           ></textarea>
           <label class="row"
+            >Ask before clicking and typing<input
+              type="checkbox"
+              id="askFirst"
+              aria-describedby="askHint"
+          /></label>
+          <p id="askHint">
+            When off, the AI clicks, types and presses keys without asking. Move
+            the mouse to stop it.
+          </p>
+          <label class="row"
             >Slower mouse movement <input type="checkbox" id="slow"
           /></label>
           <p>
@@ -326,6 +339,7 @@
     <script src="i18n.js"></script>
     <script src="bar.js"></script>
     <script src="gateway-url.js"></script>
+    <script src="drag.js"></script>
     <script src="setup.js"></script>
     <script src="setup-guide.js"></script>
   </body>

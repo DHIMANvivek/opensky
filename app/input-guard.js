@@ -1,7 +1,15 @@
 // Distances use the logical screen coordinates reported by the desktop.
-const limits = { sensitive: 5, standard: 10, controller: 16 };
+// "ignore" lets the person keep using the mouse. Opensky then aims again just
+// before every click instead of pausing.
+const limits = {
+  ignore: Infinity,
+  sensitive: 5,
+  standard: 10,
+  controller: 16,
+};
 function pointerMode(value, platform = process.platform) {
   if (typeof value === "string" && Object.hasOwn(limits, value)) return value;
+  if (platform === "linux") return "ignore";
   return platform === "win32" ? "standard" : "sensitive";
 }
 

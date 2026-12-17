@@ -53,6 +53,12 @@ main:has(#settings[hidden]) {
   padding: 5px 6px 5px 10px;
   -webkit-app-region: drag;
 }
+.hyprland #command,
+.hyprland header {
+  -webkit-app-region: no-drag;
+  cursor: grab;
+  touch-action: none;
+}
 img {
   -webkit-user-drag: none;
   margin-right: 6px;
@@ -179,10 +185,29 @@ i:first-child,
 i:last-child {
   height: 8px;
 }
+.voice .waves {
+  transform: scaleY(calc(0.45 + var(--level, 0) * 0.9));
+  transition: transform 0.06s linear;
+}
 @keyframes pulse {
   to {
     transform: scaleY(0.3);
   }
+}
+#said {
+  margin: 0 14px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  max-height: 5.5em;
+  overflow-y: auto;
+}
+#said::before {
+  content: "You: ";
+  font-weight: 600;
+  color: var(--blue);
 }
 #response,
 #settings {

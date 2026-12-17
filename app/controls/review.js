@@ -60,7 +60,7 @@ function patchMatches(old, current, step) {
 let pending,
   counter = 0;
 const shortcut = "CommandOrControl+Shift+Enter";
-function approve({ step, item, frame, signal }, tr) {
+function approve({ step, item, frame, signal, area }, tr) {
   if (signal.aborted || pending) return Promise.resolve(false);
   const click = step.action.includes("click");
   const details = click
@@ -83,6 +83,9 @@ function approve({ step, item, frame, signal }, tr) {
       copy_region: "Copy screenshot",
       press: "Press keys",
       type: "Type text",
+      window: "Close window",
+      confirm: "Important action",
+      mail: "Use your mail",
     }[step.action],
   );
   const marker = click ? {} : null;
@@ -103,7 +106,7 @@ function approve({ step, item, frame, signal }, tr) {
       .toDataURL();
   }
   return new Promise((resolve) => {
-    const { x, y, width, height } = screen.getPrimaryDisplay().workArea;
+    const { x, y, width, height } = area || screen.getPrimaryDisplay().workArea;
     const panel = new BrowserWindow({
       focusable: false,
       frame: false,
@@ -156,7 +159,10 @@ function approve({ step, item, frame, signal }, tr) {
     const cancel = () => finish(false);
     pending = panel;
     counter++;
-    const timer = setTimeout(cancel, 24000);
+    const timer = setTimeout(
+      cancel,
+      ["confirm", "mail"].includes(step.action) ? 60000 : 24000,
+    );
     signal.addEventListener("abort", cancel, { once: true });
     ipcMain.on("opensky:review", respond);
     ipcMain.on("opensky:painted", painted);

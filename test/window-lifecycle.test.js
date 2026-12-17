@@ -90,3 +90,35 @@ test("watchActiveWindow cleanup stops polling immediately", async () => {
   await delay(30);
   assert.equal(reads, 0);
 });
+
+test("focus that Hyprland gives a restored bar goes back, but a person keeps theirs", async () => {
+  const { EventEmitter } = require("node:events");
+  const { Visibility } = require("../app/visibility");
+  const win = Object.assign(new EventEmitter(), {
+    visible: true,
+    isDestroyed: () => false,
+    isFocused: () => false,
+    isVisible: () => win.visible,
+    hide: () => (win.visible = false),
+    showInactive: () => (win.visible = true),
+  });
+  let released = 0;
+  const bar = new Visibility(win, () => released++);
+  bar.park();
+  bar.restore();
+  win.emit("focus");
+  assert.equal(released, 1);
+  win.emit("focus");
+  assert.equal(released, 1);
+  bar.park();
+  bar.restore();
+  bar.keep();
+  win.emit("focus");
+  assert.equal(released, 1);
+  assert.equal(win.listenerCount("focus"), 0);
+  // Other platforms never watch for it.
+  const other = new Visibility(win);
+  other.park();
+  other.restore();
+  assert.equal(win.listenerCount("focus"), 0);
+});

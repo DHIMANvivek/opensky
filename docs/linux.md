@@ -1,6 +1,6 @@
 # Linux and Omarchy
 
-The Linux x64 build works with **X11** and has experimental support for **Omarchy with Hyprland**. On Hyprland, use one active display. Opensky can’t control other Wayland desktops yet. Run it as your regular user. Don’t grant root or raw input device access.
+The Linux x64 build works with **X11** and has experimental support for **Omarchy with Hyprland**. On Hyprland with several displays, Opensky works on the one you’re using. Opensky can’t control other Wayland desktops yet. Run it as your regular user. Don’t grant root or raw input device access.
 
 ## 1. Install the desktop tools
 
@@ -58,6 +58,10 @@ Hyprland can intercept Ctrl + Space and Esc. Run `omarchy menu keybindings --pri
 | Super + Alt + O | `opensky` | Open Opensky or bring the bar back. |
 | Super + Alt + Esc | `opensky --stop` | End the session and hide the bar. |
 
+Drag the Opensky logo to move the bar, also to another display. Super + dragging with the left mouse button works too. Opensky reopens the bar in the same place on whichever display you’re using.
+
+Say or type `open` and the name of any app in your launcher, such as `open tweaks`. Opensky includes those app names when it sends a request to your AI provider.
+
 If Opensky is outside your `PATH`, use the absolute path in both bindings. Try the stop shortcut before asking a model to control your desktop.
 
 ## 4. Check your setup
@@ -78,3 +82,13 @@ If you use display scaling, check that the pointer lands where you expect. **Sto
 - **The bar or pointer is misplaced.** The bar uses XWayland for positioning. On Hyprland, Opensky reads the display size and cursor position with `hyprctl` and moves the pointer with the Lua dispatcher. See [Omarchy bindings](https://github.com/basecamp/omarchy/blob/master/config/hypr/bindings.lua) and [Hyprland dispatchers](https://wiki.hypr.land/configuring/core/dispatchers/).
 - **Typing, clicking or capture fails.** On Hyprland, `wtype` sends keystrokes, `wlrctl` handles clicks and scrolling, and `grim` captures screenshots. Screen recording uses Electron and may require desktop portal support.
 - **An app won’t open.** Check the [app mappings](../app/linux.js). For example, `open files` uses `xdg-open`, `open calculator` needs `gnome-calculator` and `open notes` needs Obsidian.
+
+## Hold to talk, permissions and backups on Hyprland
+
+These apply to this fork.
+
+- **Tap Left Alt** to open Opensky. **Hold it, speak, and let go** to send. The microphone is open only while the key, or the microphone button, is down. Speech is written down by a local Whisper server on port 8178. The bar shows what it heard as "You: …". The shortcut is in [opensky.lua](../packaging/omarchy/opensky.lua).
+- **Microphone.** A connected Bluetooth microphone is used first, then the built-in one, then the system's default.
+- **Permissions.** Opensky acts without asking. There are two exceptions. Any use of mail, such as Gmail, needs a yes for each request, and mail windows are blacked out in screenshots until then. This is checked in code by window title, window class and web address. The model is also told to ask before payments, permanent deletion of important data, security changes and shutting down. Typed commands that can't be undone, such as `rm -rf`, always ask. To review every click and keystroke instead, turn on **Ask before clicking and typing**.
+- **Mouse.** You can keep using the mouse while Opensky works. Press Esc to stop it. Choose another **Pointer tolerance** in Settings to pause on movement.
+- **Backups.** If a model is rate limited, signed out or silent, the request moves to the next one: your other ChatGPT models, then Claude through Claude Code, then connections with a saved API key. Those services then receive your request and screenshots.

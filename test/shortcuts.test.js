@@ -23,7 +23,6 @@ test("allow only named folders and apps, including polite spoken requests", () =
   for (const input of [
     "open ../Documents",
     "open the chrome folder",
-    "open https://example.com",
     "don't open Chrome",
     "open constructor",
     "click and scroll down",
@@ -200,3 +199,50 @@ for (const Client of [LocalVision, Vercel])
       ]);
     },
   );
+
+test("websites open by spoken name or as a full address from a model", () => {
+  for (const [input, url] of [
+    ["open gmail.com", "https://gmail.com"],
+    ["Hey Opensky, open Gmail.com please.", "https://gmail.com"],
+    ["go to http://github.com/Saad/Repo", "https://github.com/Saad/Repo"],
+  ]) {
+    const step = local(input);
+    assert.deepEqual(step, { action: "open", text: url });
+    validate([step]);
+    validate([{ ...step }]);
+  }
+  for (const text of [
+    "http://example.com",
+    "file:///etc/passwd",
+    "javascript:alert(1)",
+    "https://user:secret@example.com",
+    "https://example.com/a b",
+  ])
+    assert.throws(
+      () => validate([{ action: "open", text }]),
+      /Unsupported app/,
+    );
+  for (const input of [
+    "open readme.md",
+    "open user@example.com",
+    "open file:///etc/passwd",
+    "open javascript:alert(1)",
+    "open example.com?token=1",
+    "open example.com and sign in",
+    "open localhost",
+    "open 10.0.0.1",
+  ])
+    assert.equal(local(input), undefined, input);
+});
+
+test("everyday ways of asking don't change the command", () => {
+  for (const text of [
+    "Hey Opensky, open gmail.com",
+    "Okay, can you please open gmail.com",
+    "please could you open gmail.com please",
+    "I want you to open gmail.com",
+  ])
+    assert.equal(local(text, "auto").text, "https://gmail.com", text);
+  assert.equal(local("just scroll down", "auto").action, "scroll");
+  assert.equal(local("I want to know the time", "auto"), undefined);
+});

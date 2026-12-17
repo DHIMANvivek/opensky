@@ -39,3 +39,11 @@ test("clamp to usable space on a small display", () => {
   const small = { x: 0, y: 22, width: 350, height: 514 };
   assert.deepEqual(new BarBounds().place(small, null, 800, true), small);
 });
+
+test("a position rounded by display scaling is not a drag", () => {
+  const bar = new BarBounds();
+  const dragged = { x: -360, y: 818, ...compact };
+  const answer = bar.place(area, dragged, 211);
+  const rounded = { ...answer, x: answer.x + 1, y: answer.y - 1 };
+  assert.deepEqual(bar.place(area, rounded, compact.height), dragged);
+});

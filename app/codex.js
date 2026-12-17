@@ -3,7 +3,13 @@ const { createInterface } = require("node:readline");
 const { homedir, tmpdir } = require("node:os");
 const { join, dirname, delimiter } = require("node:path");
 const { existsSync, realpathSync } = require("node:fs");
-const { tool, validate, maxSteps, LocalCommands } = require("./commands");
+const {
+  tool,
+  validate,
+  spoken,
+  maxSteps,
+  LocalCommands,
+} = require("./commands");
 const { ready, transcribe } = require("./local-services");
 const { instructions } = require("./realtime");
 const { Speech } = require("./speech");
@@ -150,11 +156,13 @@ class Server {
   }
 }
 
+const voicePause = 30; // 600 ms
 // Only exact, single navigation commands can bypass a ChatGPT turn.
 function navigation(step) {
   return (
     step?.action === "scroll" ||
     step?.action === "open" ||
+    (["window", "shortcut"].includes(step?.action) && spoken(step)) ||
     (step?.action === "press" &&
       /^(?:primary\+[0-9tfl=-]|ctrl\+(?:shift\+)?tab|pageup|pagedown)$/.test(
         step.text,
@@ -165,11 +173,17 @@ function navigation(step) {
 class Subscription {
   constructor(_, callbacks, Transport = Server) {
     Object.assign(this, callbacks);
+    this.service ??= "ChatGPT";
     this.generation = 0;
     this.rate = this.localVoice ? 16000 : 24000;
     this.server = new Transport();
     this.server.onError = (message) => this.fail(message);
     this.server.onEvent = (msg) => {
+      // A fast reply can arrive before the turn it belongs to is known.
+      if (this.starting) {
+        this.starting.push(msg);
+        return;
+      }
       const g = this.generation;
       this.receive(msg).catch((e) => {
         if (this.generation === g) this.fail(e.message);
@@ -177,12 +191,22 @@ class Subscription {
     };
     this.speech = new Speech(
       () => {
+        // With Whisper, a noise isn't a request. Only words may replace one
+        // that is already running.
+        if (this.localVoice && (this.working || this.voiceTurn)) {
+          this.resumed = performance.now();
+          return;
+        }
         this.interrupt();
         this.status("Listening…");
       },
       (url, pending) => {
         const g = this.generation;
-        this.ask(null, url, pending).catch((e) => {
+        const turn =
+          this.localVoice && (this.working || this.voiceTurn)
+            ? this.interject(url, pending)
+            : this.ask(null, url, pending);
+        turn.catch((e) => {
           if (g === this.generation) this.fail(e.message);
         });
       },
@@ -192,9 +216,14 @@ class Subscription {
     if (this.localVoice) {
       this.shortcuts ??= new LocalCommands();
       this.request ??= fetch;
-      this.speech.useLocalTranscription((audio, signal) =>
-        transcribe(audio, this.request, signal, this.language),
+      this.speech.useLocalTranscription(
+        (audio, signal) =>
+          transcribe(audio, this.request, signal, this.language, this.home),
+        this.partial && ((text) => this.partial(text)),
       );
+      // People pause between words. 260 ms cuts sentences into pieces, and
+      // each piece replaces the one before it.
+      this.speech.pauseBlocks = voicePause;
     }
     this.ready = this.start();
     this.ready.catch((e) => this.fail(e.message));
@@ -204,6 +233,7 @@ class Subscription {
       throw Error("Sign in with ChatGPT in Opensky Settings.");
     const { data } = await this.server.request("model/list");
     const models = require("./providers").codexModels(data);
+    this.catalog?.(models.map((m) => m.id));
     const model = this.model
       ? models.find((m) => m.id === this.model)
       : models[0];
@@ -212,7 +242,7 @@ class Subscription {
     this.hasAudio = model.audio;
     // Recheck the live account catalog before requesting higher usage.
     this.tier = model.tiers.find((t) => t.id === this.speed)?.id;
-    if (this.tier) this.speech.pauseBlocks = 13;
+    if (this.tier && !this.localVoice) this.speech.pauseBlocks = 13;
     this.selected?.(model.id);
     const { thread } = await this.server.request("thread/start", {
       model: model.id,
@@ -248,6 +278,29 @@ class Subscription {
   audio(bytes) {
     this.speech.push(bytes);
   }
+  async interject(audio, pending) {
+    const g = this.generation;
+    const earlier = this.hearing;
+    const controller = (this.voiceTurn =
+      pending?.controller ?? new AbortController());
+    const text = await this.speech
+      .transcript(audio, controller.signal, pending)
+      .catch(() => "");
+    // Words that are still being written down come first.
+    await earlier?.catch(() => {});
+    if (this.closed || g !== this.generation) return;
+    if (this.voiceTurn === controller) this.voiceTurn = null;
+    if (!text) return;
+    // Someone who pauses to think is still on the same request. Once anything
+    // has been done for it, new words are a new request.
+    const { heard } = this;
+    const same = heard && this.resumed - heard.at < 2500;
+    this.interrupt();
+    return this.ask(null, audio, {
+      controller: new AbortController(),
+      result: Promise.resolve(same ? heard.text + " " + text : text),
+    });
+  }
   async ask(text, audio, pending) {
     const g = this.generation;
     const turnController =
@@ -255,34 +308,43 @@ class Subscription {
         ? (pending?.controller ?? new AbortController())
         : null;
     if (turnController) this.voiceTurn = turnController;
-    if (!this.threadId) this.status("Connecting to ChatGPT…");
+    if (!this.threadId) this.status("Connecting to " + this.service + "…");
     await this.ready;
     if (this.closed || g !== this.generation) return;
     this.arm();
     if (turnController) {
       this.status("Transcribing locally…");
-      text = await this.speech.transcript(
+      this.heard = null;
+      const hearing = (this.hearing = this.speech.transcript(
         audio,
         turnController.signal,
         pending,
-      );
+      ));
+      text = await hearing;
       if (this.closed || g !== this.generation) return;
-      this.voiceTurn = null;
+      if (this.hearing === hearing) this.hearing = null;
+      if (this.voiceTurn === turnController) this.voiceTurn = null;
       if (!text) return this.done("Listening…");
+      this.partial?.(text);
+      this.heard = { text, at: performance.now() };
       const step = this.shortcuts.match(text, this.language);
       if (navigation(step)) {
         const result = await this.act(validate([step]), true);
         if (this.closed || g !== this.generation) return;
+        this.heard = null;
         this.shortcuts.completed(step);
         return this.done(result || "Done · " + text);
       }
       if (this.point && (await this.point(text))) {
+        this.heard = null;
         if (!this.closed && g === this.generation) this.done("Marked");
         return;
       }
       if (this.closed || g !== this.generation) return;
       audio = null;
     }
+    this.working = true;
+    if (!turnController) this.heard = null;
     this.status("Looking…");
     const url = await this.frame();
     if (this.closed || g !== this.generation) return;
@@ -296,17 +358,26 @@ class Subscription {
         ? { type: "audio", url: audio }
         : { type: "text", text, text_elements: [] },
     ];
-    const { turn } = await this.server.request("turn/start", {
-      threadId: this.threadId,
-      input,
-      effort: "low",
-      ...(this.tier ? { serviceTierForTurn: this.tier } : {}),
-    });
+    const early = (this.starting = []);
+    const { turn } = await this.server
+      .request("turn/start", {
+        threadId: this.threadId,
+        input,
+        effort: "low",
+        ...(this.tier ? { serviceTierForTurn: this.tier } : {}),
+      })
+      .finally(() => {
+        if (this.starting === early) this.starting = null;
+      });
     if (g !== this.generation || this.closed) {
       this.abort(turn.id);
       return;
     }
     this.current = { id: turn.id, reply: "", rounds: 0 };
+    for (const event of early) {
+      if (this.closed || g !== this.generation) return;
+      await this.receive(event);
+    }
   }
   async receive({ id, method, params: p }) {
     const active = this.current;
@@ -323,16 +394,19 @@ class Subscription {
       if (active.pending || id == null || active.seen?.has(id))
         throw Error("Paused · Duplicate or overlapping tool request.");
       (active.seen ??= new Set()).add(id);
-      if (p.tool !== "desktop" || ++active.rounds > 20)
+      if (p.tool !== "desktop" || ++active.rounds > 60)
         throw Error("Paused. Ask to continue.");
       const steps = p.arguments?.steps;
-      // Codex can exceed the schema limit by appending a wait. Let it
-      // replan once, before any input is sent. Never replay a partial batch.
-      if (
-        Array.isArray(steps) &&
-        steps.length > maxSteps &&
-        !active.replanned
-      ) {
+      // Codex can exceed the schema limit by appending a wait, or pick a key
+      // or app that doesn't exist. Let it replan once, before any input is
+      // sent. Never replay a partial batch.
+      let rejected = "";
+      try {
+        validate(steps);
+      } catch (e) {
+        rejected = e.message;
+      }
+      if (rejected && !active.replanned) {
         active.replanned = true;
         this.server.send({
           id,
@@ -341,7 +415,7 @@ class Subscription {
             contentItems: [
               {
                 type: "inputText",
-                text: `No actions ran. Send at most ${maxSteps} actions including waits, then inspect the screen before continuing.`,
+                text: `No actions ran. ${rejected}. Send at most ${maxSteps} actions including waits, then inspect the screen before continuing. Shortcuts need a key such as enter, tab or a letter; meta, ctrl, alt and shift can't be pressed alone. Apps need a listed name.`,
               },
             ],
           },
@@ -349,6 +423,7 @@ class Subscription {
         return;
       }
       active.pending = true;
+      this.heard = null;
       let result;
       try {
         result = await this.act(validate(steps));
@@ -384,10 +459,13 @@ class Subscription {
       active.reply = p.item.text;
     if (method === "turn/completed") {
       if (active.pending)
-        throw Error("ChatGPT ended the turn during an action.");
+        throw Error(this.service + " ended the turn during an action.");
       this.current = null;
+      this.working = false;
       if (p.turn.status !== "completed")
-        throw Error(p.turn.error?.message || "ChatGPT request interrupted.");
+        throw Error(
+          p.turn.error?.message || this.service + " request interrupted.",
+        );
       this.done(active.reply || "Done");
     }
   }
@@ -397,6 +475,8 @@ class Subscription {
       .catch(() => {});
   }
   interrupt() {
+    this.working = false;
+    this.starting = null;
     this.generation++;
     this.voiceTurn?.abort();
     this.voiceTurn = null;
@@ -407,6 +487,7 @@ class Subscription {
   }
   close() {
     this.closed = true;
+    this.starting = null;
     this.generation++;
     this.voiceTurn?.abort();
     this.voiceTurn = null;

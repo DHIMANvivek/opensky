@@ -40,6 +40,7 @@ const defaults = {
   studio: "",
   minicpm: "MiniCPM-o 4.5",
   chatgpt: "",
+  claude: "sonnet",
 };
 
 // Keep an explicit choice, including a subscription or local model, across launches.
@@ -121,6 +122,7 @@ function saveConfig(config, prefs, storage, env = process.env) {
     provider: id,
     models: { ...config.models, [id]: model },
     slow: !!prefs.slow,
+    askFirst: prefs.askFirst === true,
     shareControls: id !== "minicpm" && prefs.shareControls === true,
     localVoice:
       id === "chatgpt" && typeof prefs.localVoice === "boolean"

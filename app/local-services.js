@@ -156,7 +156,21 @@ const vocabulary = {
   ja: "デスクトップ、電卓、ブラウザ、メール、設定、カレンダー。",
   ko: "데스크톱, 계산기, 브라우저, 메일, 설정, 달력.",
 };
-async function transcribe(wav, request, signal, language) {
+// A second of speech is too little to tell languages apart. Unless Whisper is
+// sure, prefer the language this computer is set to.
+function misheard({ language_probabilities: odds }, home) {
+  if (!odds || !whisperLanguage(home) || whisperLanguage(home) === "auto")
+    return false;
+  const [best, sure] =
+    Object.entries(odds).sort((a, b) => b[1] - a[1])[0] || [];
+  return !!best && best !== whisperLanguage(home) && sure < 0.85;
+}
+// Whisper invents words for noise. This is its own test for that.
+const silent = (segments) =>
+  Array.isArray(segments) &&
+  segments.length > 0 &&
+  segments.every((s) => s.no_speech_prob > 0.6 && s.avg_logprob < -1);
+async function transcribe(wav, request, signal, language, home) {
   const token = whisperLanguage(language);
   if (!token)
     throw Error(
@@ -168,7 +182,10 @@ async function transcribe(wav, request, signal, language) {
     new Blob([Buffer.from(wav.split(",")[1], "base64")], { type: "audio/wav" }),
     "command.wav",
   );
-  form.append("response_format", "json");
+  form.append(
+    "response_format",
+    token === "auto" && home ? "verbose_json" : "json",
+  );
   form.append("temperature", "0");
   form.append("language", token);
   form.append("translate", "false");
@@ -187,9 +204,14 @@ async function transcribe(wav, request, signal, language) {
   });
   if (!res.ok)
     throw Error("Local speech recognition failed. Check whisper-server.");
-  const { text } = await res.json();
+  const reply = await res.json();
+  const { text } = reply;
   if (typeof text !== "string") throw Error("Missing local transcript.");
+  if (token === "auto" && misheard(reply, home))
+    return transcribe(wav, request, signal, home);
+  if (silent(reply.segments)) return "";
   const trimmed = text
+    .replace(/\s+/g, " ")
     .trim()
     .replace(/[.!?。]+$/u, "")
     .trim();

@@ -20,6 +20,9 @@ const korean = {
   "Copy screenshot": "화면 캡처 복사",
   "Press keys": "키 누르기",
   "Type text": "텍스트 입력",
+  "Close window": "창 닫기",
+  "Minimized · Say “restore window” to bring it back":
+    "최소화됨 · 되돌리려면 “restore window”라고 말하세요",
   "Replace the clipboard with a screenshot":
     "클립보드를 화면 캡처로 대체합니다",
   "‹ Back": "‹ 뒤로",
@@ -117,8 +120,8 @@ const korean = {
   "Standard apps only. Windows protects elevated windows.":
     "일반 앱만 제어할 수 있습니다. 관리자 권한으로 실행되는 창은 Windows가 보호합니다.",
   "Use Hyprland or an X11 session.": "Hyprland 또는 X11 세션을 사용하세요.",
-  "Hyprland tools found. Use one display.":
-    "Hyprland 도구가 준비됐습니다. 디스플레이를 하나만 사용하세요.",
+  "Hyprland tools found. Opensky works on the display you’re using.":
+    "Hyprland 도구를 찾았습니다. 현재 사용 중인 디스플레이에서 작동합니다.",
   "X11 input via xdotool.": "xdotool을 통해 X11 입력을 제어합니다.",
   "Install grim to capture your display.":
     "화면을 캡처하려면 grim을 설치하세요.",
@@ -164,6 +167,9 @@ const korean = {
   "Custom instructions": "사용자 지정 지침",
   "How should Opensky work with you?": "Opensky가 어떻게 작업하면 좋을까요?",
   "Slower mouse movement": "마우스를 천천히 움직이기",
+  "Ask before clicking and typing": "클릭과 입력 전에 확인",
+  "When off, the AI clicks, types and presses keys without asking. Move the mouse to stop it.":
+    "끄면 AI가 묻지 않고 클릭하고 입력합니다. 멈추려면 마우스를 움직이세요.",
   "While working, Opensky moves to the tray. Use the shortcut to bring it back, or choose Stop from the tray.":
     "작업 중에는 Opensky가 트레이로 이동합니다. 단축키로 다시 열거나 트레이에서 ‘중지’를 선택하세요.",
   "Local commands & shortcuts": "로컬 명령 및 단축키",
@@ -236,6 +242,14 @@ const korean = {
   "No usable ChatGPT session detected. Enter a key above or select ChatGPT to sign in.":
     "사용 가능한 ChatGPT 세션을 찾지 못했습니다. 위에 키를 입력하거나 ChatGPT를 선택하여 로그인하세요.",
   "Connected to ChatGPT": "ChatGPT 연결됨",
+  "Claude subscription · Claude Code": "Claude 구독 · Claude Code",
+  "Uses your Claude Code sign-in and Claude plan limits. Prompts and selected screen images go to Anthropic. Whisper keeps microphone audio on this computer.":
+    "Claude Code 로그인과 Claude 요금제의 사용 한도를 이용합니다. 프롬프트와 일부 화면 이미지가 Anthropic으로 전송됩니다. 마이크 음성은 Whisper가 이 컴퓨터에서만 처리합니다.",
+  "Checking Claude Code…": "Claude Code 연결 확인 중…",
+  "Connected to Claude Code": "Claude Code 연결됨",
+  "Run “claude auth login” in a terminal.":
+    "터미널에서 ‘claude auth login’을 실행하세요.",
+  "Check again": "다시 확인",
   "Sign in to load your models.": "모델을 불러오려면 로그인하세요.",
   "No available models": "사용 가능한 모델 없음",
   "Could not load the OpenRouter catalog. Showing the default model.":

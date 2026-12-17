@@ -38,9 +38,19 @@ test("pointer modes have bounded defaults even with malformed preferences", () =
   ]) {
     assert.equal(pointerMode(mode, "win32"), "standard");
     assert.equal(pointerMode(mode, "darwin"), "sensitive");
-    assert.equal(pointerMode(mode, "linux"), "sensitive");
+    assert.equal(pointerMode(mode, "linux"), "ignore");
   }
   assert.equal(pointerMode("controller", "win32"), "controller");
+});
+
+test("moving the mouse never pauses when it is ignored", () => {
+  const moved = watchMovement("ignore");
+  assert.equal(moved({ x: 0, y: 0 }, 0), false);
+  assert.equal(moved({ x: 1900, y: 900 }, 140), false);
+  assert.equal(
+    movedDuringAction("ignore", { x: 0, y: 0 }, { x: 1900, y: 900 }),
+    false,
+  );
 });
 
 test("action drift is relative to the target, including diagonal movement", () => {

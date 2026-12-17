@@ -1,5 +1,16 @@
 const { quickCommand } = require("./languages");
 const { shortcut } = require("./shortcuts");
+const { installed, findApp, ready } = require("./linux-apps");
+const {
+  windowCommand,
+  validWindow,
+  bindFor,
+  shortcuts,
+  windowHelp,
+} = require("./windows");
+const hyprland =
+  process.platform === "linux" &&
+  Boolean(process.env.HYPRLAND_INSTANCE_SIGNATURE);
 const folders = ["desktop", "downloads", "documents", "pictures", "videos"];
 const programs = {
   calendar: ["Calendar", "outlookcal:"],
@@ -18,11 +29,22 @@ const programs = {
   notepad: ["TextEdit", "notepad.exe"],
 };
 const appNames = [...Object.keys(programs), ...folders];
+// Linux can also open anything in the app launcher, by its name there.
+const linuxApp = (name, platform = process.platform) => {
+  if (platform !== "linux") return;
+  return name === "terminal" ? { name } : findApp(name);
+};
+const allNames = () => [
+  ...appNames,
+  ...(process.platform === "linux" ? ["terminal", ...installed().keys()] : []),
+];
 // Every desktop driver accepts these chords.
 const chordPattern =
   "(?:(?:primary|ctrl|alt|shift|meta)\\s*\\+\\s*){0,4}(?:[a-z0-9,./=[\\]-]|space|enter|tab|escape|backspace|delete|home|end|left|right|up|down|pageup|pagedown)";
 const chordOnly = new RegExp("^" + chordPattern + "$", "i");
 
+const polite =
+  /^(?:(?:hey|ok(?:ay)?|now|just|please|can you|could you|would you|i want(?: you)? to|open ?sky),? )+/i;
 function spoken(input) {
   return input
     .trim()
@@ -30,10 +52,43 @@ function spoken(input) {
     .replace(/[.!?]+$/, "")
     .trim()
     .replace(/\s+/g, " ")
-    .replace(/^(?:hey,? )?open ?sky,? /, "")
-    .replace(/^(?:can you |could you )/, "")
-    .replace(/^please,? /, "")
+    .replace(polite, "")
     .replace(/,? please$/, "");
+}
+// Websites and the person's own shortcuts only come from their own words. A
+// model can't name one: its steps are never in this set, whatever they contain.
+const spokenSteps = new WeakSet();
+const own = (step) => {
+  spokenSteps.add(step);
+  return step;
+};
+const fileNames =
+  /\.(?:app|md|txt|pdf|docx?|xlsx?|pptx?|csv|json|js|ts|py|sh|rs|zip|gz|png|jpe?g|gif|svg|mp[34]|mov|html?)$/;
+// A web address a model may open directly, instead of typing it in a browser.
+function address(text) {
+  if (!/^https:\/\/\S{3,2000}$/i.test(text)) return false;
+  try {
+    const url = new URL(text);
+    return !url.username && !url.password && url.hostname.includes(".");
+  } catch {
+    return false;
+  }
+}
+function website(input) {
+  const site =
+    /^(?:open|go to|visit) (?:https?:\/\/)?((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24})(\/[\w\-./~%]*)?$/i.exec(
+      input
+        .trim()
+        .replace(/[.!?]+$/, "")
+        .replace(/\s+/g, " ")
+        .replace(polite, "")
+        .replace(/,? please$/i, ""),
+    );
+  if (!site || fileNames.test(site[1].toLowerCase())) return;
+  return own({
+    action: "open",
+    text: "https://" + site[1].toLowerCase() + (site[2] || ""),
+  });
 }
 function local(input, language, platform = process.platform) {
   const literal = /^(type|label) ([\s\S]+)$/i.exec(input.trim());
@@ -48,11 +103,19 @@ function local(input, language, platform = process.platform) {
   if (
     open &&
     (folders.includes(open[1]) ||
-      (!open[2] && Object.hasOwn(programs, open[1])))
+      (!open[2] &&
+        Object.hasOwn(programs, open[1]) &&
+        (!hyprland || platform !== "linux" || ready(open[1]))))
   )
     return { action: "open", text: open[1] };
+  const site = website(input);
+  if (site) return site;
   const step = shortcut(text, platform);
   if (step) return step;
+  if (hyprland && platform === "linux") {
+    const window = windowCommand(text);
+    if (window) return own({ action: "window", text: window });
+  }
   // Keep punctuation keys (press primary+.) intact.
   const key = new RegExp("^press (" + chordPattern + ")$", "i");
   const chord = key.exec(input.trim()) || key.exec(text);
@@ -60,7 +123,21 @@ function local(input, language, platform = process.platform) {
   if (text === "click") return { action: "click" };
   const record = /^record (\d+)(?: seconds?)?$/.exec(text);
   if (record) return { action: "record", seconds: +record[1] };
-  return quickCommand(input, language);
+  const quick = quickCommand(input, language);
+  if (quick) return quick;
+  const named =
+    /^(?:open|launch|start) (?:up )?(?:(?:my|the) )?(.+?)(?: app(?:lication)?)?(?: (?:in|from) (?:my|the) app(?:lication)?s)?(?: for me)?(?: now)?$/.exec(
+      text,
+    );
+  const app = named && linuxApp(named[1], platform);
+  if (app) return { action: "open", text: app.name };
+  if (hyprland && platform === "linux") {
+    const bind = bindFor(text, shortcuts());
+    if (bind) return own({ action: "shortcut", text: bind.description, bind });
+  }
+  // Known, but not installed. Opening it says so.
+  if (open && !open[2] && Object.hasOwn(programs, open[1]))
+    return { action: "open", text: open[1] };
 }
 
 // Resolve a short follow-up only after a successful local scroll. Never infer
@@ -103,6 +180,9 @@ const actions = [
   "copy_region",
   "record",
   "wait",
+  "confirm",
+  "mail",
+  ...(hyprland ? ["window"] : []),
 ];
 const number = { type: "number", minimum: 0, maximum: 1000 };
 const maxSteps = 8;
@@ -130,8 +210,9 @@ const tool = {
             text: {
               type: "string",
               description:
-                "Literal typing, label, shortcut or app name: " +
-                appNames.join(", "),
+                "Literal typing, for confirm and mail a short plain sentence saying what will happen, label, shortcut, https:// address to open, or app name: " +
+                allNames().join(", ") +
+                (hyprland ? ". For window: " + windowHelp : ""),
             },
             dy: {
               type: "integer",
@@ -151,14 +232,23 @@ function validate(steps) {
   if (!Array.isArray(steps) || !steps.length || steps.length > maxSteps)
     throw Error(`Expected 1–${maxSteps} actions`);
   for (const s of steps) {
+    if (s?.action === "shortcut" && spokenSteps.has(s)) continue;
     if (!s || !actions.includes(s.action)) throw Error("Unsupported action");
+    if (s.action === "window" && !validWindow(s.text))
+      throw Error("Unsupported window command");
     const { action: a, x, y, w, h } = s;
     if (
-      ["open", "type", "press", "label"].includes(a) &&
+      ["open", "type", "press", "label", "confirm", "mail"].includes(a) &&
       (typeof s.text !== "string" || !s.text || s.text.length > 5000)
     )
       throw Error("Invalid text");
-    if (a === "open" && !appNames.includes(s.text))
+    if (
+      a === "open" &&
+      !appNames.includes(s.text) &&
+      !spokenSteps.has(s) &&
+      !address(s.text) &&
+      !linuxApp(s.text)
+    )
       throw Error("Unsupported app");
     if (a === "press" && !chordOnly.test(s.text.trim()))
       throw Error("Unsupported shortcut");
@@ -193,6 +283,7 @@ module.exports = {
   programs,
   folders,
   validate,
+  spoken: (step) => spokenSteps.has(step),
   tool,
   maxSteps,
 };

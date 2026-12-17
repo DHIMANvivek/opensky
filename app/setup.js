@@ -1,5 +1,6 @@
 const names = {
   chatgpt: "ChatGPT",
+  claude: "Claude Code",
   api: "OpenAI",
   gemini: "Google Gemini",
   routerlive: "OpenRouter",
@@ -13,6 +14,8 @@ const names = {
 const descriptions = {
   chatgpt:
     "Uses your Codex sign-in and ChatGPT plan limits. Selected screen images and voice clips go to ChatGPT.",
+  claude:
+    "Uses your Claude Code sign-in and Claude plan limits. Prompts and selected screen images go to Anthropic. Whisper keeps microphone audio on this computer.",
   api: "OpenAI bills Realtime separately from ChatGPT. While listening, audio streams to OpenAI along with selected screen images.",
   gemini:
     "While listening, Google receives mic audio and your primary screen at up to 1 frame/sec, even during silence. Free-tier data may be used to improve Google products.",
@@ -48,7 +51,7 @@ const modelId = () =>
 const chatWhisper = () => selected() === "chatgpt" && $("localVoice").checked;
 const usesWhisper = () =>
   chatWhisper() ||
-  ["studio", "ollama", "vercel", "custom"].includes(selected());
+  ["claude", "studio", "ollama", "vercel", "custom"].includes(selected());
 const languageEntry = () =>
   prefs.languages.find(({ id }) => id === $("language").value);
 const speechBlocked = () => usesWhisper() && languageEntry()?.whisper === false;
@@ -58,7 +61,8 @@ const canSpeak = () =>
     ? localSpeech && choices.some((m) => m.id === modelId())
     : choices.some((m) => m.id === modelId() && m.audio) ||
       selected() === "api" ||
-      (["ollama", "vercel", "custom"].includes(selected()) && localSpeech));
+      (["claude", "ollama", "vercel", "custom"].includes(selected()) &&
+        localSpeech));
 
 function loadLanguages() {
   $("language").replaceChildren(
@@ -132,9 +136,14 @@ function buttons() {
   $("save").disabled =
     checking ||
     (!choices.length &&
-      ["chatgpt", "openrouter", "vercel", "studio", "minicpm"].includes(
-        selected(),
-      ));
+      [
+        "chatgpt",
+        "claude",
+        "openrouter",
+        "vercel",
+        "studio",
+        "minicpm",
+      ].includes(selected()));
   $("secondary").disabled = checking;
 }
 function tabs(name) {
@@ -264,7 +273,7 @@ function populate(list, custom = false) {
     ...list.map(
       (m) =>
         new Option(
-          m.id +
+          (m.name || m.id) +
             (m.audio && (!usesWhisper() || chatWhisper())
               ? tr(" · Voice")
               : ""),
@@ -343,16 +352,21 @@ async function loadProvider(login = false, detect = false, refresh = false) {
   warning();
   $("customBase").hidden = id !== "custom";
   $("api").hidden = !cred;
-  $("plan").hidden = id !== "chatgpt";
+  $("plan").hidden = id !== "chatgpt" && id !== "claude";
   $("chatVoice").hidden = id !== "chatgpt";
   $("localPanel").hidden = !localProviders.includes(id) && !usesWhisper();
   localSpeech = false;
   $("notice").textContent = tr(descriptions[id]);
   $("fallback").hidden = true;
   $("login").hidden = true;
-  $("account").textContent = login
-    ? tr("Finish signing in in your browser…")
-    : tr("Checking ChatGPT…");
+  $("login").textContent =
+    id === "claude" ? tr("Check again") : tr("Sign in ↗");
+  $("account").textContent =
+    id === "claude"
+      ? tr("Checking Claude Code…")
+      : login
+        ? tr("Finish signing in in your browser…")
+        : tr("Checking ChatGPT…");
   if (cred)
     $("keyLabel").textContent =
       id === "custom"
@@ -414,6 +428,33 @@ async function loadProvider(login = false, detect = false, refresh = false) {
       result.models.length ? result.models : [{ id: prefs.models.vercel }],
       true,
     );
+    return;
+  }
+  if (id === "claude") {
+    $("localState").textContent = tr("Checking local Whisper…");
+    populate([]);
+    $("modelList").add(new Option(tr("Checking available models…"), ""));
+    let reason = "";
+    const [list, local] = await Promise.all([
+      sky.invoke("account", false, id).catch((e) => {
+        reason = message(e);
+        return [];
+      }),
+      sky.invoke("gatewayModels", id).catch(() => ({ speech: false })),
+    ]);
+    if (ticket !== generation) return;
+    $("chooseSetup").disabled = false;
+    localSpeech = local.speech;
+    $("localState").textContent = localSpeech
+      ? tr("Whisper ready")
+      : tr("Text only · Start Whisper to use voice");
+    $("account").textContent = list.length
+      ? tr("Connected to Claude Code")
+      : reason || tr("Run “claude auth login” in a terminal.");
+    $("login").hidden = !!list.length;
+    populate(list);
+    if (!list.length)
+      $("modelList").replaceChildren(new Option(tr("No available models"), ""));
     return;
   }
   if (localProviders.includes(id)) {
@@ -651,6 +692,7 @@ async function openSettings(saved, reconnect = false) {
   loadLanguages();
   $("preferences").value = prefs.preferences;
   $("slow").checked = prefs.slow;
+  $("askFirst").checked = prefs.askFirst;
   $("autoListen").checked = prefs.autoListen;
   tabs("Connection");
   resizeBar();
@@ -718,6 +760,7 @@ async function save(listen) {
       remove,
       preferences: $("preferences").value,
       slow: $("slow").checked,
+      askFirst: $("askFirst").checked,
       shareControls: !$("controlOptions").hidden && $("shareControls").checked,
       autoListen: canSpeak() && $("autoListen").checked && (!first || start),
     });
@@ -725,7 +768,7 @@ async function save(listen) {
     closeSettings();
     displayModel(id, prefs.models[id]);
     if (start) await beginVoice();
-    else if (id === "chatgpt") sky.send("warm");
+    else if (["chatgpt", "claude"].includes(id)) sky.send("warm");
   } catch (e) {
     tabs("Connection");
     warning(message(e));
@@ -743,6 +786,7 @@ sky
   .invoke("settings")
   .then(async (saved) => {
     prefs = saved;
+    if (saved.hypr) dragThroughHyprland();
     setUiLanguage(saved.locale);
     applyLanguage(saved);
     if (!saved.onboarded) {
@@ -751,7 +795,7 @@ sky
     }
     displayModel(saved.provider, saved.models[saved.provider]);
     if (saved.autoListen) await beginVoice(true);
-    else if (saved.provider === "chatgpt") sky.send("warm");
+    else if (["chatgpt", "claude"].includes(saved.provider)) sky.send("warm");
   })
   .catch(fail);
 

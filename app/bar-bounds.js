@@ -14,7 +14,12 @@ class BarBounds {
     if (!current) {
       this.center = area.x + area.width / 2;
       this.top = area.y + 12;
-    } else if (current.x !== this.last?.x || current.y !== this.last?.y) {
+    } else if (
+      !this.last ||
+      // Fractional display scaling can round a position by one pixel.
+      Math.abs(current.x - this.last.x) > 1 ||
+      Math.abs(current.y - this.last.y) > 1
+    ) {
       this.center = current.x + current.width / 2;
       this.top = current.y;
     }

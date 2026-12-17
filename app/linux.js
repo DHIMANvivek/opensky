@@ -1,6 +1,8 @@
 // Linux input is deliberately unprivileged. Never interpolate a prompt into a shell.
-const { execFile, spawn } = require("node:child_process");
-const { homedir } = require("node:os");
+const { execFile, execFileSync, spawn } = require("node:child_process");
+const { connect } = require("node:net");
+const { commandFor } = require("./linux-apps");
+const { Windows, keysFor } = require("./windows");
 
 function run(file, args, stdin) {
   return new Promise((resolve, reject) => {
@@ -68,25 +70,8 @@ function chord(value) {
     throw Error("Unsupported shortcut");
   return { mods: parts.map((k) => modifiers[k]), key: symbols[key] || key };
 }
-const apps = {
-  files: ["xdg-open", homedir()],
-  browser: ["xdg-open", "https://www.google.com"],
-  mail: ["xdg-email"],
-  calculator: ["gnome-calculator"],
-  calendar: ["gnome-calendar"],
-  notes: ["obsidian"],
-  chrome: ["chromium"],
-  music: ["spotify"],
-  spotify: ["spotify"],
-  slack: ["slack"],
-  camera: ["snapshot"],
-  settings: ["omarchy-menu"],
-  textedit: ["gnome-text-editor"],
-  notepad: ["gnome-text-editor"],
-};
 function launch(name) {
-  if (!Object.hasOwn(apps, name)) throw Error("Unknown Linux application");
-  const [bin, ...args] = apps[name];
+  const [bin, ...args] = commandFor(name);
   return new Promise((resolve, reject) => {
     const child = spawn(bin, args, { stdio: "ignore", detached: true });
     child.once("error", () =>
@@ -97,6 +82,37 @@ function launch(name) {
       resolve();
     });
   });
+}
+// Hyprland passes on the talk key itself, so nothing has to start first.
+function watchKeys(path, onKey, onTap) {
+  let closed = false,
+    socket,
+    timer;
+  const open = () => {
+    let rest = "";
+    socket = connect(path);
+    socket.setEncoding("utf8");
+    socket.on("data", (data) => {
+      const lines = (rest + data).split("\n");
+      rest = lines.pop();
+      for (const line of lines) {
+        const key = /^custom>>opensky-talk-(down|up|tap)$/.exec(line);
+        if (key?.[1] === "tap") onTap?.();
+        else if (key) onKey(key[1] === "down");
+      }
+    });
+    socket.on("error", () => {});
+    socket.on("close", () => {
+      onKey(false);
+      if (!closed) timer = setTimeout(open, 2000);
+    });
+  };
+  open();
+  return () => {
+    closed = true;
+    clearTimeout(timer);
+    socket.destroy();
+  };
 }
 function linux(env = process.env, exec = run) {
   const hypr = Boolean(env.HYPRLAND_INSTANCE_SIGNATURE);
@@ -109,12 +125,170 @@ function linux(env = process.env, exec = run) {
     if (output.toString().trim() !== "ok")
       throw Error("Hyprland rejected the action. Check your Hyprland version.");
   }
+  async function monitors() {
+    const list = JSON.parse(await exec("hyprctl", ["-j", "monitors"]));
+    return list.map((m, index) => {
+      const rotated = m.transform % 2 === 1;
+      const width = Math.round((rotated ? m.height : m.width) / m.scale);
+      const height = Math.round((rotated ? m.width : m.height) / m.scale);
+      // The part that desktop panels leave free.
+      const [left, top, right, bottom] = m.reserved || [0, 0, 0, 0];
+      return {
+        id: m.id,
+        name: m.name,
+        x: m.x,
+        y: m.y,
+        width,
+        height,
+        area: {
+          x: m.x + left,
+          y: m.y + top,
+          width: width - left - right,
+          height: height - top - bottom,
+        },
+        focused: !!m.focused,
+        index,
+        count: list.length,
+      };
+    });
+  }
+  const plain = (text) => {
+    if (!/^[\w .:-]+$/.test(text)) throw Error("Unsupported window name.");
+    return text;
+  };
+  const target = (address) => {
+    if (!/^0x[0-9a-f]+$/i.test(address)) throw Error("Unknown window.");
+    return 'window = "address:' + address + '"';
+  };
+  const read = async (what) => JSON.parse(await exec("hyprctl", ["-j", what]));
+  // Hyprland can move the pointer to each window that takes focus, and focus each
+  // window the pointer passes over. During a task, the first looks like the
+  // person's own hand and the second sends typing to the wrong window. So pause
+  // both, and put back what the person had. With follow_mouse 2, only a click
+  // changes focus.
+  const pointerRules = ({ warps, follow }) => [
+    "eval",
+    `hl.config({ cursor = { no_warps = ${warps} }, input = { follow_mouse = ${follow} } })`,
+  ];
+  async function ownRules() {
+    const [warps, follow] = await Promise.all(
+      ["cursor:no_warps", "input:follow_mouse"].map(async (name) =>
+        JSON.parse(await exec("hyprctl", ["-j", "getoption", name])),
+      ),
+    );
+    return {
+      warps: Boolean(warps.bool ?? warps.int),
+      follow: Number.isInteger(follow.int) ? follow.int : 1,
+    };
+  }
+  // wtype numbers its keys in its own way, so Hyprland reads Super+M from it as
+  // Super+Escape and runs that shortcut instead. Have it go by the key's name,
+  // for wtype only. A reload of Hyprland's settings drops this.
+  async function keys(args) {
+    await exec("hyprctl", [
+      "eval",
+      'hl.device({ name = "hl-virtual-keyboard-wtype", resolve_binds_by_sym = true })',
+    ]).catch(() => {});
+    await exec("wtype", args);
+  }
+  const windows = new Windows({ read, dispatch, launch });
+  let steady = false,
+    own;
+  let queue = Promise.resolve();
   return {
     hypr,
     launch,
+    monitors,
     typing: () => false,
+    steady(on) {
+      if (!hypr) return Promise.resolve();
+      return (queue = queue
+        .then(async () => {
+          if (on === steady) return;
+          if (on) own = await ownRules();
+          await exec(
+            "hyprctl",
+            pointerRules(
+              on
+                ? { warps: true, follow: own.follow === 1 ? 2 : own.follow }
+                : own,
+            ),
+          );
+          steady = on;
+        })
+        .catch(() => {}));
+    },
+    // Quitting can't wait for another process to answer.
+    steadyNow() {
+      if (!steady) return;
+      steady = false;
+      try {
+        execFileSync("hyprctl", pointerRules(own), { timeout: 1000 });
+      } catch {}
+    },
+    watchTalk(onKey, onTap) {
+      return watchKeys(
+        `${env.XDG_RUNTIME_DIR}/hypr/${env.HYPRLAND_INSTANCE_SIGNATURE}/.socket2.sock`,
+        onKey,
+        onTap,
+      );
+    },
+    async layout() {
+      const [clients, list, active] = await Promise.all(
+        ["clients", "monitors", "activewindow"].map(read),
+      );
+      return { clients, monitors: list, active };
+    },
+    arrange(text) {
+      return windows.run(text);
+    },
+    // Run a shortcut the person set up in Hyprland.
+    async shortcut(bind) {
+      await keys(keysFor(bind));
+    },
+    // Electron can miss that Hyprland gave the keyboard to another window.
+    async hasKeyboard() {
+      return (await read("activewindow")).pid === process.pid;
+    },
+    async activeWindow() {
+      return (await read("activewindow")).address || null;
+    },
+    async focusWindow(address) {
+      await dispatch(`hl.dsp.focus({ ${target(address)} })`);
+    },
+    // Opening an app can also bring up a window on another display.
+    async opened(before, wait = 1200) {
+      const until = Date.now() + wait;
+      while (Date.now() < until) {
+        await new Promise((resolve) => setTimeout(resolve, 60));
+        const now = await this.activeWindow();
+        if (now && now !== before) return;
+      }
+    },
+    // Return the keyboard to the window in use before the bar. "The last
+    // window" can be on another display, so look only at this one.
     async release() {
-      if (hypr) await dispatch("hl.dsp.focus({ last = true })");
+      if (!hypr) return false;
+      const [clients, list] = [await read("clients"), await read("monitors")];
+      const here = list.find((m) => m.focused) || list[0];
+      const spaces = [here?.specialWorkspace?.id, here?.activeWorkspace?.id];
+      for (const id of spaces) {
+        if (!id) continue;
+        const [next] = clients
+          .filter(
+            (w) =>
+              w.workspace.id === id &&
+              w.monitor === here.id &&
+              w.pid !== process.pid &&
+              w.mapped !== false &&
+              !w.hidden,
+          )
+          .sort((a, b) => a.focusHistoryID - b.focusHistoryID);
+        if (!next) continue;
+        await this.focusWindow(next.address);
+        return true;
+      }
+      return false;
     },
     async cursor() {
       const { x, y } = JSON.parse(await exec("hyprctl", ["-j", "cursorpos"]));
@@ -122,21 +296,60 @@ function linux(env = process.env, exec = run) {
         throw Error("Cannot read the Hyprland pointer.");
       return { x, y };
     },
-    async monitor() {
-      const monitors = JSON.parse(await exec("hyprctl", ["-j", "monitors"]));
-      if (monitors.length !== 1)
+    // Without a name, use the display that has focus.
+    async monitor(name) {
+      const list = await monitors();
+      const output = name
+        ? list.find((m) => m.name === name)
+        : list.find((m) => m.focused) || list[0];
+      if (!output)
         throw Error(
-          "Hyprland control currently requires a single active output.",
+          name ? "Display changed. Ask again." : "No active display found.",
         );
-      const { x, y, width, height, scale, transform, name } = monitors[0];
-      const rotated = transform % 2 === 1;
-      return {
-        name,
-        x,
-        y,
-        width: Math.round((rotated ? height : width) / scale),
-        height: Math.round((rotated ? width : height) / scale),
-      };
+      return output;
+    },
+    // Opensky's own windows, by title. Positions use Hyprland's coordinates.
+    async window(title) {
+      const list = JSON.parse(await exec("hyprctl", ["-j", "clients"]));
+      const win = list.find(
+        (w) => w.pid === process.pid && w.title === title && w.mapped !== false,
+      );
+      return win
+        ? {
+            address: win.address,
+            x: win.at[0],
+            y: win.at[1],
+            width: win.size[0],
+            height: win.size[1],
+            monitor: win.monitor,
+          }
+        : null;
+    },
+    async moveWindow(address, { x, y }) {
+      if (!Number.isSafeInteger(x) || !Number.isSafeInteger(y))
+        throw Error("Invalid window position.");
+      await dispatch(
+        `hl.dsp.window.move({ x = ${x}, y = ${y}, ${target(address)} })`,
+      );
+    },
+    async sendWindow(address, monitor) {
+      await dispatch(
+        `hl.dsp.window.move({ monitor = "${plain(monitor)}", ${target(address)} })`,
+      );
+    },
+    // Where a window opens, as a share of the display it opens on, and whether
+    // that gives it the keyboard. Passing the pointer over it never does.
+    async placeWindow(title, place, focus = false) {
+      const { x, y } = place || { x: 0, y: 0 };
+      if (![x, y].every((n) => Number.isFinite(n) && n >= 0 && n <= 1))
+        throw Error("Invalid window position.");
+      const left = `max(0,min(monitor_w-window_w,monitor_w*${x}-window_w*0.5))`;
+      const top = `max(0,min(monitor_h-window_h,monitor_h*${y}))`;
+      const move = place ? `, move = { "${left}", "${top}" }` : "";
+      const rule = `hl.window_rule({ name = "opensky-place", match = { title = "^${plain(title)}$" }, no_initial_focus = ${!focus}, no_follow_mouse = true${move} })`;
+      const output = await exec("hyprctl", ["eval", rule]);
+      if (output.toString().trim() !== "ok")
+        throw Error("Hyprland rejected the window position.");
     },
     async screenshot(output) {
       return exec("grim", ["-o", output, "-t", "png", "-l", "1", "-"]);
@@ -182,7 +395,7 @@ function linux(env = process.env, exec = run) {
       const { mods, key } = chord(value);
       if (hypr) {
         const wtypeMods = mods.map((m) => (m === "super" ? "logo" : m));
-        await exec("wtype", [
+        await keys([
           ...wtypeMods.flatMap((m) => ["-M", m]),
           "-k",
           key,
@@ -202,4 +415,4 @@ function linux(env = process.env, exec = run) {
     },
   };
 }
-module.exports = { linux, chord };
+module.exports = { linux, chord, watchKeys };

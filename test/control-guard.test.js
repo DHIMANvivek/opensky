@@ -287,3 +287,41 @@ test("timeouts cancel a slow native request and discard its late result", async 
   );
   assert.equal(await access.run("snapshot"), null);
 });
+
+test("approvals can be turned off, and typing follows the window, not the pixels", async () => {
+  const run = async ({ asks, windows, step }) => {
+    const asked = [];
+    let frame = 0;
+    const guard = new Guard({
+      bounds: () => null,
+      access: { close() {} },
+      read: async () => "frame " + frame++,
+      approve: async ({ step }) => asked.push(step.action),
+      patchMatches: (a, b) => a === b,
+      asks: () => asks,
+      window: async () => (windows.length > 1 ? windows.shift() : windows[0]),
+      delay: async () => {},
+    });
+    guard.observation = { frame: "seen", map: Promise.resolve([]) };
+    await guard.before(step, async () => {});
+    return asked;
+  };
+  const type = { action: "type", text: "https://youtube.com" };
+  assert.deepEqual(await run({ asks: false, windows: ["a"], step: type }), []);
+  assert.deepEqual(await run({ asks: true, windows: ["a"], step: type }), [
+    "type",
+  ]);
+  await assert.rejects(
+    run({ asks: true, windows: ["a", "b"], step: type }),
+    /target changed/,
+  );
+  // A click still needs the same picture under it.
+  await assert.rejects(
+    run({
+      asks: false,
+      windows: ["a"],
+      step: { action: "click", x: 500, y: 500 },
+    }),
+    /target changed/,
+  );
+});

@@ -1,8 +1,33 @@
 // Only restore a window we parked ourselves. User-initiated hides take priority.
 class Visibility {
-  constructor(win) {
+  constructor(win, release = null) {
     this.win = win;
+    this.release = release;
   }
+  // Hyprland focuses a window when it opens, even one shown as inactive. Hand
+  // that focus back, or the next spoken command looks like a takeover.
+  reveal() {
+    this.keep();
+    if (this.release) {
+      const back = () => {
+        this.keep();
+        this.release();
+      };
+      const timer = setTimeout(() => this.keep(), 300);
+      // Focus during this time isn't the person clicking the bar.
+      this.handing = true;
+      setTimeout(() => (this.handing = false), 400);
+      this.keep = () => {
+        clearTimeout(timer);
+        this.win.off("focus", back);
+        delete this.keep;
+      };
+      this.win.on("focus", back);
+    }
+    this.win.showInactive();
+  }
+  // Leave focus alone once the person opens the bar themselves.
+  keep() {}
   park(point) {
     if (this.win.isDestroyed() || !this.win.isVisible() || this.win.isFocused())
       return false;
@@ -23,8 +48,7 @@ class Visibility {
   restore() {
     if (!this.parked) return;
     this.parked = false;
-    if (!this.win.isDestroyed() && !this.win.isVisible())
-      this.win.showInactive();
+    if (!this.win.isDestroyed() && !this.win.isVisible()) this.reveal();
   }
 }
 

@@ -1,5 +1,6 @@
 const { setTimeout: wait } = require("node:timers/promises");
 const { controlMap, hints, hit, pointTarget, findLabel } = require("./map");
+const { spoken } = require("../commands");
 
 const uncertain =
   "No visible change. Inspect the next image. Do not repeat this input or assume it worked.";
@@ -24,11 +25,13 @@ function needsReview(step, item) {
   if (step.action.includes("click"))
     return !(centerButton(step, item) && navigation.test(item.name));
   if (step.action === "press") return !safeKey.test(step.text);
+  if (step.action === "window")
+    return /^close/.test(step.text) && !spoken(step);
   return ["record", "copy_region", "type"].includes(step.action);
 }
 const mutates = (s) =>
   s.action.includes("click") ||
-  ["type", "press", "scroll", "open"].includes(s.action);
+  ["type", "press", "scroll", "open", "window"].includes(s.action);
 function signature({ action, x, y, dy, text }, item) {
   if (action.includes("click"))
     return JSON.stringify([
@@ -52,6 +55,8 @@ class Guard {
     approve,
     patchMatches,
     showLabel,
+    asks = () => true,
+    window = null,
     delay = wait,
   }) {
     Object.assign(this, {
@@ -61,6 +66,8 @@ class Guard {
       approve,
       patchMatches,
       showLabel,
+      asks,
+      window,
       delay,
     });
     this.reset();
@@ -130,13 +137,16 @@ class Guard {
       if (this.attempt === this.retry)
         throw Error("Paused · That action had no visible effect.");
     }
-    const review = needsReview(step, item);
+    const review = needsReview(step, item) && this.asks();
     if (!click && !review) return {};
     await check();
     const frame = observation?.frame ?? (await this.read());
     if (!observation) this.observation = { frame, map: null };
     signal.throwIfAborted();
     if (!frame) stale();
+    // Keys go to a window, not to a place on the screen. A clock, a video or a
+    // blinking caret elsewhere doesn't change where they end up.
+    const window = !click && this.window ? await this.window() : null;
     if (review) {
       if (!(await this.approve({ step, item, frame, signal })))
         throw Error("Action cancelled");
@@ -147,7 +157,10 @@ class Guard {
     }
     // A target must still look as it did in the proposal after confirmation.
     // This also protects unlabelled controls and apps with no accessibility API.
-    {
+    if (window) {
+      if ((await this.window()) !== window) stale();
+      signal.throwIfAborted();
+    } else {
       const now = await this.read();
       signal.throwIfAborted();
       if (!this.patchMatches(frame, now, step)) stale();
@@ -193,6 +206,11 @@ class Guard {
     const now = await this.read();
     signal.throwIfAborted();
     if (!this.patchMatches(frame, now, step)) stale();
+  }
+  // An app opened on another display. The old screen says nothing about it.
+  elsewhere() {
+    this.observation = this.cached = this.retry = null;
+    this.unverified = false;
   }
   async after(step, more) {
     if (!mutates(step)) return "";

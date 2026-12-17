@@ -1,3 +1,5 @@
+// The person's own Hyprland shortcuts must not change these results.
+delete process.env.HYPRLAND_INSTANCE_SIGNATURE;
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { EventEmitter } = require("node:events");

@@ -2,14 +2,23 @@ const $ = (id) => document.getElementById(id);
 const input = $("prompt");
 const defaultPrompt = input.placeholder;
 let wording;
+let spoken = "";
+let hint = defaultPrompt;
+function preview(text) {
+  spoken = text;
+  input.placeholder = spoken || hint;
+}
 function applyLanguage(settings) {
   const entry = settings.languages.find((l) => l.id === settings.language);
   wording = entry?.status;
   input.lang = $("answer").lang = entry?.id || "";
-  input.placeholder =
+  hint =
     entry?.examples && entry.id !== "en"
       ? "“" + entry.examples[0] + "”"
-      : tr(defaultPrompt);
+      : prefs?.hypr
+        ? "Hold Alt and speak, or type…"
+        : tr(defaultPrompt);
+  preview(spoken);
   refresh();
 }
 let voice = false,
@@ -19,6 +28,7 @@ let voice = false,
   recorder,
   display,
   opening,
+  starting = null,
   version = 0;
 const video = document.createElement("video");
 video.muted = true;
@@ -49,7 +59,9 @@ function refresh() {
     ? tr("Run command")
     : voice
       ? tr("End voice")
-      : tr("Start voice");
+      : prefs?.hypr
+        ? "Hold to talk (or hold Alt)"
+        : tr("Start voice");
   $("go").setAttribute("aria-label", $("go").title);
   $("stop").hidden = !busy && !voice;
   $("state").textContent = voice
@@ -82,7 +94,16 @@ input.oninput = () => {
   refresh();
   if (input.value.length === 1 && $("settings").hidden) sky.send("warm");
 };
-$("dismiss").onclick = () => status("");
+// What was sent, so it is clear that the words arrived and were understood.
+function said(text) {
+  $("said").textContent = text;
+  $("said").hidden = !text;
+  if (text) preview("");
+}
+$("dismiss").onclick = () => {
+  status("");
+  said("");
+};
 function release() {
   version++;
   if (recorder?.state === "recording") recorder.stop();
@@ -97,53 +118,190 @@ function reset() {
   context?.close();
   context = null;
   stream?.getTracks().forEach((t) => t.stop());
-  stream = null;
-  voice = busy = false;
+  stream = source = listenTo = null;
+  showLevel(0);
+  voice = busy = talking = false;
+  preview("");
   refresh();
 }
+// Move the waveform with the microphone, so it is clear that it can hear.
+function showLevel(level) {
+  $("go").style.setProperty("--level", level.toFixed(2));
+}
+let shown = 0;
+function hear(buffer) {
+  const data = new Int16Array(buffer);
+  let power = 0;
+  for (const sample of data) power += sample * sample;
+  const now = Math.min(1, Math.sqrt(power / data.length) / 1500);
+  shown = Math.max(now, shown * 0.85);
+  showLevel(shown);
+}
+// Bluetooth first, then the built-in microphone, then the system's default.
+async function micChoices() {
+  const names = await sky.invoke("microphones");
+  const devices = (await navigator.mediaDevices.enumerateDevices()).filter(
+    (d) => d.kind === "audioinput" && d.deviceId !== "default",
+  );
+  return names
+    .map((name) => devices.find((d) => d.label === name)?.deviceId)
+    .filter(Boolean);
+}
+async function openMic(choices) {
+  const audio = {
+    channelCount: 1,
+    echoCancellation: true,
+    noiseSuppression: true,
+  };
+  for (const id of choices || (await micChoices())) {
+    try {
+      return await navigator.mediaDevices.getUserMedia({
+        audio: { ...audio, deviceId: { exact: id } },
+      });
+    } catch {
+      // It may have just been disconnected. Try the next one.
+    }
+  }
+  return navigator.mediaDevices.getUserMedia({ audio });
+}
+let source,
+  listenTo,
+  changing = false;
+function useMic(mic) {
+  stream = mic;
+  mic.getAudioTracks()[0].onended = () => {
+    if (stream === mic) changeMic(true);
+  };
+}
+// Follow a headset that connects or disconnects in the middle of a session.
+async function changeMic(lost = false) {
+  const v = version,
+    before = stream;
+  if (!voice || !before || !listenTo) return;
+  changing = true;
+  try {
+    const choices = await micChoices();
+    const current = before.getAudioTracks()[0].getSettings().deviceId;
+    if (!lost && (!choices.length || choices[0] === current)) return;
+    const mic = await openMic(choices);
+    if (v !== version || stream !== before) {
+      mic.getTracks().forEach((t) => t.stop());
+      return;
+    }
+    useMic(mic);
+    listenTo(mic);
+    before.getTracks().forEach((t) => t.stop());
+  } catch {
+    if (v === version && lost) sky.send("stop");
+  } finally {
+    changing = false;
+  }
+}
+// Electron doesn't report Bluetooth changes on Linux, so look while listening.
+setInterval(() => {
+  if (voice && !changing) changeMic();
+}, 2000);
 async function startVoice(automatic) {
   const v = version;
   const session = await sky.invoke("voice", automatic);
   if (v !== version || !session) return;
   voice = true;
   refresh();
-  const mic = await navigator.mediaDevices.getUserMedia({
-    audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
-  });
+  const mic = await openMic();
   if (v !== version) {
     mic.getTracks().forEach((t) => t.stop());
     return;
   }
-  stream = mic;
-  stream.getAudioTracks()[0].onended = () => {
-    if (stream === mic) sky.send("stop");
-  };
-  context = new AudioContext({ sampleRate: session.rate || 24000 });
+  useMic(mic);
+  await record(session.rate || 24000, v);
+  if (v === version && session.capture) await capture();
+}
+async function record(rate, v) {
+  context = new AudioContext({ sampleRate: rate });
   await context.audioWorklet.addModule("audio.js");
   if (v !== version) return;
   const processor = new AudioWorkletNode(context, "pcm");
   processor.port.onmessage = (e) => {
-    if (voice && v === version) sky.send("audio", e.data);
+    if (!voice || v !== version) return;
+    hear(e.data);
+    sky.send("audio", e.data);
   };
-  context
-    .createMediaStreamSource(stream)
-    .connect(processor)
-    .connect(context.destination);
+  processor.connect(context.destination);
+  listenTo = (mic) => {
+    source?.disconnect();
+    source = context.createMediaStreamSource(mic);
+    source.connect(processor);
+  };
+  listenTo(stream);
   await context.resume();
-  if (v === version && session.capture) await capture();
 }
+// Hold to talk: the microphone is open only while the key or button is down.
+let talking = false;
+async function startTalk() {
+  if (voice || talking) return;
+  const v = version;
+  talking = voice = true;
+  preview("");
+  said("");
+  refresh();
+  try {
+    const mic = await openMic();
+    if (v !== version) {
+      mic.getTracks().forEach((t) => t.stop());
+      return;
+    }
+    useMic(mic);
+    await record(16000, v);
+  } catch (e) {
+    if (v === version) sky.send("talkFailed", e.message);
+  }
+}
+async function endTalk() {
+  if (!talking) return;
+  const v = version;
+  // Bluetooth sound arrives late. Keep the end of the last word.
+  await new Promise((resolve) => setTimeout(resolve, 250));
+  if (v !== version) return;
+  const words = spoken;
+  reset();
+  preview(words);
+  sky.send("talkDone");
+}
+let pressed = 0;
+$("go").onpointerdown = (e) => {
+  if (!prefs?.hypr || !prefs.onboarded || e.button || input.value.trim())
+    return;
+  if (voice && !talking) return;
+  pressed = performance.now();
+  $("go").setPointerCapture(e.pointerId);
+  sky.send("talk", true);
+};
+$("go").onpointerup = $("go").onpointercancel = () => {
+  if (!pressed) return;
+  if (performance.now() - pressed < 250)
+    status("Hold Alt, or hold this button, while you speak.");
+  pressed = 0;
+  sky.send("talk", false);
+};
 $("command").onsubmit = async (e) => {
   e.preventDefault();
   if (!$("settings").hidden) return;
   if (input.value.trim()) {
+    preview("");
     sky.send("command", input.value);
     input.value = "";
     refresh();
-  } else if (voice) sky.send("stop");
+  } else if (prefs?.hypr && prefs.onboarded && !voice) return;
+  else if (talking) return;
+  else if (voice) sky.send("stop");
   else await beginVoice();
 };
 async function beginVoice(automatic = false) {
   const requested = version;
+  // A second click while connecting would open the microphone twice. Both
+  // recordings would be mixed together, and only one would ever be closed.
+  if (starting === requested) return;
+  starting = requested;
   try {
     if (!prefs?.onboarded) {
       await openSettings();
@@ -156,6 +314,8 @@ async function beginVoice(automatic = false) {
     if (requested !== version) return;
     sky.send("stop");
     setTimeout(() => fail(e), 60);
+  } finally {
+    if (starting === requested) starting = null;
   }
 }
 $("stop").onclick = () => sky.send("stop");
@@ -242,13 +402,23 @@ sky.on("ui", async (name, data) => {
       if ($("settings").hidden) openSettings(null, true);
       break;
     case "model":
-      displayModel(prefs.provider, data);
+      displayModel(data.provider, data.model);
       break;
     case "focus":
       input.focus();
       break;
     case "status":
       status(data);
+      break;
+    case "talk":
+      if (data) startTalk();
+      else endTalk();
+      break;
+    case "said":
+      said(data);
+      break;
+    case "partial":
+      preview(data);
       break;
     case "busy":
       busy = data;
