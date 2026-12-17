@@ -22,21 +22,21 @@
 
 ## ダウンロード
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 **Settings → Preferences → Check for Updates** またはトレイで更新を確認できます。**Check GitHub daily for updates** を有効にすると GitHub を毎日確認します。Mac 版と Linux の AppImage 版ではアプリからインストールでき、`tar.gz` 版は手動で更新します。
 
 | OS | ダウンロード | インストール |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | DMG を開き、Opensky を **Applications** にドラッグします。 |
-| Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | セットアップを実行します。ZIP の場合はフォルダー全体を展開し、`Opensky.exe` を開きます。 |
-| Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | AppImage の場合 `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · [デスクトップ用ツール](../linux.md)を導入し、展開したフォルダーで `./opensky` を実行します。 |
+| macOS · Apple Silicon · 0.8.0 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | DMG を開き、Opensky を **Applications** にドラッグします。 |
+| Windows · x64 · 0.8.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | セットアップを実行します。ZIP の場合はフォルダー全体を展開し、`Opensky.exe` を開きます。 |
+| Linux · x64 · 0.8.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | AppImage の場合 `chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`. **tar.gz** · [デスクトップ用ツール](../linux.md)を導入し、展開したフォルダーで `./opensky` を実行します。 |
 
 Mac と Windows の配布物は署名済みです。Mac のアプリとディスクイメージは Apple の公証も済んでいます。X11 では `xdotool` が必要です。Omarchy / Hyprland では、ディスプレイを 1 台だけ有効にしてください。
 
-[GNOME / Wayland · ソースからビルド](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## 音声で買い物
 
@@ -110,8 +110,8 @@ macOS でサンプルデータを表示しています。権限チェックは O
 | Gemini Live · Google AI Studio | `gemini-4-live` が既定です。音声と画面を連続送信し、返答をバーに表示します。テキストのみでは必要なときに画像を送ります。 | [Google AI Studio](https://aistudio.google.com/apikey) |
 | Gemini Live · OpenRouter | `google/gemini-3.8-live` · realtime alpha | [OpenRouter](https://openrouter.ai/settings/keys) |
 | OpenAI API · Realtime | `gpt-realtime-2.1` が既定です。短い指示には mini も選べます。発話開始時と、発話後に画面が変わっていればその時点の画像を送ります。ChatGPT とは別課金です。 | [OpenAI API](https://platform.openai.com/api-keys) |
-| Vercel AI Gateway | テキストと必要に応じた画像を送信します。既定は上位料金の `google/gemini-4-neon-fast` です。画像とツール呼び出しに対応するモデルか独自の `provider/model` を選べます。音声は Whisper で文字起こしし、テキストと画像が Vercel とモデル提供元に渡ります。 | [AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
-| OpenRouter API | 既定は利用可能なら `google/gemini-4-neon` です。画像とツール呼び出しに対応するモデルを選びます。音声には **Voice** を確認してください。 | [OpenRouter](https://openrouter.ai/settings/keys) · [Models](https://openrouter.ai/models) |
+| Vercel AI Gateway | テキストと必要に応じた画像を送信します。既定は上位料金の `openai/gpt-6.1-terra` です。画像とツール呼び出しに対応するモデルか独自の `provider/model` を選べます。音声は Whisper で文字起こしし、テキストと画像が Vercel とモデル提供元に渡ります。 | [AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
+| OpenRouter API | 既定は利用可能なら `openai/gpt-6.1-terra` です。画像とツール呼び出しに対応するモデルを選びます。音声には **Voice** を確認してください。 | [OpenRouter](https://openrouter.ai/settings/keys) · [Models](https://openrouter.ai/models) |
 | Ollama | `qwen3-vl:2b-instruct` · Whisper | [Ollama](../local.md#ollama) |
 | MonstarX Studio | Whisper · `127.0.0.1:8080` | [MonstarX Studio](../local.md#monstarx-studio) |
 | MiniCPM Live | MiniCPM-o 4.5 · `127.0.0.1:9060` | [MiniCPM Live](../local.md#minicpm-live) |

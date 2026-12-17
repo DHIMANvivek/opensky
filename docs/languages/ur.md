@@ -22,19 +22,19 @@
 
 ## ڈاؤن لوڈ
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | نظام | ڈاؤن لوڈ | انسٹالیشن |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | DMG کھولیں اور Opensky کو **Applications** میں گھسیٹیں۔ |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | `Setup.exe` چلائیں۔ ZIP کے لیے پورا فولڈر نکالیں اور `Opensky.exe` کھولیں۔ |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | [ڈیسک ٹاپ اوزار](../linux.md) لگائیں، آرکائیو کھولیں اور `./opensky` چلائیں۔ AppImage چلانے کے لیے (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.8.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | DMG کھولیں اور Opensky کو **Applications** میں گھسیٹیں۔ |
+| Windows · x64 · 0.8.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | `Setup.exe` چلائیں۔ ZIP کے لیے پورا فولڈر نکالیں اور `Opensky.exe` کھولیں۔ |
+| Linux · x64 · 0.8.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | [ڈیسک ٹاپ اوزار](../linux.md) لگائیں، آرکائیو کھولیں اور `./opensky` چلائیں۔ AppImage چلانے کے لیے (`chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`). |
 
 Mac اور Windows کے پیکیج دستخط شدہ ہیں۔ Apple نے Mac ایپ اور ڈسک امیج کی تصدیق کی ہے۔ X11 میں `xdotool` استعمال ہوتا ہے۔ Omarchy میں بار کو تیرتا رکھنے اور شارٹ کٹ کے لیے Hyprland گائیڈ دیکھیں۔ Hyprland میں صرف ایک ڈسپلے فعال رکھیں۔
 
-[GNOME / Wayland · سورس سے بنائیں](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 **Settings → Preferences → Check for Updates** یا سسٹم ٹرے میں اپ ڈیٹس دیکھیں۔ چاہیں تو **Check GitHub daily for updates** فعال کریں۔ میک اور لینکس AppImage میں اپ ڈیٹ ایپ کے اندر سے انسٹال ہو سکتی ہے۔ tar.gz پیکیج دستی طور پر اپ ڈیٹ کریں۔
 
@@ -122,8 +122,8 @@ Mac اور Windows کے پیکیج دستخط شدہ ہیں۔ Apple نے Mac ا�
 | ChatGPT · [Codex CLI](https://developers.openai.com/codex/cli/) | **Sign in** منتخب کریں یا `codex login` چلائیں۔ وقفے کے بعد آواز کا حصہ اور اسکرین شاٹ بھیجتا ہے۔ معاون ماڈلوں میں **Fast** اور **Ultrafast** اختتامی وقفہ 360 سے 260 ملی سیکنڈ کرتے ہیں اور زیادہ Codex کوٹا استعمال ہو سکتا ہے۔ ناکام درخواست خودکار طور پر API بلنگ پر نہیں جاتی۔ |
 | Gemini Live · [Google AI Studio](https://aistudio.google.com/apikey)<br>Gemini Live · [OpenRouter](https://openrouter.ai/settings/keys) | سنتے ہوئے مائیک اور بنیادی اسکرین بھیجتا رہتا ہے۔ Google کی کلید سے `gemini-4-live`، یا realtime رسائی (الفا) کے ساتھ OpenRouter کلید سے `google/gemini-3.8-live` چلائیں۔ صرف متن میں تصویر ضرورت پر بھیجی جاتی ہے۔ |
 | OpenAI API · Realtime | Realtime رسائی والی الگ OpenAI API کلید درکار ہے۔ ابتدائی انتخاب `gpt-realtime-2.1` ہے، مختصر احکامات کے لیے mini بھی دیکھیں۔ آواز کے ساتھ بولنا شروع ہونے پر تصویر بھیجتا ہے اور وقفے تک اسکرین بدلے تو تازہ تصویر بھیجتا ہے۔ |
-| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | gateway کی کلید ڈالیں۔ `google/gemini-4-neon-fast`، تصاویر اور ٹول کال قبول کرنے والا ماڈل یا اپنا `provider/model` شناخت کنندہ منتخب کریں۔ Fast کا نرخ زیادہ ہے۔ Whisper آواز مقامی طور پر لکھتا ہے۔ Vercel اور ماڈل فراہم کنندہ متن اور ضروری تصاویر وصول کرتے ہیں۔ |
-| [OpenRouter API](https://openrouter.ai/settings/keys) | دستیابی پر `google/gemini-4-neon` پہلے منتخب ہوتا ہے۔ تصاویر اور ٹولز قبول کرنے والا ماڈل منتخب کریں۔ **Voice** ماڈل صوتی کلپ لے سکتا ہے۔ درخواست کا ڈیٹا OpenRouter اور ماڈل فراہم کنندہ کو جاتا ہے۔ |
+| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | gateway کی کلید ڈالیں۔ `openai/gpt-6.1-terra`، تصاویر اور ٹول کال قبول کرنے والا ماڈل یا اپنا `provider/model` شناخت کنندہ منتخب کریں۔ Fast کا نرخ زیادہ ہے۔ Whisper آواز مقامی طور پر لکھتا ہے۔ Vercel اور ماڈل فراہم کنندہ متن اور ضروری تصاویر وصول کرتے ہیں۔ |
+| [OpenRouter API](https://openrouter.ai/settings/keys) | دستیابی پر `openai/gpt-6.1-terra` پہلے منتخب ہوتا ہے۔ تصاویر اور ٹولز قبول کرنے والا ماڈل منتخب کریں۔ **Voice** ماڈل صوتی کلپ لے سکتا ہے۔ درخواست کا ڈیٹا OpenRouter اور ماڈل فراہم کنندہ کو جاتا ہے۔ |
 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 

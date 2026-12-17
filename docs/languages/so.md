@@ -22,19 +22,19 @@
 
 ## Soo dejiso
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Nidaamka | Soo dejiso | Rakibidda |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Fur DMG, kadib Opensky u jiid galka **Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Socodsii `Setup.exe`. Haddii aad ZIP adeegsato, soo saar galka oo dhan kadib fur `Opensky.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Rakib [qalabka shaashadda](../linux.md), fur xidhmada, kadib socodsii `./opensky`. Si aad u socodsiiso AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.8.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Fur DMG, kadib Opensky u jiid galka **Applications**. |
+| Windows · x64 · 0.8.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Socodsii `Setup.exe`. Haddii aad ZIP adeegsato, soo saar galka oo dhan kadib fur `Opensky.exe`. |
+| Linux · x64 · 0.8.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | Rakib [qalabka shaashadda](../linux.md), fur xidhmada, kadib socodsii `./opensky`. Si aad u socodsiiso AppImage (`chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`). |
 
 Xidhmooyinka Mac iyo Windows waa la saxeexay. Apple waxay ansixisay barnaamijka Mac iyo sawirka diskiisa. X11 wuxuu adeegsadaa `xdotool`. Omarchy, ka eeg hagaha Hyprland sida loo sabbeeyo baarka loona dejiyo furayaasha gaagaaban. Hyprland wuxuu u baahan yahay hal shaashad oo shaqaynaysa.
 
-[GNOME / Wayland · Ka dhis koodhka isha](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Ka hubi cusboonaysiinta **Settings → Preferences → Check for Updates** ama saxanka nidaamka. Haddii aad rabto, shid **Check GitHub daily for updates**. Mac iyo Linux AppImage waxay cusboonaysiinta ka rakibi karaan barnaamijka gudihiisa. Xidhmada tar.gz gacanta ku cusboonaysii.
 
@@ -122,8 +122,8 @@ Bandhiggu wuxuu tusayaa Opensky oo JB Hi-Fi ka helaya Instax Mini 13 casaan khaf
 | ChatGPT · [Codex CLI](https://developers.openai.com/codex/cli/) | Dooro **Sign in** ama socodsii `codex login`. Marka aad hadalka hakiso wuxuu diraa qaybta codka iyo sawir. Moodeellada taageera **Fast** ama **Ultrafast** waxay hakadka dhammaadka ka dhigaan 260 ms halkii 360 ms, waxaana laga yaabaa inay isticmaalaan qoondo badan oo Codex ah. Codsi fashilmay iskii uguma wareego API lacag leh. |
 | Gemini Live · [Google AI Studio](https://aistudio.google.com/apikey)<br>Gemini Live · [OpenRouter](https://openrouter.ai/settings/keys) | Wuxuu gudbiyaa codka iyo shaashadda weyn inta lagu dhegaysanayo. Dooro `gemini-4-live` adigoo wata furaha Google ama `google/gemini-3.8-live` oo leh furaha OpenRouter iyo oggolaanshaha realtime (alfa). Qoraal keliya wuxuu diraa sawir marka loo baahdo. |
 | OpenAI API · Realtime | Isticmaal fure OpenAI API oo Realtime loo fasaxay. Moodeelka caadiga ahi waa `gpt-realtime-2.1`. Amar gaaban u tijaabi nooca mini. Codka ayuu gudbiyaa, sawirna wuxuu diraa markaad hadalka bilowdo iyo haddii shaashaddu is beddesho inta aad hadlaysay. |
-| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Geli furaha gateway oo dooro `google/gemini-4-neon-fast` ama moodeel sawir iyo qalab taageera. Waxaad gelin kartaa aqoonsi `provider/model`. Qiimaha Fast wuu ka sarreeyaa. Whisper ayaa codka gudaha ku qora, Vercel iyo bixiyaha moodeelkuna waxay helaan qoraalka iyo sawirrada loo baahan yahay. |
-| [OpenRouter API](https://openrouter.ai/settings/keys) | `google/gemini-4-neon` ayaa bilow ah marka la heli karo. Dooro moodeel sawir iyo qalab taageera, ama **Voice** si cod gaaban loo diro. OpenRouter iyo bixiyaha moodeelku waxay helaan codsiga. |
+| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Geli furaha gateway oo dooro `openai/gpt-6.1-terra` ama moodeel sawir iyo qalab taageera. Waxaad gelin kartaa aqoonsi `provider/model`. Whisper ayaa codka gudaha ku qora, Vercel iyo bixiyaha moodeelkuna waxay helaan qoraalka iyo sawirrada loo baahan yahay. |
+| [OpenRouter API](https://openrouter.ai/settings/keys) | `openai/gpt-6.1-terra` ayaa bilow ah marka la heli karo. Dooro moodeel sawir iyo qalab taageera, ama **Voice** si cod gaaban loo diro. OpenRouter iyo bixiyaha moodeelku waxay helaan codsiga. |
 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 

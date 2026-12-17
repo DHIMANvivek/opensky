@@ -22,19 +22,19 @@
 
 ## التنزيل
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | النظام | التنزيل | التثبيت |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | افتح ملف DMG واسحب Opensky إلى **Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | شغّل `Setup.exe`. لاستخدام ZIP، استخرج المجلد كله وافتح `Opensky.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | ثبّت [أدوات سطح المكتب](../linux.md) وفكّ ضغط الأرشيف، ثم شغّل `./opensky`. لتشغيل AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.8.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | افتح ملف DMG واسحب Opensky إلى **Applications**. |
+| Windows · x64 · 0.8.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | شغّل `Setup.exe`. لاستخدام ZIP، استخرج المجلد كله وافتح `Opensky.exe`. |
+| Linux · x64 · 0.8.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | ثبّت [أدوات سطح المكتب](../linux.md) وفكّ ضغط الأرشيف، ثم شغّل `./opensky`. لتشغيل AppImage (`chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`). |
 
 ملفات Mac وWindows موقّعة. وثّقت Apple تطبيق Mac وصورة القرص. يتطلّب X11 أداة `xdotool`. على Omarchy اتّبع دليل Hyprland لضبط الشريط العائم والاختصارات. استخدم شاشة نشطة واحدة فقط مع Hyprland.
 
-[GNOME / Wayland · البناء من المصدر](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 للتحقّق من التحديثات، اختر **Settings → Preferences → Check for Updates** أو استخدم علبة النظام. يمكنك تفعيل **Check GitHub daily for updates** اختياريًا. يثبّت التطبيق التحديث على Mac ونسخة AppImage من Linux. حدّث حزمة tar.gz يدويًا.
 
@@ -122,8 +122,8 @@
 | ChatGPT · [Codex CLI](https://developers.openai.com/codex/cli/) | اختر **Sign in** أو شغّل `codex login`. يرسل مقطع الكلام واللقطة بعد التوقّف. يقلّل **Fast** و**Ultrafast** زمن الصمت اللازم لإنهاء الأمر من 360 إلى 260 ملّي ثانية على النماذج المتوافقة، وقد يزيدان استهلاك حصة Codex. لا يتحوّل الطلب الفاشل إلى فوترة API. |
 | Gemini Live · [Google AI Studio](https://aistudio.google.com/apikey)<br>Gemini Live · [OpenRouter](https://openrouter.ai/settings/keys) | يبثّ الصوت والشاشة الأساسية أثناء الاستماع. استخدم مفتاح Google مع `gemini-4-live` أو مفتاح OpenRouter يدعم الاتصال الآني (ألفا) مع `google/gemini-3.8-live`. في الوضع النصي تُرسل الصور عند الحاجة. |
 | OpenAI API · Realtime | استخدم مفتاح OpenAI API منفصلًا يدعم Realtime. الافتراضي `gpt-realtime-2.1`، ويمكن اختيار mini للأوامر القصيرة. يُبثّ الصوت وتُرسل لقطة عند بدء الكلام وأخرى إن تغيّرت الشاشة قبل التوقّف. |
-| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | أدخل مفتاح البوابة واختر `google/gemini-4-neon-fast` أو نموذجًا يدعم الصور واستدعاء الأدوات أو معرّف `provider/model` مخصّصًا. سعر Fast أعلى. يعالج Whisper الصوت محليًا، وتتلقّى Vercel ومزوّد النموذج النص والصور اللازمة. |
-| [OpenRouter API](https://openrouter.ai/settings/keys) | الافتراضي `google/gemini-4-neon` عند توفّره. اختر نموذجًا يدعم الصور والأدوات. نماذج **Voice** تقبل مقاطع الصوت. يتلقّى OpenRouter ومزوّد النموذج بيانات الطلب. |
+| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | أدخل مفتاح البوابة واختر `openai/gpt-6.1-terra` أو نموذجًا يدعم الصور واستدعاء الأدوات أو معرّف `provider/model` مخصّصًا. يعالج Whisper الصوت محليًا، وتتلقّى Vercel ومزوّد النموذج النص والصور اللازمة. |
+| [OpenRouter API](https://openrouter.ai/settings/keys) | الافتراضي `openai/gpt-6.1-terra` عند توفّره. اختر نموذجًا يدعم الصور والأدوات. نماذج **Voice** تقبل مقاطع الصوت. يتلقّى OpenRouter ومزوّد النموذج بيانات الطلب. |
 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 

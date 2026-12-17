@@ -22,19 +22,19 @@
 
 ## Yükləmə
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Əməliyyat sistemi | Yükləmə | Quraşdırma |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | DMG-ni açın və Opensky-ni **Applications** qovluğuna sürükləyin. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | `Setup.exe` faylını başladın. ZIP üçün bütün qovluğu çıxarın və `Opensky.exe` faylını açın. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | [Masaüstü alətlərini](../linux.md) quraşdırın, arxivi çıxarın və `./opensky` əmrini icra edin. AppImage-i işə salmaq üçün (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.8.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | DMG-ni açın və Opensky-ni **Applications** qovluğuna sürükləyin. |
+| Windows · x64 · 0.8.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | `Setup.exe` faylını başladın. ZIP üçün bütün qovluğu çıxarın və `Opensky.exe` faylını açın. |
+| Linux · x64 · 0.8.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | [Masaüstü alətlərini](../linux.md) quraşdırın, arxivi çıxarın və `./opensky` əmrini icra edin. AppImage-i işə salmaq üçün (`chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`). |
 
 Mac və Windows paketləri imzalanıb. Apple Mac tətbiqini və disk təsvirini notarial qaydada təsdiqləyib. X11 üçün `xdotool` lazımdır. Omarchy-də paneli üzən pəncərə kimi açmaq və qısayollar təyin etmək üçün Hyprland təlimatına baxın. Hyprland-da yalnız bir ekranı aktiv saxlayın.
 
-[GNOME / Wayland · Mənbə kodundan yığma](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Yeniləmələri **Settings → Preferences → Check for Updates** bölməsindən və ya sistem sahəsindən yoxlayın. İstəsəniz **Check GitHub daily for updates** seçimini aktivləşdirin. Mac və Linux AppImage yeniləməni tətbiqdən quraşdırır. tar.gz paketini əl ilə yeniləyin.
 
@@ -122,8 +122,8 @@ Nümayişdə Opensky JB Hi-Fi-də çəhrayı Instax Mini 13 tapır, rəyləri a�
 | ChatGPT · [Codex CLI](https://developers.openai.com/codex/cli/) | **Sign in** seçin və ya `codex login` işlədin. Danışıqda fasilə olduqda səs parçası və ekran görüntüsü göndərilir. Dəstəklənən modellərdə **Fast** və **Ultrafast** sükut həddini 360 ms-dən 260 ms-ə endirir və daha çox Codex limiti istifadə edə bilər. Uğursuz sorğu ödənişli API-yə keçmir. |
 | Gemini Live · [Google AI Studio](https://aistudio.google.com/apikey)<br>Gemini Live · [OpenRouter](https://openrouter.ai/settings/keys) | Dinləmə zamanı mikrofon və əsas ekran ötürülür. Google açarı ilə `gemini-4-live` seçin. Real vaxt girişli (alfa) OpenRouter açarı `google/gemini-3.8-live` üçün lazımdır. Mətn rejimində ekran görüntüsü tələb olunduqda göndərilir. |
 | OpenAI API · Realtime | Realtime girişli ayrıca OpenAI API açarı istifadə edin. İlkin model `gpt-realtime-2.1`-dir. Qısa əmrlər üçün mini model var. Danışığın əvvəlində, ekran dəyişibsə isə fasilədə yenidən şəkil göndərilir. |
-| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Açarı daxil edin, `google/gemini-4-neon-fast` və ya şəkil və alət çağırışları qəbul edən başqa model seçin. Xüsusi `provider/model` ID-si də mümkündür. Fast tarifi bahadır. Səsi Whisper yerli olaraq mətnə çevirir. Mətn və lazım olan şəkillər Vercel-ə və seçilən model təchizatçısına gedir. |
-| [OpenRouter API](https://openrouter.ai/settings/keys) | Mümkün olduqda `google/gemini-4-neon` seçilir. Görüntü və alətləri dəstəkləyən model tələb olunur. **Voice** modelinə qısa səs parçası da gedir. OpenRouter ilə model təchizatçısı sorğunu alır. |
+| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Açarı daxil edin, `openai/gpt-6.1-terra` və ya şəkil və alət çağırışları qəbul edən başqa model seçin. Xüsusi `provider/model` ID-si də mümkündür. Səsi Whisper yerli olaraq mətnə çevirir. Mətn və lazım olan şəkillər Vercel-ə və seçilən model təchizatçısına gedir. |
+| [OpenRouter API](https://openrouter.ai/settings/keys) | Mümkün olduqda `openai/gpt-6.1-terra` seçilir. Görüntü və alətləri dəstəkləyən model tələb olunur. **Voice** modelinə qısa səs parçası da gedir. OpenRouter ilə model təchizatçısı sorğunu alır. |
 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 

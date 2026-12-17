@@ -22,21 +22,21 @@
 
 ## பதிவிறக்கம்
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 **Settings → Preferences → Check for Updates** அல்லது கணினித் தட்டு மூலம் புதுப்பிப்பைச் சரிபார்க்கவும். வேண்டுமானால் **Check GitHub daily for updates** இயக்கவும். Mac மற்றும் Linux AppImage ஐச் செயலியிலேயே புதுப்பிக்கலாம். `tar.gz` ஐக் கைமுறையாகப் புதுப்பிக்கவும்.
 
 | OS | பதிவிறக்கம் | நிறுவுதல் |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | DMG கோப்பைத் திறந்து Opensky ஐ **Applications** கோப்புறைக்கு இழுக்கவும். |
-| Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | நிறுவியை இயக்கவும். ZIP என்றால் முழுக் கோப்புறையையும் பிரித்த பின் `Opensky.exe` இயக்கவும். |
-| Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | AppImage இயக்க `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · [டெஸ்க்டாப் கருவிகளை](../linux.md) நிறுவி, கோப்புகளைப் பிரித்து `./opensky` இயக்கவும். |
+| macOS · Apple Silicon · 0.8.0 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | DMG கோப்பைத் திறந்து Opensky ஐ **Applications** கோப்புறைக்கு இழுக்கவும். |
+| Windows · x64 · 0.8.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | நிறுவியை இயக்கவும். ZIP என்றால் முழுக் கோப்புறையையும் பிரித்த பின் `Opensky.exe` இயக்கவும். |
+| Linux · x64 · 0.8.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | AppImage இயக்க `chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`. **tar.gz** · [டெஸ்க்டாப் கருவிகளை](../linux.md) நிறுவி, கோப்புகளைப் பிரித்து `./opensky` இயக்கவும். |
 
 Mac மற்றும் Windows கோப்புகள் மின்னணுக் கையொப்பம் பெற்றவை. Mac செயலியையும் வட்டு படிமத்தையும் Apple சான்றளித்துள்ளது. Omarchy / Hyprland பயன்படுத்தும்போது ஒரே ஒரு திரையை மட்டும் இயக்கவும். X11 இல் `xdotool` பயன்படுகிறது.
 
-[GNOME / Wayland · மூலக் குறியீட்டிலிருந்து உருவாக்குதல்](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## குரல் மூலம் பொருள் வாங்குதல்
 
@@ -110,8 +110,8 @@ macOS படங்களில் மாதிரித் தரவு உள�
 | Gemini Live · Google AI Studio | ஒலியையும் திரை மாற்றங்களையும் தொடர்ந்து அனுப்பும். இயல்புநிலை `gemini-4-live`. எழுத்து மட்டும் என்றால் தேவைக்குப் படம் அனுப்பும். | [Google AI Studio](https://aistudio.google.com/apikey) |
 | Gemini Live · OpenRouter | `google/gemini-3.8-live` · realtime alpha | [OpenRouter](https://openrouter.ai/settings/keys) |
 | OpenAI API · Realtime | இயல்புநிலை `gpt-realtime-2.1`. சிறிய கட்டளைகளுக்கு mini முயற்சிக்கவும். பேசத் தொடங்கும்போது படமும், நின்றதும் திரை மாறியிருந்தால் புதுப் படமும் அனுப்பும். கட்டணம் ChatGPT இலிருந்து தனி. | [OpenAI API](https://platform.openai.com/api-keys) |
-| Vercel AI Gateway | உரை மற்றும் தேவைப்படும் திரைப் படத்தை அனுப்பும். இயல்புநிலை `google/gemini-4-neon-fast` அதிகக் கட்டணமுடையது. படத்தையும் கருவி அழைப்புகளையும் ஏற்கும் மாதிரி அல்லது `provider/model` பயன்படுத்தவும். Whisper கணினியிலேயே குரலை எழுத்தாக்கும்; அந்த உரையும் படமும் Vercel, மாதிரி வழங்குநருக்குச் செல்லும். | [AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
-| OpenRouter API | கிடைத்தால் இயல்புநிலை `google/gemini-4-neon`. படம் மற்றும் கருவி அழைப்புகளை ஆதரிக்கும் மாதிரியைத் தேர்வு செய்யவும். குரலுக்கு **Voice** பார்க்கவும். | [OpenRouter](https://openrouter.ai/settings/keys) · [Models](https://openrouter.ai/models) |
+| Vercel AI Gateway | உரை மற்றும் தேவைப்படும் திரைப் படத்தை அனுப்பும். இயல்புநிலை `openai/gpt-6.1-terra` அதிகக் கட்டணமுடையது. படத்தையும் கருவி அழைப்புகளையும் ஏற்கும் மாதிரி அல்லது `provider/model` பயன்படுத்தவும். Whisper கணினியிலேயே குரலை எழுத்தாக்கும்; அந்த உரையும் படமும் Vercel, மாதிரி வழங்குநருக்குச் செல்லும். | [AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
+| OpenRouter API | கிடைத்தால் இயல்புநிலை `openai/gpt-6.1-terra`. படம் மற்றும் கருவி அழைப்புகளை ஆதரிக்கும் மாதிரியைத் தேர்வு செய்யவும். குரலுக்கு **Voice** பார்க்கவும். | [OpenRouter](https://openrouter.ai/settings/keys) · [Models](https://openrouter.ai/models) |
 | Ollama | `qwen3-vl:2b-instruct` · Whisper | [Ollama](../local.md#ollama) |
 | MonstarX Studio | Whisper · `127.0.0.1:8080` | [MonstarX Studio](../local.md#monstarx-studio) |
 | MiniCPM Live | MiniCPM-o 4.5 · `127.0.0.1:9060` | [MiniCPM Live](../local.md#minicpm-live) |

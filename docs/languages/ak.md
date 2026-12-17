@@ -22,19 +22,19 @@
 
 ## Twe Opensky
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Sistem | Twe Opensky | Hyehyɛ |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Bue DMG na twe Opensky kɔ **Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Bue `Setup.exe`. Sɛ wopaw ZIP a, yi folda no nyinaa fi mu na bue `Opensky.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Hyehyɛ [kɔmputa nnwinnade](../linux.md), yi nkrataa a wɔamia no fi mu na bue `./opensky`. Sɛ wode AppImage di dwuma a (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.8.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Bue DMG na twe Opensky kɔ **Applications**. |
+| Windows · x64 · 0.8.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Bue `Setup.exe`. Sɛ wopaw ZIP a, yi folda no nyinaa fi mu na bue `Opensky.exe`. |
+| Linux · x64 · 0.8.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | Hyehyɛ [kɔmputa nnwinnade](../linux.md), yi nkrataa a wɔamia no fi mu na bue `./opensky`. Sɛ wode AppImage di dwuma a (`chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`). |
 
 Wɔde dijitaal nsaano nkyerɛwee ahyɛ Mac ne Windows fael no ase. Apple agye Mac dwumadi ne disk mfonini no atom. X11 de `xdotool` di dwuma. Wɔ Omarchy so, di Hyprland akwankyerɛ no akyi na ma adwumahyɛbea no ntena mfɛnsere no so na hyehyɛ akwan tiawa. Hyprland hia skrin baako a ɛreyɛ adwuma.
 
-[GNOME / Wayland · Fa koodu no yɛ Opensky](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Fa **Settings → Preferences → Check for Updates** anaa sistem tray hwehwɛ nea wɔayɛ no foforo. Sɛ wopɛ a, paw **Check GitHub daily for updates**. Wubetumi ahyehyɛ foforo no wɔ Mac ne Linux AppImage dwumadi no mu. Sɛ wode tar.gz di dwuma a, yɛ no foforo wo nsa ano.
 
@@ -122,8 +122,8 @@ Wɔ video no mu no, Opensky huu Instax Mini 13 a ne kɔla yɛ pink wɔ JB Hi-Fi.
 | ChatGPT · [Codex CLI](https://developers.openai.com/codex/cli/) | Paw **Sign in** anaa fa `codex login`. Sɛ wugyae kasa kakra a, ɛmena nne no fã ne skrin mfonini. Wɔ AI a ɛgye tom mu no, **Fast** ne **Ultrafast** tew twɛn bere fi 360 kɔ 260 ms na ebetumi adi Codex kyɛfa no mu pii. Sɛ abisade bi antumi anyɛ a, ɛnsakra nkɔ API ka so. |
 | Gemini Live · [Google AI Studio](https://aistudio.google.com/apikey)<br>Gemini Live · [OpenRouter](https://openrouter.ai/settings/keys) | Ɛmena nne ne skrin titiriw bere a ɛretie wo. Fa `gemini-4-live` ne Google safoa anaa `google/gemini-3.8-live` ne OpenRouter safoa a ɛwɔ realtime tumi (alpha) di dwuma. Sɛ ɛyɛ nkyerɛwee nko a, ɛmena mfonini bere a ehia. |
 | OpenAI API · Realtime | Fa OpenAI API safoa foforo a ɛwɔ Realtime kwan. `gpt-realtime-2.1` na ɛdi kan. Sɔ mini hwɛ wɔ ahyɛde tiaa ho. Ɛmena mfonini bere a wufi ase kasa ne bere a skrin no sesa ansa na woagyae kasa. |
-| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Kyerɛw gateway safoa, na paw `google/gemini-4-neon-fast`, AI a egye mfonini ne nnwinnade, anaa `provider/model` ID. Fast bo yɛ den. Whisper dan nne nkyerɛwee wɔ wo kɔmputa no so. Vercel ne AI dwumadi no gye nkyerɛwee ne mfonini a ehia. |
-| [OpenRouter API](https://openrouter.ai/settings/keys) | `google/gemini-4-neon` na ɛdi kan sɛ ɛwɔ hɔ a. Paw AI a egye mfonini ne nnwinnade. **Voice** gye nne tiaa bi. OpenRouter ne nea ɔde AI no ma gye abisade. |
+| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Kyerɛw gateway safoa, na paw `openai/gpt-6.1-terra`, AI a egye mfonini ne nnwinnade, anaa `provider/model` ID. Whisper dan nne nkyerɛwee wɔ wo kɔmputa no so. Vercel ne AI dwumadi no gye nkyerɛwee ne mfonini a ehia. |
+| [OpenRouter API](https://openrouter.ai/settings/keys) | `openai/gpt-6.1-terra` na ɛdi kan sɛ ɛwɔ hɔ a. Paw AI a egye mfonini ne nnwinnade. **Voice** gye nne tiaa bi. OpenRouter ne nea ɔde AI no ma gye abisade. |
 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 

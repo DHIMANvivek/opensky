@@ -22,21 +22,21 @@
 
 ## Baixada i instal·lació
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Compilació des del codi font](#build-from-source)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Compilació des del codi font](#build-from-source)
 
 | Plataforma | Descargar | Installació |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Al Mac, arrossega l’Opensky del DMG a **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Al Windows, executa `Setup.exe`. Per a la ZIP portàtil, extraure tota la carpeta i iniciar `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.7.0-linux-x64.AppImage` → `./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** — Al Linux, instal·la les eines, descomprimeix l’arxiu i executa `./opensky`. [Guia Linux](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Al Mac, arrossega l’Opensky del DMG a **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Al Windows, executa `Setup.exe`. Per a la ZIP portàtil, extraure tota la carpeta i iniciar `Opensky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.8.0-linux-x64.AppImage` → `./Opensky-0.8.0-linux-x64.AppImage`. **tar.gz** — Al Linux, instal·la les eines, descomprimeix l’arxiu i executa `./opensky`. [Guia Linux](../linux.md) |
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Comprova si hi ha actualitzacions a **Settings → Preferences → Check for Updates** o des de la safata del sistema. Pots activar una comprovació diària a GitHub. L’aplicació pot instal·lar l’actualització a macOS i amb l’AppImage de Linux. Si fas servir el `tar.gz`, actualitza’l manualment.
 
 Els fitxers per a macOS i Windows estan signats. Apple ha validat l’aplicació per a Mac i la imatge de disc mitjançant el seu servei de notarització. A Linux, instal·la l’eina per a X11 o segueix la guia d’Omarchy per fer servir Hyprland amb una sola pantalla activa. `xdotool` (X11) · [Omarchy / Hyprland](../linux.md)
 
-[GNOME / Wayland · Compilació des del codi font](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## Demostració
 
@@ -129,8 +129,8 @@ Aquestes captures de pantalla mostren dades d'exemples en macOS. Els controls d'
 | Gemini Live · Google AI Studio | Transmiteu actualitzacions d'àudio i pantalla utilitzant el model predeterminat a continuació. `gemini-4-live` · [Google Gemini API clau](https://aistudio.google.com/apikey) |
 | Gemini Live · OpenRouter | Transmiteu actualitzacions d'àudio i pantalla a través d'OpenRouter. La clau necessita accés en temps real, actualment en alfa. `google/gemini-3.8-live` · [clau OpenRouter API](https://openrouter.ai/settings/keys) |
 | OpenAI API · Realtime | Transmet audio i envia una captura d'ecran quan comença el discurs, més una imatge fresca al final si la pantalla es canvia. Utilitzar una clau OpenAI API amb accés en temps real. Això es factura separat del ChatGPT. `gpt-realtime-2.1` · [GPT-Realtime-2.1 mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) |
-| Vercel AI Gateway | Envia text i una captura de pantalla quan cal. Per a les ordres de veu, fes servir Whisper en local. El model predeterminat té una tarifa més alta. `google/gemini-4-neon-fast` · [Talla API de porta](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
-| OpenRouter API | Envia una petició de text o clip de veu amb una captura d'ecran. Seleccioneu un model que supporteixi imatges i trucaments d'eines, i verifiqui el suport de veu abans d'utilitzar la veu. `google/gemini-4-neon` · [Catàleg del model](https://openrouter.ai/models) |
+| Vercel AI Gateway | Envia text i una captura de pantalla quan cal. Per a les ordres de veu, fes servir Whisper en local. El model predeterminat té una tarifa més alta. `openai/gpt-6.1-terra` · [Talla API de porta](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
+| OpenRouter API | Envia una petició de text o clip de veu amb una captura d'ecran. Seleccioneu un model que supporteixi imatges i trucaments d'eines, i verifiqui el suport de veu abans d'utilitzar la veu. `openai/gpt-6.1-terra` · [Catàleg del model](https://openrouter.ai/models) |
 | Ollama | Utilitza un model de visió local instal·lat. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Utilitza el model de visió carregat en l'aplicació Studio en aquest ordinador. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
 | MiniCPM Live | Processa el so i les imatges de la pantalla en local. Respon per escrit sense cap altre model ni clau d’API. [MiniCPM Live](../local.md#minicpm-live) |

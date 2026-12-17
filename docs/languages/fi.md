@@ -22,21 +22,21 @@
 
 ## Lataus ja asennus
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Kääntäminen lähdekoodista](#build-from-source)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Kääntäminen lähdekoodista](#build-from-source)
 
 | Alusto | Lasketaan | Asennus |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Avaa Macissa DMG-tiedosto ja vedä Opensky kansioon **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Suorita Windowsissa `Setup.exe`. Lähetettävän ZIP:n osalta otetaan koko kansion ja käynnistetään `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.7.0-linux-x64.AppImage` → `./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** — Asenna Linuxissa tarvittavat työkalut, pura paketti ja suorita `./opensky`. [Linux-ohje](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Avaa Macissa DMG-tiedosto ja vedä Opensky kansioon **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Suorita Windowsissa `Setup.exe`. Lähetettävän ZIP:n osalta otetaan koko kansion ja käynnistetään `Opensky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.8.0-linux-x64.AppImage` → `./Opensky-0.8.0-linux-x64.AppImage`. **tar.gz** — Asenna Linuxissa tarvittavat työkalut, pura paketti ja suorita `./opensky`. [Linux-ohje](../linux.md) |
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Tarkista päivitykset kohdasta **Settings → Preferences → Check for Updates** tai ilmaisinalueelta. Halutessasi voit ottaa käyttöön päivittäisen GitHub-tarkistuksen. Sovellus voi asentaa päivityksen macOS:ssä ja Linuxin AppImage-paketissa. Päivitä `tar.gz` käsin.
 
 macOS- ja Windows-lataukset on allekirjoitettu. Apple on vahvistanut Mac-sovelluksen ja levykuvan notarointipalvelussaan. Asenna X11:tä varten `xdotool`. Käytä Omarchyssa Hyprlandin kanssa vain yhtä aktiivista näyttöä. [Omarchy / Hyprland](../linux.md)
 
-[GNOME / Wayland · Kääntäminen lähdekoodista](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## Esittely
 
@@ -129,8 +129,8 @@ Näissä näytönkuvissa näkyvät macOS:n esimerkit. Luvatarkastukset vaihtelev
 | Gemini Live · Google AI Studio | Lähetä äänen ja näytön päivityksiä käyttämällä alla olevaa oletusmallia. `gemini-4-live` · [Google Gemini API-avain](https://aistudio.google.com/apikey) |
 | Gemini Live · OpenRouter | Lähetä äänen ja näytön päivityksiä OpenRouterin kautta. Avain tarvitsee reaaliaikaista pääsyä. `google/gemini-3.8-live` · [OpenRouter API-avain](https://openrouter.ai/settings/keys) |
 | OpenAI API · Realtime | Se lähettää äänen ja näytön, kun puhelu alkaa, sekä uuden kuvan lopussa, jos näytö muuttuu. Käytä OpenAI-API-avainta, jolla on reaaliaikainen pääsy. Tämä laskutetaan erikseen ChatGPT:stä. `gpt-realtime-2.1` · [GPT-Realtime-2.1 mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) |
-| Vercel AI Gateway | Lähettää tekstiä ja kuvakaappauksen tarvittaessa. Käytä puhekomentoihin paikallista Whisperiä. Oletusmalli käyttää kalliimpaa hintatasoa. `google/gemini-4-neon-fast` · [Portti API: n avain](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
-| OpenRouter API | Lähetä tekstipyyntö tai äänioikeus, jossa on näytönkuva. Valitse malli, joka tukee kuvia ja työkaluja, ja tarkista äänen tuki ennen puhetta. `google/gemini-4-neon` · [Mallikataloogi](https://openrouter.ai/models) |
+| Vercel AI Gateway | Lähettää tekstiä ja kuvakaappauksen tarvittaessa. Käytä puhekomentoihin paikallista Whisperiä. Oletusmalli käyttää kalliimpaa hintatasoa. `openai/gpt-6.1-terra` · [Portti API: n avain](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
+| OpenRouter API | Lähetä tekstipyyntö tai äänioikeus, jossa on näytönkuva. Valitse malli, joka tukee kuvia ja työkaluja, ja tarkista äänen tuki ennen puhetta. `openai/gpt-6.1-terra` · [Mallikataloogi](https://openrouter.ai/models) |
 | Ollama | Käyttää asennettavaa paikallista näkömallia. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Käyttää tämän tietokoneen Studio -sovelluksessa ladattua näkyvyysmallia. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
 | MiniCPM Live | Käsittelee mikrofonin ääntä ja näyttökuvaa paikallisesti. Vastaa tekstillä ilman toista mallia tai API-avainta. [MiniCPM Live](../local.md#minicpm-live) |

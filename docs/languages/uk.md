@@ -22,21 +22,21 @@
 
 ## Завантаження й установлення
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Збирання з вихідного коду](#build-from-source)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Збирання з вихідного коду](#build-from-source)
 
 | Платформа | Завантаження | Інсталяція |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | На Mac відкрийте файл DMG і перетягніть Opensky до папки **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | У Windows запустіть `Setup.exe`. Для портативного ZIP витягнути всю папку і запустити `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.7.0-linux-x64.AppImage` → `./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** — У Linux установіть потрібні інструменти, розпакуйте архів і виконайте `./opensky`. [Руководство Linux](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | На Mac відкрийте файл DMG і перетягніть Opensky до папки **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | У Windows запустіть `Setup.exe`. Для портативного ZIP витягнути всю папку і запустити `Opensky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.8.0-linux-x64.AppImage` → `./Opensky-0.8.0-linux-x64.AppImage`. **tar.gz** — У Linux установіть потрібні інструменти, розпакуйте архів і виконайте `./opensky`. [Руководство Linux](../linux.md) |
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Перевірте оновлення через **Settings → Preferences → Check for Updates** або меню в області сповіщень. Можна ввімкнути щоденну перевірку в GitHub. Встановлення із застосунку працює на macOS і в Linux із пакетом AppImage. Архів `tar.gz` оновлюйте вручну.
 
 Файли для macOS і Windows мають цифровий підпис. Apple перевірила програму для Mac та образ диска через свою службу нотаризації. Для X11 встановіть `xdotool`. В Omarchy з Hyprland залиште активним лише один дисплей. [Omarchy / Hyprland](../linux.md)
 
-[GNOME / Wayland · Збирання з вихідного коду](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## Демонстрація
 
@@ -129,8 +129,8 @@
 | Gemini Live · Google AI Studio | Потік аудіо- і екранових оновлень, використовуючи дефолтну модель нижче. `gemini-4-live` · [Ключ API Google Gemini](https://aistudio.google.com/apikey) |
 | Gemini Live · OpenRouter | Потік аудіо- і екранових оновлень через OpenRouter. Ключ потребує доступу в режимі реального часу, в даний час в альфа. `google/gemini-3.8-live` · [Ключ API OpenRouter](https://openrouter.ai/settings/keys) |
 | OpenAI API · Realtime | Потік аудіо і надсилає скриншот, коли починається мова, плюс свіже зображення на кінці, якщо екран змінився. Використовуйте ключ API OpenAI з доступом в режимі реального часу. Це розрахункується окремо від ChatGPT. `gpt-realtime-2.1` · [GPT-Realtime-2.1 mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) |
-| Vercel AI Gateway | За потреби надсилає текст і знімок екрана. Для голосових команд використовуйте локальний Whisper. Модель за замовчуванням має вищий тариф. `google/gemini-4-neon-fast` · [Ключ API шлюзу](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
-| OpenRouter API | Посилає текстовий запит або голосовий кліп з знімом екрану. Виберіть модель, яка підтримує зображення та інструментальні дзвінки, і перевіріть, чи підтримується голосова підтримка перед використанням мови. `google/gemini-4-neon` · [Каталог моделі](https://openrouter.ai/models) |
+| Vercel AI Gateway | За потреби надсилає текст і знімок екрана. Для голосових команд використовуйте локальний Whisper. Модель за замовчуванням має вищий тариф. `openai/gpt-6.1-terra` · [Ключ API шлюзу](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
+| OpenRouter API | Посилає текстовий запит або голосовий кліп з знімом екрану. Виберіть модель, яка підтримує зображення та інструментальні дзвінки, і перевіріть, чи підтримується голосова підтримка перед використанням мови. `openai/gpt-6.1-terra` · [Каталог моделі](https://openrouter.ai/models) |
 | Ollama | Використовує встановлену локальну модель зору. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Використовує модель зору, завантажену в додатку Studio на цьому комп'ютері. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
 | MiniCPM Live | Локально обробляє звук із мікрофона й зображення екрана. Відповідає текстом без другої моделі чи ключа API. [MiniCPM Live](../local.md#minicpm-live) |

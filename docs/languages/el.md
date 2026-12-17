@@ -22,21 +22,21 @@
 
 ## Λήψη και εγκατάσταση
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Μεταγλώττιση από τον πηγαίο κώδικα](#build-from-source)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Μεταγλώττιση από τον πηγαίο κώδικα](#build-from-source)
 
 | Πλατφόρμα | Κατεβάστε | Εγκατάσταση |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Σε Mac, σύρετε το Opensky από το DMG στο **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Στα Windows εκτελέστε το `Setup.exe`. Για το φορητό ZIP, αφαιρέστε ολόκληρο το φάκελο και ξεκινήστε `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.7.0-linux-x64.AppImage` → `./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** — Στο Linux εγκαταστήστε τα εργαλεία, αποσυμπιέστε το αρχείο και εκτελέστε το `./opensky`. [Οδηγός Linux](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Σε Mac, σύρετε το Opensky από το DMG στο **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Στα Windows εκτελέστε το `Setup.exe`. Για το φορητό ZIP, αφαιρέστε ολόκληρο το φάκελο και ξεκινήστε `Opensky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.8.0-linux-x64.AppImage` → `./Opensky-0.8.0-linux-x64.AppImage`. **tar.gz** — Στο Linux εγκαταστήστε τα εργαλεία, αποσυμπιέστε το αρχείο και εκτελέστε το `./opensky`. [Οδηγός Linux](../linux.md) |
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Ελέγξτε για ενημερώσεις στο **Settings → Preferences → Check for Updates** ή από την περιοχή ειδοποιήσεων. Μπορείτε να ενεργοποιήσετε καθημερινό έλεγχο στο GitHub. Η εγκατάσταση μέσω της εφαρμογής λειτουργεί στο macOS και με το Linux AppImage. Το `tar.gz` ενημερώνεται χειροκίνητα.
 
 Τα αρχεία λήψης για macOS και Windows φέρουν ψηφιακή υπογραφή. Η Apple έχει ελέγξει την εφαρμογή για Mac και την εικόνα δίσκου μέσω της υπηρεσίας notarization. Για το X11 εγκαταστήστε το `xdotool`. Στο Omarchy με Hyprland αφήστε ενεργή μόνο μία οθόνη. [Omarchy / Hyprland](../linux.md)
 
-[GNOME / Wayland · Μεταγλώττιση από τον πηγαίο κώδικα](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## Επίδειξη
 
@@ -129,8 +129,8 @@
 | Gemini Live · Google AI Studio | Διαπερνάτε τις ενημερώσεις ήχου και οθόνης χρησιμοποιώντας το προεπιλεγμένο μοντέλο παρακάτω. `gemini-4-live` · [Κλειδί API Google Gemini](https://aistudio.google.com/apikey) |
 | Gemini Live · OpenRouter | Διαπερνάτε τις ενημερώσεις ήχου και οθόνης μέσω του OpenRouter. Το κλειδί χρειάζεται πρόσβαση σε πραγματικό χρόνο, αυτή τη στιγμή σε αλφα. `google/gemini-3.8-live` · [Κλειδί API OpenRouter](https://openrouter.ai/settings/keys) |
 | OpenAI API · Realtime | Μεταδίδει ήχο και στέλνει μια λήψη οθόνης όταν αρχίζει η ομιλία, συν μια νέα εικόνα στο τέλος αν αλλάξει η οθόνη. Χρησιμοποιήστε ένα κλειδί OpenAI API με πρόσβαση σε πραγματικό χρόνο. Αυτό χρεώνεται ξεχωριστά από το ChatGPT. `gpt-realtime-2.1` · [GPT-Realtime-2.1 mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) |
-| Vercel AI Gateway | Στέλνει κείμενο και στιγμιότυπο οθόνης όταν χρειάζεται. Για φωνητικές εντολές, χρησιμοποιήστε τοπικό Whisper. Το προεπιλεγμένο μοντέλο έχει υψηλότερη χρέωση. `google/gemini-4-neon-fast` · [Κλειδί API Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
-| OpenRouter API | Στέλνει μια αίτηση κειμένου ή φωνητική κλιπ με μια λήψη οθόνης. Επιλέξτε ένα μοντέλο που υποστηρίζει εικόνες και κλήσεις εργαλείων, και ελέγξτε για την υποστήριξη φωνής πριν χρησιμοποιήσετε ομιλία. `google/gemini-4-neon` · [Καταλόγος μοντέλων](https://openrouter.ai/models) |
+| Vercel AI Gateway | Στέλνει κείμενο και στιγμιότυπο οθόνης όταν χρειάζεται. Για φωνητικές εντολές, χρησιμοποιήστε τοπικό Whisper. Το προεπιλεγμένο μοντέλο έχει υψηλότερη χρέωση. `openai/gpt-6.1-terra` · [Κλειδί API Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
+| OpenRouter API | Στέλνει μια αίτηση κειμένου ή φωνητική κλιπ με μια λήψη οθόνης. Επιλέξτε ένα μοντέλο που υποστηρίζει εικόνες και κλήσεις εργαλείων, και ελέγξτε για την υποστήριξη φωνής πριν χρησιμοποιήσετε ομιλία. `openai/gpt-6.1-terra` · [Καταλόγος μοντέλων](https://openrouter.ai/models) |
 | Ollama | Χρησιμοποιεί ένα εγκατεστημένο τοπικό μοντέλο όρασης. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Χρησιμοποιεί το μοντέλο όρασης που φορτώνεται στην εφαρμογή Studio σε αυτόν τον υπολογιστή. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
 | MiniCPM Live | Επεξεργάζεται τοπικά τον ήχο του μικροφώνου και την εικόνα της οθόνης. Απαντά με κείμενο χωρίς δεύτερο μοντέλο ή κλειδί API. [MiniCPM Live](../local.md#minicpm-live) |

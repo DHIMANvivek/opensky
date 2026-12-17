@@ -22,19 +22,19 @@
 
 ## Sauke manhajar
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Tsari | Sauke manhajar | Shigarwa |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Buɗe DMG ka ja Opensky zuwa **Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Gudanar da `Setup.exe`. Idan ZIP ne, cire dukan babban fayil ɗin ka buɗe `Opensky.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Shigar da [kayan aikin tebur](../linux.md), cire fayilolin sannan ka gudanar da `./opensky`. Don gudanar da AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.8.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Buɗe DMG ka ja Opensky zuwa **Applications**. |
+| Windows · x64 · 0.8.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Gudanar da `Setup.exe`. Idan ZIP ne, cire dukan babban fayil ɗin ka buɗe `Opensky.exe`. |
+| Linux · x64 · 0.8.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | Shigar da [kayan aikin tebur](../linux.md), cire fayilolin sannan ka gudanar da `./opensky`. Don gudanar da AppImage (`chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`). |
 
 An sa hannu na dijital a fakitin Mac da Windows. Apple ta tabbatar da manhajar Mac da hoton faifai. X11 yana amfani da `xdotool`. A Omarchy, jagorar Hyprland tana nuna maɓallan gajeriyar hanya da sandar da ke shawagi. A Hyprland, ka bar allo ɗaya kawai yana aiki.
 
-[GNOME / Wayland · Gina daga lambar tushe](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Duba sabuntawa a **Settings → Preferences → Check for Updates** ko daga tire. Idan kana so, kunna **Check GitHub daily for updates**. A Mac da Linux AppImage ana iya shigar da sabuntawa daga manhajar. Sabunta fakitin tar.gz da hannu.
 
@@ -122,8 +122,8 @@ A bidiyon Opensky ya samo kyamarar Instax Mini 13 mai ruwan hoda a JB Hi-Fi, ya 
 | ChatGPT · [Codex CLI](https://developers.openai.com/codex/cli/) | Zaɓi **Sign in** ko gudanar da `codex login`. Bayan ka ɗan dakata, yana aika ɓangaren murya da hoton allo. **Fast** da **Ultrafast** suna rage tazarar ƙare magana daga 360 zuwa 260 ms a samfuran da suka dace kuma suna iya cin kaso mai yawa na Codex. Gazawar buƙata ba ta canza biyan kuɗi zuwa API. |
 | Gemini Live · [Google AI Studio](https://aistudio.google.com/apikey)<br>Gemini Live · [OpenRouter](https://openrouter.ai/settings/keys) | Yana tura murya da babban allo yayin sauraro. Yi amfani da `gemini-4-live` da maɓallin Google ko `google/gemini-3.8-live` da maɓallin OpenRouter mai izinin realtime (alfa). A yanayin rubutu yana aika hoto idan an buƙata. |
 | OpenAI API · Realtime | Sai da maɓallin OpenAI API na daban mai izinin Realtime. `gpt-realtime-2.1` shi ne zaɓin farko. Gwada mini ga gajerun umarni. Yana aika sauti da hoto lokacin da ka fara magana, da wani hoto idan allo ya canza kafin ka dakata. |
-| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Saka maɓallin gateway sannan zaɓi `google/gemini-4-neon-fast`, samfurin da ke karɓar hoto da kiran kayan aiki, ko ID na `provider/model`. Fast ya fi tsada. Whisper yana canza murya zuwa rubutu a kwamfutarka. Vercel da mai samar da samfurin suna karɓar rubutu da hotunan da ake bukata. |
-| [OpenRouter API](https://openrouter.ai/settings/keys) | `google/gemini-4-neon` shi ne zaɓin farko idan akwai. Zaɓi samfurin da ke karɓar hotuna da kayan aiki. Samfurin da ke da **Voice** yana karɓar gajeren sauti. OpenRouter da mai samar da samfurin suna karɓar buƙatar. |
+| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Saka maɓallin gateway sannan zaɓi `openai/gpt-6.1-terra`, samfurin da ke karɓar hoto da kiran kayan aiki, ko ID na `provider/model`. Whisper yana canza murya zuwa rubutu a kwamfutarka. Vercel da mai samar da samfurin suna karɓar rubutu da hotunan da ake bukata. |
+| [OpenRouter API](https://openrouter.ai/settings/keys) | `openai/gpt-6.1-terra` shi ne zaɓin farko idan akwai. Zaɓi samfurin da ke karɓar hotuna da kayan aiki. Samfurin da ke da **Voice** yana karɓar gajeren sauti. OpenRouter da mai samar da samfurin suna karɓar buƙatar. |
 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 

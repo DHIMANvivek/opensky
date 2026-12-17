@@ -22,21 +22,21 @@
 
 ## Stažení a instalace
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Sestavení ze zdrojového kódu](#build-from-source)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Sestavení ze zdrojového kódu](#build-from-source)
 
 | Platforma | Stáhnout | Instalace |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Na Macu otevřete soubor DMG a přetáhněte Opensky do složky **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Ve Windows spusťte `Setup.exe`. Pro přenosný ZIP vytáhněte celý složku a spuštějte `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.7.0-linux-x64.AppImage` → `./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** — V Linuxu nainstalujte potřebné nástroje, rozbalte archiv a spusťte `./opensky`. [Linuxový průvodce](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Na Macu otevřete soubor DMG a přetáhněte Opensky do složky **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Ve Windows spusťte `Setup.exe`. Pro přenosný ZIP vytáhněte celý složku a spuštějte `Opensky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.8.0-linux-x64.AppImage` → `./Opensky-0.8.0-linux-x64.AppImage`. **tar.gz** — V Linuxu nainstalujte potřebné nástroje, rozbalte archiv a spusťte `./opensky`. [Linuxový průvodce](../linux.md) |
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Aktualizace zkontrolujete v **Settings → Preferences → Check for Updates** nebo v oznamovací oblasti. Lze zapnout denní kontrolu na GitHubu. Aplikace dokáže aktualizaci nainstalovat na macOS a v Linuxu při použití AppImage. Balíček `tar.gz` aktualizujte ručně.
 
 Soubory ke stažení pro macOS a Windows jsou podepsané. Apple ověřil aplikaci pro Mac i obraz disku prostřednictvím své notarizační služby. Pro X11 nainstalujte `xdotool`. V Omarchy s Hyprlandem ponechte aktivní jen jednu obrazovku. [Omarchy / Hyprland](../linux.md)
 
-[GNOME / Wayland · Sestavení ze zdrojového kódu](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## Ukázka
 
@@ -129,8 +129,8 @@ Tyto snímky zobrazují příkladové údaje na macOS. Kontroly povolení se li�
 | Gemini Live · Google AI Studio | Přenosu zvukových a obrazovkových aktualizací pomocí výchozího modelu níže. `gemini-4-live` · [Google Gemini API klíč](https://aistudio.google.com/apikey) |
 | Gemini Live · OpenRouter | Provozuje zvukové a obrazovkové aktualizace prostřednictvím OpenRouter. Klíč potřebuje přístup v reálném čase, v současné době v alfa. `google/gemini-3.8-live` · [OpenRouter API klíč](https://openrouter.ai/settings/keys) |
 | OpenAI API · Realtime | Přenáší zvuk a odesílá snímek obrazovky, když začíná řeč, plus čerstvý obrázek na konci, pokud se obrazovka změní. Použijte klíč OpenAI API s přístupem v reálném čase. Toto je účtováno odděleně od ChatGPT. `gpt-realtime-2.1` · [GPT-Realtime-2.1 mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) |
-| Vercel AI Gateway | V případě potřeby odešle text a snímek obrazovky. Pro hlasové příkazy přidejte místní Whisper. Výchozí model má vyšší sazbu. `google/gemini-4-neon-fast` · [Klíč API brány](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
-| OpenRouter API | Posílá textovou žádost nebo hlasový klip s snímkem obrazovky. Vyberte si model, který podporuje obrázky a výzvy nástrojů, a před použitím řeči zkontrolujte podporu hlasu. `google/gemini-4-neon` · [Katalog vzorů](https://openrouter.ai/models) |
+| Vercel AI Gateway | V případě potřeby odešle text a snímek obrazovky. Pro hlasové příkazy přidejte místní Whisper. Výchozí model má vyšší sazbu. `openai/gpt-6.1-terra` · [Klíč API brány](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
+| OpenRouter API | Posílá textovou žádost nebo hlasový klip s snímkem obrazovky. Vyberte si model, který podporuje obrázky a výzvy nástrojů, a před použitím řeči zkontrolujte podporu hlasu. `openai/gpt-6.1-terra` · [Katalog vzorů](https://openrouter.ai/models) |
 | Ollama | Používá instalovaný model místního vidění. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Používá model vidění naložený v aplikaci Studio na tomto počítači. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
 | MiniCPM Live | Zvuk z mikrofonu a obraz z obrazovky zpracovává místně. Odpovídá textem bez dalšího modelu či klíče API. [MiniCPM Live](../local.md#minicpm-live) |

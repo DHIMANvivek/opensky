@@ -22,21 +22,21 @@
 
 ## Unduh
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Periksa melalui **Settings → Preferences → Check for Updates** atau baki sistem. **Check GitHub daily for updates** bersifat opsional. Pembaruan bisa dipasang dari aplikasi di Mac dan Linux AppImage. Perbarui `tar.gz` secara manual.
 
 | OS | Unduh | Pemasangan |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Buka DMG dan seret Opensky ke **Applications**. |
-| Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Jalankan pemasang. Untuk ZIP, ekstrak seluruh folder dan jalankan `Opensky.exe`. |
-| Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Untuk AppImage `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · Pasang [alat desktop](../linux.md), ekstrak arsip, lalu jalankan `./opensky`. |
+| macOS · Apple Silicon · 0.8.0 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Buka DMG dan seret Opensky ke **Applications**. |
+| Windows · x64 · 0.8.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Jalankan pemasang. Untuk ZIP, ekstrak seluruh folder dan jalankan `Opensky.exe`. |
+| Linux · x64 · 0.8.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | Untuk AppImage `chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`. **tar.gz** · Pasang [alat desktop](../linux.md), ekstrak arsip, lalu jalankan `./opensky`. |
 
 Paket Mac dan Windows sudah ditandatangani. Apple juga menotariskan aplikasi dan citra disk Mac. Saat memakai Omarchy dengan Hyprland, aktifkan satu layar saja. X11 memakai `xdotool`.
 
-[GNOME / Wayland · Bangun dari kode sumber](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## Belanja dengan suara
 
@@ -110,8 +110,8 @@ Gambar menggunakan data contoh di macOS. Pemeriksaan izin berbeda menurut sistem
 | Gemini Live · Google AI Studio | Mengalirkan audio dan pembaruan layar. Model awal `gemini-4-live`. Pada mode teks, gambar dikirim saat diperlukan. | [Google AI Studio](https://aistudio.google.com/apikey) |
 | Gemini Live · OpenRouter | `google/gemini-3.8-live` · realtime alpha | [OpenRouter](https://openrouter.ai/settings/keys) |
 | OpenAI API · Realtime | Model awal `gpt-realtime-2.1`, dengan mini untuk perintah pendek. Tangkapan layar dikirim saat mulai bicara dan dikirim ulang jika berubah setelah jeda. Tagihan terpisah dari ChatGPT. | [OpenAI API](https://platform.openai.com/api-keys) |
-| Vercel AI Gateway | Mengirim teks dan gambar sesuai kebutuhan, dengan `google/gemini-4-neon-fast` sebagai model awal bertarif lebih tinggi. Pilih dukungan gambar dan alat atau masukkan `provider/model`. Whisper memproses suara secara lokal, Vercel dan penyedia model menerima transkrip dan tangkapan layar. | [AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
-| OpenRouter API | Model awal `google/gemini-4-neon` jika tersedia. Pilih model yang mendukung gambar dan alat. Cari **Voice** untuk audio. | [OpenRouter](https://openrouter.ai/settings/keys) · [Models](https://openrouter.ai/models) |
+| Vercel AI Gateway | Mengirim teks dan gambar sesuai kebutuhan, dengan `openai/gpt-6.1-terra` sebagai model awal bertarif lebih tinggi. Pilih dukungan gambar dan alat atau masukkan `provider/model`. Whisper memproses suara secara lokal, Vercel dan penyedia model menerima transkrip dan tangkapan layar. | [AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
+| OpenRouter API | Model awal `openai/gpt-6.1-terra` jika tersedia. Pilih model yang mendukung gambar dan alat. Cari **Voice** untuk audio. | [OpenRouter](https://openrouter.ai/settings/keys) · [Models](https://openrouter.ai/models) |
 | Ollama | `qwen3-vl:2b-instruct` · Whisper | [Ollama](../local.md#ollama) |
 | MonstarX Studio | Whisper · `127.0.0.1:8080` | [MonstarX Studio](../local.md#monstarx-studio) |
 | MiniCPM Live | MiniCPM-o 4.5 · `127.0.0.1:9060` | [MiniCPM Live](../local.md#minicpm-live) |

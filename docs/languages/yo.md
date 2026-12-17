@@ -22,19 +22,19 @@
 
 ## Ìgbàsílẹ̀
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Ètò kọ̀ǹpútà | Ìgbàsílẹ̀ | Fífi sí ẹ̀rọ |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Ṣí DMG, fa Opensky sí **Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Ṣí `Setup.exe`. Fún ZIP, tú gbogbo àpò fáìlì náà, ṣí `Opensky.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Fi [irinṣẹ́ ojú iṣẹ́](../linux.md) sí ẹ̀rọ, tú àpò fáìlì, ṣiṣẹ́ `./opensky`. Láti ṣiṣẹ́ AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.8.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Ṣí DMG, fa Opensky sí **Applications**. |
+| Windows · x64 · 0.8.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Ṣí `Setup.exe`. Fún ZIP, tú gbogbo àpò fáìlì náà, ṣí `Opensky.exe`. |
+| Linux · x64 · 0.8.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | Fi [irinṣẹ́ ojú iṣẹ́](../linux.md) sí ẹ̀rọ, tú àpò fáìlì, ṣiṣẹ́ `./opensky`. Láti ṣiṣẹ́ AppImage (`chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`). |
 
 A fọwọ́ sí àpò Mac àti Windows. Apple fìdí ètò Mac àti àwòrán disiki rẹ̀ múlẹ̀. X11 ń lo `xdotool`. Fún Omarchy, tẹ̀lé ìtọ́sọ́nà Hyprland fún igi tó máa dúró lókè àti àwọn abuja. Hyprland nílò ìbojú kan tó ń ṣiṣẹ́.
 
-[GNOME / Wayland · Kọ láti inú kóòdù](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Ṣàyẹ̀wò àtúnṣe ní **Settings → Preferences → Check for Updates** tàbí ní àgbègbè àmì ètò. O lè tan **Check GitHub daily for updates** tí o bá fẹ́. Lórí Mac àti Linux AppImage, o lè fi àtúnṣe sí ẹ̀rọ láti inú ètò náà. Ṣe àtúnṣe àpò tar.gz fúnra rẹ.
 
@@ -122,8 +122,8 @@ Nínú fídíò Opensky rí Instax Mini 13 aláwọ̀ pínkì ní JB Hi-Fi, ó �
 | ChatGPT · [Codex CLI](https://developers.openai.com/codex/cli/) | Yan **Sign in** tàbí ṣiṣẹ́ `codex login`. Ó rán ohùn díẹ̀ àti àwòrán lẹ́yìn tí o sinmi. Lórí àwòṣe tó bá mu, **Fast** àti **Ultrafast** dín ìsinmi láti 360 sí 260 ms, wọ́n sì lè lo ìpín Codex tó pọ̀ sí i. Bí ìbéèrè bá kùnà, kò yí padà sí API tí a ń sanwó fún. |
 | Gemini Live · [Google AI Studio](https://aistudio.google.com/apikey)<br>Gemini Live · [OpenRouter](https://openrouter.ai/settings/keys) | Ó ń rán ohùn àti ìbojú àkọ́kọ́ nígbà tó ń tẹ́tí sí ọ. Lo `gemini-4-live` pẹ̀lú kọ́kọ́rọ́ Google tàbí `google/gemini-3.8-live` pẹ̀lú kọ́kọ́rọ́ OpenRouter tó ní realtime (alpha). Fún ọ̀rọ̀ kíkọ nìkan, ó ń rán àwòrán nígbà tó bá yẹ. |
 | OpenAI API · Realtime | Lo kọ́kọ́rọ́ OpenAI API ọ̀tọ̀ tó ní Realtime. Àkọ́kọ́ ni `gpt-realtime-2.1`. Dán mini wò fún àṣẹ kúkúrú. Ó ń rán àwòrán nígbà tí o bẹ̀rẹ̀ sí í sọ̀rọ̀ àti àwòrán míì bí ìbojú bá yí padà. |
-| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Fi kọ́kọ́rọ́ gateway sí i, yan `google/gemini-4-neon-fast`, àwòṣe àwòrán tó ń pe irinṣẹ́, tàbí ID `provider/model`. Iye Fast ga. Whisper ń yí ohùn padà sí ọ̀rọ̀ kíkọ nínú kọ̀ǹpútà rẹ. Vercel àti olùpèsè àwòṣe gba ọ̀rọ̀ àti àwòrán tó yẹ. |
-| [OpenRouter API](https://openrouter.ai/settings/keys) | `google/gemini-4-neon` ni àkọ́kọ́ bí ó bá wà. Yan àwòṣe tó gba àwòrán àti ìpè irinṣẹ́. **Voice** lè gba ohùn díẹ̀. OpenRouter àti olùpèsè àwòṣe gba ìbéèrè náà. |
+| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Fi kọ́kọ́rọ́ gateway sí i, yan `openai/gpt-6.1-terra`, àwòṣe àwòrán tó ń pe irinṣẹ́, tàbí ID `provider/model`. Whisper ń yí ohùn padà sí ọ̀rọ̀ kíkọ nínú kọ̀ǹpútà rẹ. Vercel àti olùpèsè àwòṣe gba ọ̀rọ̀ àti àwòrán tó yẹ. |
+| [OpenRouter API](https://openrouter.ai/settings/keys) | `openai/gpt-6.1-terra` ni àkọ́kọ́ bí ó bá wà. Yan àwòṣe tó gba àwòrán àti ìpè irinṣẹ́. **Voice** lè gba ohùn díẹ̀. OpenRouter àti olùpèsè àwòṣe gba ìbéèrè náà. |
 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 

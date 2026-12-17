@@ -52,12 +52,81 @@ function appName(text) {
 const chordPattern =
   "(?:(?:primary|ctrl|alt|shift|meta)\\s*\\+\\s*){0,4}(?:[a-z0-9,./=[\\]-]|space|enter|tab|escape|backspace|delete|home|end|left|right|up|down|pageup|pagedown)";
 const chordOnly = new RegExp("^" + chordPattern + "$", "i");
+// Models and people spell the same keys many ways. Map every alias onto a
+// canonical chord the drivers and chordPattern already accept.
+const aliasKeys = {
+  control: "ctrl",
+  ctl: "ctrl",
+  cmd: "primary",
+  command: "primary",
+  win: "meta",
+  windows: "meta",
+  super: "meta",
+  os: "meta",
+  gui: "meta",
+  option: "alt",
+  opt: "alt",
+  return: "enter",
+  cr: "enter",
+  esc: "escape",
+  del: "delete",
+  bs: "backspace",
+  spacebar: "space",
+  "space bar": "space",
+  arrowup: "up",
+  arrow_up: "up",
+  "arrow up": "up",
+  arrowdown: "down",
+  arrow_down: "down",
+  "arrow down": "down",
+  arrowleft: "left",
+  arrow_left: "left",
+  "arrow left": "left",
+  arrowright: "right",
+  arrow_right: "right",
+  "arrow right": "right",
+  pgup: "pageup",
+  page_up: "pageup",
+  "page up": "pageup",
+  prior: "pageup",
+  pgdn: "pagedown",
+  page_down: "pagedown",
+  "page down": "pagedown",
+  next: "pagedown",
+  equal: "=",
+  equals: "=",
+  minus: "-",
+  dash: "-",
+  hyphen: "-",
+  comma: ",",
+  period: ".",
+  dot: ".",
+  slash: "/",
+  forwardslash: "/",
+  bracketleft: "[",
+  leftbracket: "[",
+  bracketright: "]",
+  rightbracket: "]",
+};
+// Empty components stay in the result so chordOnly and the drivers reject
+// "+delete", "ctrl++a" and "ctrl+enter+" instead of dropping them. A literal
+// plus stays unsupported: unshifted "=" types "=" on a US layout.
+function normalizeShortcut(value) {
+  return value
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\s*\+\s*/g, "+")
+    .split("+")
+    .map((part) => (Object.hasOwn(aliasKeys, part) ? aliasKeys[part] : part))
+    .join("+");
+}
 
 // Workflows also accept these prefixes but their values are case-sensitive.
 function withoutCommandPrefix(input) {
   return input
     .replace(/^(?:hey,?\s+)?open\s*sky,?\s+/i, "")
-    .replace(/^(?:can|could)\s+you\s+/i, "")
+    .replace(/^(?:please,?\s+)?(?:can|could)\s+you\s+/i, "")
     .replace(/^please,?\s+/i, "");
 }
 function spoken(input) {
@@ -79,35 +148,45 @@ function local(input, language, platform = process.platform) {
   const label = /^label ([\s\S]+)$/i.exec(input.trim());
   if (label) return { action: "label", text: label[1], x: 500, y: 400 };
   if (chineseCommands(language)) {
+    if (
+      /^(?:打开|打開|开启|開啟) *(?:Google +)?Chrome[。！.!]?$/i.test(
+        input.trim(),
+      )
+    )
+      return { action: "open", text: "chrome" };
     const arrow = /^按下?向([左右上下])[键鍵][。！.!]?$/.exec(input.trim());
     if (arrow) return { action: "press", text: arrows[arrow[1]] };
   }
   const text = spoken(input);
-  if (platform === "win32") {
-    const request = /^open (?:up )?(?:(?:my|the) )?([a-z ]+?)(?: app)?$/.exec(
-      text,
-    );
-    const name = request && appName(request[1]);
-    if (windowsApps.includes(name)) return { action: "open", text: name };
+  // "Open up Safari", "open the calculator app" and "open my pictures folder".
+  const open =
+    /^open (?:up )?(?:(?:my|the) )?([a-z ]+?)(?: (app|folder))?$/.exec(text);
+  if (open) {
+    const name = appName(open[1]);
+    const kind = open[2];
+    if (
+      (kind !== "app" && folders.includes(name)) ||
+      (kind !== "folder" &&
+        (Object.hasOwn(programs, name) ||
+          (platform === "win32" && windowsApps.includes(name))))
+    )
+      return { action: "open", text: name };
   }
-  const open = /^open (?:(?:my|the) )?([a-z]+)( folder)?$/.exec(text);
-  if (
-    open &&
-    (folders.includes(open[1]) ||
-      (!open[2] && Object.hasOwn(programs, open[1])))
-  )
-    return { action: "open", text: open[1] };
   const step = shortcut(text, platform);
   if (step) return step;
-  // Keep punctuation keys (press primary+.) intact.
-  const key = new RegExp("^press (" + chordPattern + ")$", "i");
-  const chord =
-    key.exec(input.trim()) ||
-    key.exec(text) ||
-    // A prefix or extra space can hide a literal period from the raw match.
-    (input.trimEnd().endsWith(".") &&
-      key.exec(withoutCommandPrefix(input.trim().replace(/\s+/g, " "))));
-  if (chord) return { action: "press", text: chord[1] };
+  // Keep punctuation keys (press primary+.) intact and accept key aliases.
+  // Normalize and validate each candidate in order: the raw text, then
+  // prefixes stripped with the literal period kept, then the spoken form.
+  // An invalid candidate falls through, so negations and added actions that
+  // merely contain "press ..." stay rejected.
+  const key = /^press ([\s\S]+)$/i;
+  const spaced = input.trim().replace(/\s+/g, " ");
+  for (const candidate of [input.trim(), withoutCommandPrefix(spaced), text]) {
+    const chord = key.exec(candidate);
+    if (!chord) continue;
+    const press = normalizeShortcut(chord[1]);
+    if (chordOnly.test(press)) return { action: "press", text: press };
+  }
   if (text === "click") return { action: "click" };
   const record = /^record (\d+)(?: seconds?)?$/.exec(text);
   if (record) return { action: "record", seconds: +record[1] };
@@ -161,6 +240,7 @@ const actions = [
   "record",
   "wait",
 ];
+const { effects } = require("./controls/cost");
 const number = { type: "number", minimum: 0, maximum: 1000 };
 const maxSteps = 8;
 const tool = {
@@ -177,7 +257,7 @@ const tool = {
         maxItems: maxSteps,
         items: {
           type: "object",
-          required: ["action"],
+          required: ["action", "effect"],
           properties: {
             action: { type: "string", enum: actions },
             x: number,
@@ -197,6 +277,12 @@ const tool = {
             seconds: {
               type: "number",
               description: "Recording length, 1–15 seconds",
+            },
+            effect: {
+              type: "string",
+              enum: effects,
+              description:
+                "What this step itself causes. pay: buys, books or orders. delete: removes anything. send: sends, posts, publishes or shares. move: moves or renames files. run: runs a command. agree: accepts terms, installs or grants access. Otherwise none. Opensky asks the person first.",
             },
           },
         },
@@ -220,8 +306,10 @@ function validate(steps) {
       if (!appNames.includes(name)) throw Error("Unsupported app");
       s.text = name;
     }
-    if (a === "press" && !chordOnly.test(s.text.trim()))
-      throw Error("Unsupported shortcut");
+    if (a === "press") {
+      s.text = normalizeShortcut(s.text);
+      if (!chordOnly.test(s.text)) throw Error("Unsupported shortcut");
+    }
     if (a === "scroll" && (!Number.isInteger(s.dy) || Math.abs(s.dy) > 3000))
       throw Error("Invalid scroll amount");
     if (
@@ -248,9 +336,11 @@ function validate(steps) {
   return steps;
 }
 module.exports = {
+  chineseCommands,
   spoken,
   withoutCommandPrefix,
   local,
+  normalizeShortcut,
   LocalCommands,
   programs,
   folders,

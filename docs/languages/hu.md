@@ -22,21 +22,21 @@
 
 ## Letöltés és telepítés
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Fordítás forráskódból](#build-from-source)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Fordítás forráskódból](#build-from-source)
 
 | Platform | Letöltés | Beépítés |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Macen húzd az Openskyt a DMG-fájlból az **Applications** mappába. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Windowson futtasd a `Setup.exe` fájlt. A hordozható ZIP-re, húzza ki az egész mappát és indítsa `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.7.0-linux-x64.AppImage` → `./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** — Linuxon telepítsd az eszközöket, majd kicsomagolás után futtasd a `./opensky` parancsot. [Linux útmutató](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Macen húzd az Openskyt a DMG-fájlból az **Applications** mappába. |
+| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Windowson futtasd a `Setup.exe` fájlt. A hordozható ZIP-re, húzza ki az egész mappát és indítsa `Opensky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.8.0-linux-x64.AppImage` → `./Opensky-0.8.0-linux-x64.AppImage`. **tar.gz** — Linuxon telepítsd az eszközöket, majd kicsomagolás után futtasd a `./opensky` parancsot. [Linux útmutató](../linux.md) |
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Frissítést a **Settings → Preferences → Check for Updates** menüpontban vagy az értesítési területről kereshetsz. A napi GitHub-ellenőrzés bekapcsolható. Az alkalmazáson belüli telepítés macOS-en és Linux AppImage esetén működik. A `tar.gz` csomagot kézzel frissítsd.
 
 A macOS- és Windows-letöltések digitálisan alá vannak írva. A Mac-alkalmazást és a lemezképet az Apple notarizációs szolgáltatása is ellenőrizte. X11-hez telepítsd az `xdotool` eszközt. Ha Omarchy alatt Hyprlandet használsz, csak egy kijelző legyen aktív. [Omarchy / Hyprland](../linux.md)
 
-[GNOME / Wayland · Fordítás forráskódból](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## Bemutató
 
@@ -129,8 +129,8 @@ Ezek a képernyőfelvételek bemutatják a macOS példákat. Az engedélyezési 
 | Gemini Live · Google AI Studio | Az audio és képernyő frissítéseket az alábbi alapértelmezett modellt használva sugározza. `gemini-4-live` · [Google Gemini API kulcsa](https://aistudio.google.com/apikey) |
 | Gemini Live · OpenRouter | A hang- és képernyő-frissítéseket az OpenRouter-on keresztül közvetíti. A kulcsnak valós idejű hozzáférésre van szüksége, jelenleg alfa. `google/gemini-3.8-live` · [OpenRouter API kulcsa](https://openrouter.ai/settings/keys) |
 | OpenAI API · Realtime | A hangát sugározza és egy képernyőképet küld, amikor a beszéd kezdődik, plusz egy friss képet a végén, ha a képernyő megváltozik. Használjon egy OpenAI API kulcsot valós idejű hozzáféréssel. Ezt külön számlázzák a ChatGPT-től. `gpt-realtime-2.1` · [GPT-Realtime-2.1 mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) |
-| Vercel AI Gateway | Szükség esetén szöveget és képernyőképet küld. A hangparancsokhoz használj helyi Whispert. Az alapértelmezett modell drágább ársávba tartozik. `google/gemini-4-neon-fast` · [Gateway API kulcsa](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
-| OpenRouter API | Küld egy szöveges kérelemet vagy hangfelvételt egy képernyőképezéssel. Válasszon egy olyan modellt, amely támogatja a képeket és az eszközhívásokat, és ellenőrizze, hogy van-e hangtámogatás, mielőtt a beszédet használná. `google/gemini-4-neon` · [A modellkatalógus](https://openrouter.ai/models) |
+| Vercel AI Gateway | Szükség esetén szöveget és képernyőképet küld. A hangparancsokhoz használj helyi Whispert. Az alapértelmezett modell drágább ársávba tartozik. `openai/gpt-6.1-terra` · [Gateway API kulcsa](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
+| OpenRouter API | Küld egy szöveges kérelemet vagy hangfelvételt egy képernyőképezéssel. Válasszon egy olyan modellt, amely támogatja a képeket és az eszközhívásokat, és ellenőrizze, hogy van-e hangtámogatás, mielőtt a beszédet használná. `openai/gpt-6.1-terra` · [A modellkatalógus](https://openrouter.ai/models) |
 | Ollama | Beépített helyi látási modellt használ. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Használja a látásmodellt, amit a stúdió alkalmazásban töltenek be a számítógépen. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
 | MiniCPM Live | A mikrofon hangját és a képernyő képét helyben dolgozza fel. Második modell és API-kulcs nélkül, szövegben válaszol. [MiniCPM Live](../local.md#minicpm-live) |

@@ -22,21 +22,21 @@
 
 ## Преузимање и инсталација
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Компајлирање из изворног кода](#build-from-source)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Компајлирање из изворног кода](#build-from-source)
 
 | Платформа | Преузмите | Инсталација |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | На Mac рачунару превуци Opensky из DMG датотеке у фасциклу **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | На Windows-у покрени `Setup.exe`. За преносиви ZIP, извадите целу фасцину и покренуте `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.7.0-linux-x64.AppImage` → `./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** — На Linux-у инсталирај потребне алате, распакуј архиву и покрени `./opensky`. [Линукс водич](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | На Mac рачунару превуци Opensky из DMG датотеке у фасциклу **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | На Windows-у покрени `Setup.exe`. За преносиви ZIP, извадите целу фасцину и покренуте `Opensky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.8.0-linux-x64.AppImage` → `./Opensky-0.8.0-linux-x64.AppImage`. **tar.gz** — На Linux-у инсталирај потребне алате, распакуј архиву и покрени `./opensky`. [Линукс водич](../linux.md) |
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Провери ажурирања у **Settings → Preferences → Check for Updates** или менију на системској траци. Можеш да укључиш дневну проверу на GitHub-у. Инсталирање из апликације ради на macOS-у и уз AppImage на Linux-у. Архиву `tar.gz` ажурирај ручно.
 
 Датотеке за macOS и Windows имају дигитални потпис. Apple је проверио апликацију за Mac и слику диска путем своје услуге нотаризације. За X11 инсталирај `xdotool`. У систему Omarchy са Hyprland-ом остави активан само један екран. [Omarchy / Hyprland](../linux.md)
 
-[GNOME / Wayland · Компајлирање из изворног кода](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## Демонстрација
 
@@ -129,8 +129,8 @@
 | Gemini Live · Google AI Studio | Струј аудио и екрана ажурирања користећи дефолт модел испод. `gemini-4-live` · [Google Gemini API кључ](https://aistudio.google.com/apikey) |
 | Gemini Live · OpenRouter | Преводи аудио и екранске ажурирања кроз OpenRouter. Кључ треба приступ у реалном времену, тренутно у алфа. `google/gemini-3.8-live` · [OpenRouter API кључ](https://openrouter.ai/settings/keys) |
 | OpenAI API · Realtime | Струми аудио и шаље скриншот када се говор почиње, плус свежа слика на крају ако се екран промени. Користите OpenAI API кључ са приступам у реалном времену. Ово се рачуна одвојено од ChatGPT-а. `gpt-realtime-2.1` · [GPT-Realtime-2.1 mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) |
-| Vercel AI Gateway | По потреби шаље текст и снимак екрана. За гласовне команде користи локални Whisper. Подразумевани модел има вишу цену. `google/gemini-4-neon-fast` · [Кључ API портала](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
-| OpenRouter API | Пошаље текстово захтев или гласни клип са снимком екрана. Изаберите модел који подржава слике и инструменталне позиве, и проверите да ли подржава глас пре употребе говора. `google/gemini-4-neon` · [Каталог модела](https://openrouter.ai/models) |
+| Vercel AI Gateway | По потреби шаље текст и снимак екрана. За гласовне команде користи локални Whisper. Подразумевани модел има вишу цену. `openai/gpt-6.1-terra` · [Кључ API портала](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
+| OpenRouter API | Пошаље текстово захтев или гласни клип са снимком екрана. Изаберите модел који подржава слике и инструменталне позиве, и проверите да ли подржава глас пре употребе говора. `openai/gpt-6.1-terra` · [Каталог модела](https://openrouter.ai/models) |
 | Ollama | Користи инсталиран локални модел видјења. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Користи модел визије нагруђен у студиј апликацији на овом рачунару. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
 | MiniCPM Live | Локално обрађује звук са микрофона и слику екрана. Одговара текстом без додатног модела или API кључа. [MiniCPM Live](../local.md#minicpm-live) |

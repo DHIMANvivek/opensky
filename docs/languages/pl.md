@@ -22,21 +22,21 @@
 
 ## Pobieranie i instalacja
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Kompilacja z kodu źródłowego](#build-from-source)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Kompilacja z kodu źródłowego](#build-from-source)
 
 | Platforma | Pobierz | Instalacja |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Na Macu otwórz plik DMG i przeciągnij Opensky do folderu **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | W Windows uruchom `Setup.exe`. Dla przenośnego ZIP, wyciągnij cały folder i uruchomić `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.7.0-linux-x64.AppImage` → `./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** — W Linuksie zainstaluj potrzebne narzędzia, rozpakuj archiwum i uruchom `./opensky`. [Przewodnik Linux](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Na Macu otwórz plik DMG i przeciągnij Opensky do folderu **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | W Windows uruchom `Setup.exe`. Dla przenośnego ZIP, wyciągnij cały folder i uruchomić `Opensky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.8.0-linux-x64.AppImage` → `./Opensky-0.8.0-linux-x64.AppImage`. **tar.gz** — W Linuksie zainstaluj potrzebne narzędzia, rozpakuj archiwum i uruchom `./opensky`. [Przewodnik Linux](../linux.md) |
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Sprawdź aktualizacje w **Settings → Preferences → Check for Updates** lub w menu obszaru powiadomień. Możesz włączyć codzienne sprawdzanie w GitHubie. Instalacja z poziomu aplikacji działa na macOS i w AppImage dla Linuksa. Archiwum `tar.gz` zaktualizuj ręcznie.
 
 Pliki do pobrania dla macOS i Windows są podpisane cyfrowo. Apple zweryfikowało aplikację dla Maca i obraz dysku w ramach usługi notarization. W środowisku X11 zainstaluj `xdotool`. W Omarchy z Hyprlandem pozostaw aktywny tylko jeden ekran. [Omarchy / Hyprland](../linux.md)
 
-[GNOME / Wayland · Kompilacja z kodu źródłowego](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## Demonstracja
 
@@ -129,8 +129,8 @@ Te zdjęcia ekranu pokazują przykłady danych na macOS. Kontrole zezwoleń ró�
 | Gemini Live · Google AI Studio | Strumienie aktualizacji dźwiękowych i ekranu za pomocą domyślnego modelu poniżej. `gemini-4-live` · [Klucz API Google Gemini](https://aistudio.google.com/apikey) |
 | Gemini Live · OpenRouter | Strumienie aktualizacji dźwiękowych i ekranu za pośrednictwem OpenRouter. Klucz potrzebuje dostępu w czasie rzeczywistym. `google/gemini-3.8-live` · [Klucz API OpenRouter](https://openrouter.ai/settings/keys) |
 | OpenAI API · Realtime | Przesyłuje dźwięk i wysyła zdjęcie ekranu w momencie rozpoczęcia rozmowy, a na końcu nowy obraz, jeśli ekran się zmieni. Użyj klucza API OpenAI z dostępem w czasie rzeczywistym. To jest fakturowane oddzielnie od ChatGPT. `gpt-realtime-2.1` · [GPT-Realtime-2.1 mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) |
-| Vercel AI Gateway | W razie potrzeby przesyła tekst i zrzut ekranu. Do poleceń głosowych użyj lokalnego Whispera. Model domyślny ma wyższą stawkę. `google/gemini-4-neon-fast` · [Klucz API wejścia](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
-| OpenRouter API | Wysyła wniosek tekstowy lub klip głosowy z zdjęciem ekranu. Wybierz model, który obsługuje obrazy i połączenia z narzędziami, a przed użyciem mowy sprawdź, czy obsługuje głos. `google/gemini-4-neon` · [Katalog modeli](https://openrouter.ai/models) |
+| Vercel AI Gateway | W razie potrzeby przesyła tekst i zrzut ekranu. Do poleceń głosowych użyj lokalnego Whispera. Model domyślny ma wyższą stawkę. `openai/gpt-6.1-terra` · [Klucz API wejścia](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
+| OpenRouter API | Wysyła wniosek tekstowy lub klip głosowy z zdjęciem ekranu. Wybierz model, który obsługuje obrazy i połączenia z narzędziami, a przed użyciem mowy sprawdź, czy obsługuje głos. `openai/gpt-6.1-terra` · [Katalog modeli](https://openrouter.ai/models) |
 | Ollama | Korzysta z zainstalowanego modelu lokalnego widzenia. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Używa modelu widzenia załadowanego w aplikacji Studio na tym komputerze. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
 | MiniCPM Live | Przetwarza dźwięk z mikrofonu i obraz ekranu na komputerze. Odpowiada tekstem bez drugiego modelu i klucza API. [MiniCPM Live](../local.md#minicpm-live) |

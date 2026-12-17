@@ -22,19 +22,19 @@
 
 ## Ukulanda
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Uhlelo | Ukulanda | Ukufaka |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Vula i-DMG bese uhudulela i-Opensky ku-**Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Qalisa i-`Setup.exe`. Nge-ZIP, khipha yonke ifolda bese uvula i-`Opensky.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Faka [amathuluzi edeskithophu](../linux.md), khipha amafayela bese usebenzisa `./opensky`. Ukuqalisa i-AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.8.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Vula i-DMG bese uhudulela i-Opensky ku-**Applications**. |
+| Windows · x64 · 0.8.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Qalisa i-`Setup.exe`. Nge-ZIP, khipha yonke ifolda bese uvula i-`Opensky.exe`. |
+| Linux · x64 · 0.8.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | Faka [amathuluzi edeskithophu](../linux.md), khipha amafayela bese usebenzisa `./opensky`. Ukuqalisa i-AppImage (`chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`). |
 
 Amaphakheji e-Mac ne-Windows asayiniwe. I-Apple iqinisekise uhlelo lwe-Mac nesithombe sediski. I-X11 isebenzisa `xdotool`. Ku-Omarchy, landela umhlahlandlela we-Hyprland ukuze ibha intante futhi usethe izinqamuleli. I-Hyprland idinga isikrini esisodwa esisebenzayo.
 
-[GNOME / Wayland · Yakha ngekhodi yomthombo](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Hlola izibuyekezo ku-**Settings → Preferences → Check for Updates** noma kuthreyi. Ungavula **Check GitHub daily for updates** uma uthanda. Ku-Mac naku-Linux AppImage ungafaka isibuyekezo ngaphakathi kohlelo. Buyekeza iphakheji ye-tar.gz ngesandla.
 
@@ -122,8 +122,8 @@ Embukisweni i-Opensky ithole ikhamera ephinki i-Instax Mini 13 e-JB Hi-Fi, yavul
 | ChatGPT · [Codex CLI](https://developers.openai.com/codex/cli/) | Khetha **Sign in** noma usebenzise `codex login`. Ithumela amazwi nesithombe uma uyeka ukukhuluma. Kumamodeli asekelwayo **Fast** no-**Ultrafast** kunciphisa ikhefu lisuke ku-360 liye ku-260 ms futhi kungase kusebenzise ingxenye enkulu ye-Codex. Ukwehluleka akudluleli ekukhokhisweni nge-API. |
 | Gemini Live · [Google AI Studio](https://aistudio.google.com/apikey)<br>Gemini Live · [OpenRouter](https://openrouter.ai/settings/keys) | Ithumela izwi nesikrini esikhulu ngesikhathi sokulalela. Sebenzisa `gemini-4-live` ngokhiye we-Google noma `google/gemini-3.8-live` ngokhiye we-OpenRouter onokufinyelela kwe-realtime (alpha). Kumodi yombhalo ithumela izithombe uma zidingeka. |
 | OpenAI API · Realtime | Sebenzisa ukhiye we-OpenAI API ohlukile onokufinyelela kwe-Realtime. Okuzenzakalelayo yi-`gpt-realtime-2.1`. Zama i-mini ngemiyalo emifushane. Ithumela isithombe ekuqaleni kwenkulumo futhi uma isikrini siguquka ngaphambi kokuma. |
-| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Faka ukhiye we-gateway. Khetha `google/gemini-4-neon-fast`, imodeli esekela izithombe namathuluzi, noma i-ID yakho ethi `provider/model`. I-Fast ibiza ngaphezulu. I-Whisper ibhala izwi endaweni yakho. I-Vercel nomhlinzeki wemodeli bathola umbhalo nezithombe ezidingekayo. |
-| [OpenRouter API](https://openrouter.ai/settings/keys) | Ukhetho lokuqala ngu-`google/gemini-4-neon` uma ekhona. Khetha imodeli esekela izithombe namathuluzi. I-**Voice** yamukela iziqephu zezwi. I-OpenRouter nomhlinzeki bathola isicelo. |
+| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Faka ukhiye we-gateway. Khetha `openai/gpt-6.1-terra`, imodeli esekela izithombe namathuluzi, noma i-ID yakho ethi `provider/model`. I-Whisper ibhala izwi endaweni yakho. I-Vercel nomhlinzeki wemodeli bathola umbhalo nezithombe ezidingekayo. |
+| [OpenRouter API](https://openrouter.ai/settings/keys) | Ukhetho lokuqala ngu-`openai/gpt-6.1-terra` uma ekhona. Khetha imodeli esekela izithombe namathuluzi. I-**Voice** yamukela iziqephu zezwi. I-OpenRouter nomhlinzeki bathola isicelo. |
 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 

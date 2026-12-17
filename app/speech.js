@@ -20,6 +20,13 @@ function isLoud(data) {
   for (let i = 0; i < data.length; i += 2) power += data.readInt16LE(i) ** 2;
   return power > (data.length / 2) * 380 ** 2;
 }
+function noTranscript(client) {
+  // Clear any provisional words so they don't look like an accepted command.
+  client.partial?.("");
+  if (client.missed) return client.missed();
+  const message = "Whisper didn’t recognize a command. Try again or type it.";
+  client.done(client.tr?.(message) ?? message);
+}
 class Speech {
   constructor(start, submit, prepare, rate = 24000) {
     this.rate = rate;
@@ -65,6 +72,7 @@ class Speech {
     if (pending) {
       const text = await pending.result;
       signal.throwIfAborted();
+      if (pending.timeout) throw pending.timeout;
       if (text) return text;
     }
     return this.recognize(audio, signal);
@@ -116,10 +124,16 @@ class Speech {
           this.attempts++;
           const controller = new AbortController();
           const clip = wave(Buffer.concat(this.parts), this.rate);
-          const result = this.recognize(clip, controller.signal).catch(
-            () => null,
+          // A timed-out clip already used the full Whisper budget. Report it
+          // only if this pause ends the sentence. Other failures can retry.
+          const pending = { controller };
+          pending.result = this.recognize(clip, controller.signal).catch(
+            (error) => {
+              if (error?.cause?.name === "TimeoutError")
+                pending.timeout = error;
+            },
           );
-          this.pending = { controller, result };
+          this.pending = pending;
         }
       }
       if (this.quiet >= this.pauseBlocks || this.parts.length >= 1500) {
@@ -133,4 +147,4 @@ class Speech {
     }
   }
 }
-module.exports = { Speech, wave, isLoud };
+module.exports = { Speech, wave, isLoud, noTranscript };

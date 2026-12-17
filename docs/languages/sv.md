@@ -22,21 +22,21 @@
 
 ## Nedladdning och installation
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Bygg från källkoden](#build-from-source)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Bygg från källkoden](#build-from-source)
 
 | Plattform | Ladda ner | Installation |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Öppna DMG-filen på Mac och dra Opensky till **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Kör `Setup.exe` i Windows. För den bärbara ZIP, ta ut hela mappen och starta `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.7.0-linux-x64.AppImage` → `./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** — På Linux installerar du verktygen, packar upp arkivet och kör `./opensky`. [Linux-guide](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Öppna DMG-filen på Mac och dra Opensky till **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Kör `Setup.exe` i Windows. För den bärbara ZIP, ta ut hela mappen och starta `Opensky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.8.0-linux-x64.AppImage` → `./Opensky-0.8.0-linux-x64.AppImage`. **tar.gz** — På Linux installerar du verktygen, packar upp arkivet och kör `./opensky`. [Linux-guide](../linux.md) |
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Sök efter uppdateringar i **Settings → Preferences → Check for Updates** eller från systemfältet. Du kan slå på en daglig kontroll på GitHub. Installation via appen fungerar på macOS och med Linux AppImage. Uppdatera `tar.gz` manuellt.
 
 Nedladdningarna för macOS och Windows är signerade. Apple har notariserat både Mac-appen och skivavbilden. Installera `xdotool` för X11. Använd bara en aktiv skärm i Omarchy med Hyprland. [Omarchy / Hyprland](../linux.md)
 
-[GNOME / Wayland · Bygg från källkoden](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## Demonstration
 
@@ -129,8 +129,8 @@ Dessa skärmbilder visar exempel på macOS. Tillståndskontrollen varierar beroe
 | Gemini Live · Google AI Studio | Strömmar ljud och skärmbilder till Google. `gemini-4-live` · [Google Gemini API-nyckel](https://aistudio.google.com/apikey) |
 | Gemini Live · OpenRouter | Strömmar ljud och skärmbilder via OpenRouter. API-nyckeln måste ha tillgång till realtidsfunktionen (alfa). `google/gemini-3.8-live` · [OpenRouter API-nyckel](https://openrouter.ai/settings/keys) |
 | OpenAI API · Realtime | Strömmar ljud och skickar en skärmskärm när tal börjar, plus en ny bild i slutet om skärmen ändras. Använd en OpenAI API-nyckel med realtidsanslutning. Detta faktureras separat från ChatGPT. `gpt-realtime-2.1` · [GPT-Realtime-2.1 mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) |
-| Vercel AI Gateway | Skickar text och en skärmbild vid behov. Använd lokal Whisper för röstkommandon. Standardmodellen ligger i en högre prisklass. `google/gemini-4-neon-fast` · [Gateway API-nyckel](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
-| OpenRouter API | Skicka en textförfrågan eller röstklipp med ett skärmfoto. Välj en modell som stöder bilder och verktygsamtal, och kolla efter röstststöd innan du använder tal. `google/gemini-4-neon` · [Modellkatalog](https://openrouter.ai/models) |
+| Vercel AI Gateway | Skickar text och en skärmbild vid behov. Använd lokal Whisper för röstkommandon. Standardmodellen ligger i en högre prisklass. `openai/gpt-6.1-terra` · [Gateway API-nyckel](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
+| OpenRouter API | Skicka en textförfrågan eller röstklipp med ett skärmfoto. Välj en modell som stöder bilder och verktygsamtal, och kolla efter röstststöd innan du använder tal. `openai/gpt-6.1-terra` · [Modellkatalog](https://openrouter.ai/models) |
 | Ollama | Använder en installerad lokal vision modell. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Använder visionmodellen laddad i Studio-appen på den här datorn. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
 | MiniCPM Live | Behandlar mikrofonljudet och skärmbilderna lokalt. Svarar med text utan en extra modell eller API-nyckel. [MiniCPM Live](../local.md#minicpm-live) |

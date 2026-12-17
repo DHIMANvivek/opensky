@@ -22,19 +22,19 @@
 
 ## Fampidinana
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Rafitra | Fampidinana | Fametrahana |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Sokafy ny DMG ary tariho mankany amin’ny **Applications** ny Opensky. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Alefaso `Setup.exe`. Raha ZIP no ampiasaina, vahao ny lahatahiry manontolo ary sokafy `Opensky.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Apetraho ny [fitaovana ho an’ny birao](../linux.md), vahao ny tahiry ary alefaso `./opensky`. Raha hampandeha ny AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.8.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Sokafy ny DMG ary tariho mankany amin’ny **Applications** ny Opensky. |
+| Windows · x64 · 0.8.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Alefaso `Setup.exe`. Raha ZIP no ampiasaina, vahao ny lahatahiry manontolo ary sokafy `Opensky.exe`. |
+| Linux · x64 · 0.8.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | Apetraho ny [fitaovana ho an’ny birao](../linux.md), vahao ny tahiry ary alefaso `./opensky`. Raha hampandeha ny AppImage (`chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`). |
 
 Voasonia ny fonosana Mac sy Windows. Nohamarinin’i Apple ny rindranasa Mac sy ny sarin’ny kapila. Ny X11 mampiasa `xdotool`. Ho an’ny Omarchy, araho ny torolalana Hyprland hampitsingevana ny bara sy hametrahana hitsin-dàlana. Mitaky efijery iray miasa ny Hyprland.
 
-[GNOME / Wayland · Fananganana avy amin’ny kaody](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Jereo ny fanavaozana amin’ny **Settings → Preferences → Check for Updates** na eo amin’ny faritra fampandrenesana. Alefaso **Check GitHub daily for updates** raha tianao. Azo apetraka ao amin’ny rindranasa ny fanavaozana amin’ny Mac sy Linux AppImage. Havaozy an-tanana ny fonosana tar.gz.
 
@@ -122,8 +122,8 @@ Tao amin’ny lahatsary, nahita Instax Mini 13 mavokely tao amin’ny JB Hi-Fi i
 | ChatGPT · [Codex CLI](https://developers.openai.com/codex/cli/) | Fidio **Sign in** na alefaso `codex login`. Rehefa miato ianao dia mandefa ampahan-peo sy sary. Ny **Fast** sy **Ultrafast** mampihena ny fiatoana amin’ny 360 ho 260 ms amin’ny modely manohana azy ary mety hampiasa ampahany betsaka kokoa amin’ny anjara Codex. Tsy mifindra ho azy amin’ny API misy sarany ny fangatahana tsy nahomby. |
 | Gemini Live · [Google AI Studio](https://aistudio.google.com/apikey)<br>Gemini Live · [OpenRouter](https://openrouter.ai/settings/keys) | Mandefa feo sy ny seho voalohany mandritra ny fihainoana. Ampiasao `gemini-4-live` amin’ny lakilen’i Google na `google/gemini-3.8-live` amin’ny lakilen’i OpenRouter afaka mampiasa realtime (alpha). Raha soratra ihany, mandefa sary rehefa ilaina. |
 | OpenAI API · Realtime | Ampiasao lakile OpenAI API manokana manana fidirana Realtime. `gpt-realtime-2.1` no safidy voalohany. Andramo mini amin’ny baiko fohy. Mandefa sary rehefa manomboka miteny ianao, ary sary vaovao raha miova ny seho alohan’ny fiatoana. |
-| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Ampidiro ny lakilen’ny gateway ary fidio `google/gemini-4-neon-fast`, modely mandray sary sy antso fitaovana, na ID `provider/model`. Ambony kokoa ny sarany Fast. Mamoaka soratra eo amin’ny solosaina i Whisper. Vercel sy ny mpamatsy modely no mandray ny soratra sy ny sary ilaina. |
-| [OpenRouter API](https://openrouter.ai/settings/keys) | `google/gemini-4-neon` no modely voalohany raha misy. Fidio izay mandray sary sy fitaovana. Ny **Voice** mandray ampahan-peo. OpenRouter sy ny mpamatsy no mahazo ny fangatahana. |
+| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Ampidiro ny lakilen’ny gateway ary fidio `openai/gpt-6.1-terra`, modely mandray sary sy antso fitaovana, na ID `provider/model`. Mamoaka soratra eo amin’ny solosaina i Whisper. Vercel sy ny mpamatsy modely no mandray ny soratra sy ny sary ilaina. |
+| [OpenRouter API](https://openrouter.ai/settings/keys) | `openai/gpt-6.1-terra` no modely voalohany raha misy. Fidio izay mandray sary sy fitaovana. Ny **Voice** mandray ampahan-peo. OpenRouter sy ny mpamatsy no mahazo ny fangatahana. |
 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 

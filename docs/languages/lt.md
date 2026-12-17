@@ -22,21 +22,21 @@
 
 ## Atsisiuntimas ir diegimas
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Kompiliavimas iš pirminio kodo](#build-from-source)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Kompiliavimas iš pirminio kodo](#build-from-source)
 
 | Platforma | Atsisiųsti | Įstatymas |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | „Mac“ kompiuteryje atverkite DMG failą ir nuvilkite „Opensky“ į aplanką **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | „Windows“ sistemoje paleiskite `Setup.exe`. Jei norite naudoti nešiojamą ZIP adresą, ištraukite visą laptą ir paleiskite `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.7.0-linux-x64.AppImage` → `./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** — „Linux“ sistemoje įdiekite reikiamus įrankius, išpakuokite archyvą ir paleiskite `./opensky`. [Linux vadovas](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | „Mac“ kompiuteryje atverkite DMG failą ir nuvilkite „Opensky“ į aplanką **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | „Windows“ sistemoje paleiskite `Setup.exe`. Jei norite naudoti nešiojamą ZIP adresą, ištraukite visą laptą ir paleiskite `Opensky.exe`. |
+| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.8.0-linux-x64.AppImage` → `./Opensky-0.8.0-linux-x64.AppImage`. **tar.gz** — „Linux“ sistemoje įdiekite reikiamus įrankius, išpakuokite archyvą ir paleiskite `./opensky`. [Linux vadovas](../linux.md) |
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Naujinių ieškokite per **Settings → Preferences → Check for Updates** arba sistemos dėkle. Galite įjungti kasdienę patikrą „GitHub“. Programa naujinius diegia „macOS“ ir „Linux“ naudojant „AppImage“. Archyvą `tar.gz` atnaujinkite rankiniu būdu.
 
 „macOS“ ir „Windows“ atsisiuntimo failai pasirašyti skaitmeniniu parašu. „Apple“ savo notarizavimo paslauga patikrino programą ir disko atvaizdą. Jei naudojate X11, įdiekite `xdotool`. Jei naudojate „Omarchy“ su „Hyprland“, palikite aktyvų tik vieną ekraną. [Omarchy / Hyprland](../linux.md)
 
-[GNOME / Wayland · Kompiliavimas iš pirminio kodo](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
 ## Demonstracija
 
@@ -129,8 +129,8 @@ Ilgesni prašymai priklauso nuo modelio. Naudokite daugiakalbį "Whisper", kai j
 | Gemini Live · Google AI Studio | Ištraukite garso ir ekrano atnaujinimus naudojant žemiau pateiktą numatomą modelį. `gemini-4-live` · [Google Gemini API raktas](https://aistudio.google.com/apikey) |
 | Gemini Live · OpenRouter | Ištraukia garso ir ekrano atnaujinimus per "OpenRouter". Svarbu pasiekti raktą realiu laiku. Šiuo metu jis yra alfa. `google/gemini-3.8-live` · [OpenRouter API raktas](https://openrouter.ai/settings/keys) |
 | OpenAI API · Realtime | Ištraukia garso ir siunčia ekraną, kai prasideda kalbėtis, kartu su nauju paveikslu, jei ekranas pasikeičia. Naudokite OpenAI API raktą su realiu laiku prieiga. Ši sąskaita apmokestinama atskirai nuo ChatGPT. `gpt-realtime-2.1` · [GPT-Realtime-2.1 mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) |
-| Vercel AI Gateway | Prireikus siunčia tekstą ir ekrano kopiją. Balso komandoms naudokite vietinį „Whisper“. Numatytajam modeliui taikomas aukštesnis tarifas. `google/gemini-4-neon-fast` · [Paslaugų API raktas](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
-| OpenRouter API | Siųsta tekstinį prašymą arba balso klipą su ekrano nuotrauka. Pasirinkite modelį, kuris palaiko vaizdus ir prietaisų skambučius, ir prieš naudodami kalbą patikrinkite, ar palaiko balsą. `google/gemini-4-neon` · [Modelo katalogas](https://openrouter.ai/models) |
+| Vercel AI Gateway | Prireikus siunčia tekstą ir ekrano kopiją. Balso komandoms naudokite vietinį „Whisper“. Numatytajam modeliui taikomas aukštesnis tarifas. `openai/gpt-6.1-terra` · [Paslaugų API raktas](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) |
+| OpenRouter API | Siųsta tekstinį prašymą arba balso klipą su ekrano nuotrauka. Pasirinkite modelį, kuris palaiko vaizdus ir prietaisų skambučius, ir prieš naudodami kalbą patikrinkite, ar palaiko balsą. `openai/gpt-6.1-terra` · [Modelo katalogas](https://openrouter.ai/models) |
 | Ollama | Naudojamas įrengtas vietinis regėjimo modelis. [Whisper](../local.md#add-voice-with-whisper) · [Ollama](https://ollama.com/) |
 | MonstarX Studio | Naudojasi šio kompiuterio "Studio" programoje įkrovtu matymo modeliu. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
 | MiniCPM Live | Mikrofono garsą ir ekrano vaizdą apdoroja kompiuteryje. Atsako tekstu be antro modelio ar API rakto. [MiniCPM Live](../local.md#minicpm-live) |

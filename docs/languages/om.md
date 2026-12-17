@@ -22,19 +22,19 @@
 
 ## Buufadhaa
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Sirna | Buufadhaa | Fe’uu |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | DMG banaatii Opensky gara **Applications** harkisaa. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | `Setup.exe` kaasaa. ZIP yoo filattan, galmee guutuu baasuun `Opensky.exe` banaa. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | [Meeshaalee deeskitooppii](../linux.md) fe’aa, faayila hiikaatii `./opensky` kaasaa. AppImage kaasuuf (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.8.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | DMG banaatii Opensky gara **Applications** harkisaa. |
+| Windows · x64 · 0.8.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | `Setup.exe` kaasaa. ZIP yoo filattan, galmee guutuu baasuun `Opensky.exe` banaa. |
+| Linux · x64 · 0.8.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | [Meeshaalee deeskitooppii](../linux.md) fe’aa, faayila hiikaatii `./opensky` kaasaa. AppImage kaasuuf (`chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`). |
 
 Paakeejjiin Mac fi Windows mallatteeffaman. Apple sagantaa Mac fi fakkii diskii mirkaneesse. X11 `xdotool` fayyadama. Omarchy irratti qajeelfama Hyprland hordofaa, barruu ol kaasuuf fi furtuu gabaabaa qindeessuuf. Hyprland iskiriinii hojii irra jiru tokko barbaada.
 
-[GNOME / Wayland · Koodii madda irraa ijaaruu](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Haaromsa **Settings → Preferences → Check for Updates** ykn bakka mallattoolee sirnaa keessaa ilaalaa. Yoo barbaaddan **Check GitHub daily for updates** banaa. Mac fi Linux AppImage haaromsa keessaa fe’uu danda’u. Paakeejjii tar.gz harkaan haaromsaa.
 
@@ -122,8 +122,8 @@ Agarsiisa keessatti Opensky Instax Mini 13 halluu roosii JB Hi-Fi irraa argate, 
 | ChatGPT · [Codex CLI](https://developers.openai.com/codex/cli/) | **Sign in** filadhaa ykn `codex login` kaasaa. Sagalee fi fakkii erga yeroo gabaabaa callistanii booda erga. Moodeela deeggaru irratti **Fast** fi **Ultrafast** yeroo eegumsaa 360 irraa 260 ms godhu, qooda Codex dabalataa fayyadamuu danda’u. Gaaffiin kufe kaffaltii APItti ofumaan hin ce’u. |
 | Gemini Live · [Google AI Studio](https://aistudio.google.com/apikey)<br>Gemini Live · [OpenRouter](https://openrouter.ai/settings/keys) | Yeroo dhaggeeffatu sagalee fi iskiriinii jalqabaa erga. `gemini-4-live` furtuu Google waliin ykn `google/gemini-3.8-live` furtuu OpenRouter hayyama realtime (alpha) waliin fayyadamaa. Barreeffama qofaan fakkiin yeroo barbaachisu ergamee deema. |
 | OpenAI API · Realtime | Furtuu OpenAI API addaa kan Realtime hayyamame fayyadamaa. Filannoon jalqabaa `gpt-realtime-2.1` dha. Ajaja gabaabaaf mini yaalaa. Yeroo dubbachuu jalqabdan fakkii erga, iskiriiniin yoo jijjiirame kan biraa erga. |
-| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Furtuu gateway galchaa, `google/gemini-4-neon-fast`, moodeela fakkii fi meeshaa fudhatu, ykn ID `provider/model` filadhaa. Fast gatii olaanaa qaba. Whisper sagalee kompiitara irratti barreessa. Vercel fi dhiyeessaan moodeelaa barreeffama fi fakkii barbaachisu argatu. |
-| [OpenRouter API](https://openrouter.ai/settings/keys) | Yoo jiraate `google/gemini-4-neon` jalqabatti filata. Moodeela fakkii fi meeshaalee fudhatu filadhaa. **Voice** kutaa sagalee fudhata. OpenRouter fi dhiyeessaan moodeelaa gaaffii argatu. |
+| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Furtuu gateway galchaa, `openai/gpt-6.1-terra`, moodeela fakkii fi meeshaa fudhatu, ykn ID `provider/model` filadhaa. Whisper sagalee kompiitara irratti barreessa. Vercel fi dhiyeessaan moodeelaa barreeffama fi fakkii barbaachisu argatu. |
+| [OpenRouter API](https://openrouter.ai/settings/keys) | Yoo jiraate `openai/gpt-6.1-terra` jalqabatti filata. Moodeela fakkii fi meeshaalee fudhatu filadhaa. **Voice** kutaa sagalee fudhata. OpenRouter fi dhiyeessaan moodeelaa gaaffii argatu. |
 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 

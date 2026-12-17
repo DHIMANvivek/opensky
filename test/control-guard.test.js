@@ -247,9 +247,14 @@ test("an approval applies once to the original target and cannot come from model
     assert(needsReview(step));
   assert(!needsReview({ action: "scroll", dy: 100 }));
 });
-test("action approval level is saved and defaults to every action", () => {
+test("action approval level is saved and never loosens by itself", () => {
   const prefs = { provider: "chatgpt", model: "vision", preferences: "" };
-  assert.equal(saveConfig({}, prefs, {}, {}).reviewMode, "all");
+  assert.equal(saveConfig({}, prefs, {}, {}).reviewMode, "matters");
+  // Someone who set up an earlier version keeps being asked every time.
+  assert.equal(
+    saveConfig({ onboarded: true }, prefs, {}, {}).reviewMode,
+    "all",
+  );
   for (const mode of reviewModes)
     assert.equal(
       saveConfig({}, { ...prefs, reviewMode: mode }, {}, {}).reviewMode,
@@ -289,7 +294,7 @@ test("a new connection or custom API root resets action approval", () => {
     reviewMode: "never",
   };
   saved = saveConfig(saved, custom, storage, {});
-  assert.equal(saved.reviewMode, "all");
+  assert.equal(saved.reviewMode, "matters");
   saved = saveConfig(saved, { ...custom, reviewMode: "never" }, storage, {});
   assert.equal(saved.reviewMode, "never");
   assert.equal(
@@ -302,12 +307,15 @@ test("a new connection or custom API root resets action approval", () => {
     storage,
     {},
   );
-  assert.equal(saved.reviewMode, "all");
+  assert.equal(saved.reviewMode, "matters");
   saved = saveConfig(saved, { ...chatgpt, reviewMode: "never" }, storage, {});
-  assert.equal(saved.reviewMode, "all");
+  assert.equal(saved.reviewMode, "matters");
   saved = saveConfig(saved, { ...chatgpt, reviewMode: "never" }, storage, {});
   assert.equal(saved.reviewMode, "never");
   saved = saveConfig(saved, custom, storage, {});
+  assert.equal(saved.reviewMode, "matters");
+  // Moving to another AI never turns off questions someone asked for.
+  saved = saveConfig(saved, { ...chatgpt, reviewMode: "all" }, storage, {});
   assert.equal(saved.reviewMode, "all");
 });
 test("action approval levels ask for the selected subset of actions", async () => {
@@ -413,6 +421,72 @@ test("no progress stops a dependent batch and blocks even a slightly shifted rep
   guard.reset();
   assert.equal(guard.unverified, false);
 });
+test("an unverified coordinate click cannot cross a rounding boundary to retry", async () => {
+  const { guard, events } = setup({ snapshot: () => view() });
+  const first = { ...click, x: 502, y: 502 };
+  await guard.observe("before");
+  await guard.before(first, noop);
+  await guard.after(first, false);
+  await guard.observe("before");
+  for (const point of [
+    { x: 503, y: 502 },
+    { x: 502, y: 503 },
+    { x: 498, y: 498 },
+  ]) {
+    await assert.rejects(
+      guard.before({ ...click, ...point }, noop),
+      /no visible effect/,
+    );
+  }
+  assert.deepEqual(events, ["ask"]);
+  await guard.before({ ...first, x: 507 }, noop);
+  assert.deepEqual(events, ["ask", "ask"]);
+});
+test("coordinate retry protection respects the gesture and ends with the command", async () => {
+  const { guard, events } = setup({ snapshot: () => view() });
+  await guard.observe("before");
+  await guard.before(click, noop);
+  await guard.after(click, false);
+  await guard.observe("before");
+  await guard.before({ ...click, action: "right_click" }, noop);
+  guard.reset();
+  await guard.observe("before");
+  await guard.before(click, noop);
+  assert.deepEqual(events, ["ask", "ask", "ask"]);
+});
+test("an unverified positionless click cannot repeat while the screen is unchanged", async () => {
+  const { guard, events } = setup({ snapshot: () => view() });
+  const bare = { action: "click" };
+  await guard.observe("before");
+  await guard.before(bare, noop);
+  await guard.after(bare, false);
+  await guard.observe("before");
+  await assert.rejects(guard.before(bare, noop), /no visible effect/);
+  assert.deepEqual(events, ["ask"]);
+  // A different gesture or a positioned click is still allowed.
+  await guard.before({ action: "right_click" }, noop);
+  assert.deepEqual(events, ["ask", "ask"]);
+});
+test("aborted or empty reads in before() never overwrite observation", async () => {
+  const { guard } = setup();
+  let release;
+  guard.read = () => new Promise((resolve) => (release = resolve));
+  const pending = guard.before({ action: "type", text: "hi" }, noop);
+  guard.reset();
+  await guard.observe("fresh-turn-2");
+  const turn2 = guard.observation;
+  release("stale-turn-1");
+  await assert.rejects(pending, { name: "AbortError" });
+  assert.equal(guard.observation, turn2);
+
+  const empty = setup().guard;
+  empty.read = async () => null;
+  await assert.rejects(
+    empty.before({ action: "type", text: "hi" }, noop),
+    /target changed/,
+  );
+  assert.equal(empty.observation, null);
+});
 test("a late screen update is sampled once without sending more input", async () => {
   const { guard, events } = setup({
     screen: ["before", "before", "after", "after", "next"],
@@ -423,6 +497,47 @@ test("a late screen update is sampled once without sending more input", async ()
   await guard.before(click, noop);
   assert.match(await guard.after(click, false), /screen changed/);
   assert.deepEqual(events, ["ask", "press", "ask", "press"]);
+});
+test("unrelated motion cannot confirm a click or unlock dependent input", async () => {
+  const { guard } = setup({ screen: ["before", "clock1", "clock2"] });
+  await guard.observe("before");
+  await guard.before(click, noop);
+  const samples = [];
+  guard.patchMatches = (baseline, current, step) => {
+    assert.equal(baseline, "before");
+    assert.equal(step, click);
+    samples.push(current);
+    return true;
+  };
+  assert.match(
+    await guard.after(click, true),
+    /near the click.*Remaining actions were skipped/,
+  );
+  assert.deepEqual(samples, ["clock1", "clock2"]);
+  assert.equal(guard.takeFrame(), "clock2");
+  assert.equal(guard.unverifiedClick, true);
+  await assert.rejects(
+    guard.before({ action: "press", text: "enter" }, noop),
+    /Waiting/,
+  );
+  guard.reset();
+  assert.equal(guard.unverifiedClick, false);
+});
+test("delayed local feedback counts and unrelated actions keep whole-frame checks", async () => {
+  const { guard } = setup({ screen: ["clock", "local", "scrolled"] });
+  guard.patchMatches = (baseline, current, step) => {
+    assert.equal(step, click);
+    return current === "clock";
+  };
+  await guard.observe("before");
+  assert.match(await guard.after(click, false), /screen changed/);
+  assert.equal(guard.takeFrame(), "local");
+  assert.equal(guard.unverified, false);
+  assert.match(
+    await guard.after({ action: "scroll", dy: 3 }, false),
+    /screen changed/,
+  );
+  assert.equal(guard.takeFrame(), "scrolled");
 });
 test("cancellation discards pending approval and verification", async () => {
   const { guard, events } = setup({

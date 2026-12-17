@@ -52,6 +52,10 @@ async function loadHyprMain(t, options = {}) {
     fs.rmSync(videosDir, { recursive: true, force: true });
   });
 
+  fs.writeFileSync(
+    path.join(userDir, "preferences.json"),
+    JSON.stringify({ provider: "gemini", onboarded: true }),
+  );
   const ipcMain = new EventEmitter();
   const handlers = new Map();
   ipcMain.handle = (name, fn) => handlers.set(name, fn);
@@ -62,6 +66,7 @@ async function loadHyprMain(t, options = {}) {
     whenReady: () => Promise.resolve(),
     getPreferredSystemLanguages: () => ["en-US"],
     getLocale: () => "en-US",
+    getVersion: () => "0.0.0",
     getPath: (name) => (name === "videos" ? videosDir : userDir),
     quit() {},
     exit() {},
@@ -153,15 +158,20 @@ async function loadHyprMain(t, options = {}) {
     { ...HDMI, focused: false },
     { ...DP3, focused: true },
   ];
+  let cursor = { x: 2200, y: 200 };
+  let dispatch = async () => {};
   const captures = [];
   const keys = [];
+  const pointer = [];
   const driver = realLinux.linux(
     { HYPRLAND_INSTANCE_SIGNATURE: "test", WAYLAND_DISPLAY: "wayland-1" },
     async (file, args, stdin) => {
       if (file === "hyprctl" && args[1] === "monitors")
         return Buffer.from(JSON.stringify(monitors));
       if (file === "hyprctl" && args[1] === "cursorpos")
-        return Buffer.from(JSON.stringify({ x: 2200, y: 200 }));
+        return Buffer.from(JSON.stringify(cursor));
+      if (file === "hyprctl") await dispatch(args[1]);
+      if (file === "wlrctl") pointer.push(args);
       if (file === "grim") {
         captures.push(args[1]);
         return Buffer.from("fake-png:" + args[1]);
@@ -244,12 +254,23 @@ async function loadHyprMain(t, options = {}) {
   stub("../app/updates", {
     Updates: class {
       schedule() {}
+      shouldTell() {}
+    },
+  });
+  stub("../app/presence", {
+    Presence: class {
+      apply() {}
+      refresh() {}
+      setToolTip() {}
     },
   });
   stub("../app/login", {
     Login: class {
       launchedAtLogin() {
         return false;
+      }
+      status() {
+        return {};
       }
     },
     LOGIN_FLAG: "--login",
@@ -265,6 +286,7 @@ async function loadHyprMain(t, options = {}) {
   stub("../app/linux", { ...realLinux, linux: () => driver });
   stub("../app/controls/platform", { platformAccess: () => ({ close() {} }) });
   stub("../app/providers", {
+    ...require("../app/providers"),
     takeProviderEnvironment: () => ({}),
     availableKey: () => "gemini",
     readKey: () => "synthetic-key",
@@ -305,11 +327,19 @@ async function loadHyprMain(t, options = {}) {
     ipcMain,
     handlers,
     captures,
+    event: { sender: bar.webContents },
     keys,
+    pointer,
     clients,
     uiEvents,
     videosDir,
     setMonitors: (next) => (monitors = next),
+    setCursor: (x, y) => (cursor = { x, y }),
+    setDispatch: (fn) => (dispatch = fn),
+    said: () =>
+      uiEvents
+        .filter(([, ch, kind]) => ch === "ui" && kind === "end")
+        .map(([, , , end]) => end.text ?? end.notice.text),
     setDisplays: (next) => (displays = next),
     setGetSources: (fn) => (getSources = fn),
     requestDisplayMedia: () =>
@@ -323,7 +353,7 @@ test("Hyprland live sharing stays pinned across focus changes, finish and show, 
   const env = await loadHyprMain(t);
 
   // Start live voice on focused DP-3.
-  await env.handlers.get("voice")();
+  await env.handlers.get("voice")(env.event);
   assert.equal(env.clients.length, 1);
   const live = env.clients[0];
 
@@ -361,7 +391,7 @@ test("Hyprland live sharing stays pinned across focus changes, finish and show, 
     { ...HDMI, focused: false },
     { ...DP3, focused: true },
   ]);
-  await env.handlers.get("voice")();
+  await env.handlers.get("voice")(env.event);
   assert.equal(env.clients.length, 2);
   const secondLive = env.clients[1];
   env.screen.emit("display-removed");
@@ -393,7 +423,7 @@ test("Hyprland recording rejects mismatched or missing displays, rechecks after 
   ]);
   env.setDisplays([DISPLAY_1, DISPLAY_2]);
   env.setGetSources(async () => [{ display_id: "1" }]);
-  await command(null, "record 1");
+  await command(env.event, "record 1");
   assert.equal(mediaRequests.at(-1).fresh, true);
   assert.deepEqual(granted.at(-1), {});
 
@@ -401,28 +431,27 @@ test("Hyprland recording rejects mismatched or missing displays, rechecks after 
   env.setDisplays([DISPLAY_1]);
   env.setGetSources(async () => [{ display_id: "1" }]);
   const beforeMedia = mediaRequests.length;
-  await command(null, "record 1");
+  await command(env.event, "record 1");
   assert.equal(mediaRequests.length, beforeMedia);
   assert(
-    env.uiEvents.some(
-      ([, ch, kind, msg]) =>
-        ch === "ui" &&
-        kind === "status" &&
-        /Can't verify the focused display on Hyprland/.test(msg),
-    ),
+    env
+      .said()
+      .some((text) =>
+        /Can't verify the focused display on Hyprland/.test(text),
+      ),
   );
   env.overlay.visible = false;
-  await command(null, "label Test");
+  await command(env.event, "label Test");
   assert.equal(env.overlay.visible, false);
 
   // 3. Selection cleared while getSources() is pending -> rechecked and denied.
   env.setDisplays([DISPLAY_1, DISPLAY_2]);
   const pending = Promise.withResolvers();
   env.setGetSources(() => pending.promise);
-  const recordPromise = command(null, "record 1");
+  const recordPromise = command(env.event, "record 1");
   await tick();
   await tick();
-  env.ipcMain.emit("stop");
+  env.ipcMain.emit("stop", env.event);
   pending.resolve([{ display_id: "2" }]);
   await recordPromise;
   assert.deepEqual(granted.at(-1), {});
@@ -433,7 +462,7 @@ test("Hyprland recording rejects mismatched or missing displays, rechecks after 
     { ...HDMI, focused: false },
     { ...DP3, focused: true },
   ]);
-  await command(null, "record 1");
+  await command(env.event, "record 1");
   assert.equal(mediaRequests.at(-1).fresh, true);
   assert.deepEqual(granted.at(-1), { video: { display_id: "2" } });
 
@@ -441,7 +470,7 @@ test("Hyprland recording rejects mismatched or missing displays, rechecks after 
     { ...HDMI, focused: true },
     { ...DP3, focused: false },
   ]);
-  await command(null, "record 1");
+  await command(env.event, "record 1");
   assert.equal(mediaRequests.at(-1).fresh, true);
   assert.deepEqual(granted.at(-1), { video: { display_id: "1" } });
 });
@@ -525,7 +554,7 @@ test("Hyprland refuses conflicting logical vs native displays for both review an
   ]);
 
   // Review path (model action calling approve -> shared()): must reject, never pass display 3.
-  await env.handlers.get("voice")();
+  await env.handlers.get("voice")(env.event);
   const { act } = env.clients[0].callbacks;
   await assert.rejects(
     act([{ action: "press", text: "enter" }], false),
@@ -536,14 +565,13 @@ test("Hyprland refuses conflicting logical vs native displays for both review an
 
   // Recording path (both media("record") shared() check and display media handler): must deny.
   assert.deepEqual(await env.requestDisplayMedia(), {});
-  await command(null, "record 1");
+  await command(env.event, "record 1");
   assert(
-    env.uiEvents.some(
-      ([, ch, kind, msg]) =>
-        ch === "ui" &&
-        kind === "status" &&
-        /Can't verify the focused display on Hyprland/.test(msg),
-    ),
+    env
+      .said()
+      .some((text) =>
+        /Can't verify the focused display on Hyprland/.test(text),
+      ),
   );
 });
 
@@ -559,7 +587,7 @@ test("Hyprland rechecks focused output before keyboard input and keeps the camer
     { ...HDMI, focused: false },
     { ...DP3, focused: true },
   ]);
-  await env.handlers.get("voice")();
+  await env.handlers.get("voice")(env.event);
   const live = env.clients[0];
 
   // Switch focus to HDMI-A-1 and submit a local Enter command:
@@ -568,13 +596,10 @@ test("Hyprland rechecks focused output before keyboard input and keeps the camer
     { ...HDMI, focused: true },
     { ...DP3, focused: false },
   ]);
-  await command(null, "press enter");
+  await command(env.event, "press enter");
   assert.deepEqual(env.keys, []);
   assert.equal(live.closed, false);
-  const lastStatus = env.uiEvents
-    .filter(([, ch, kind]) => ch === "ui" && kind === "status")
-    .at(-1)?.[3];
-  assert.match(lastStatus, /Paused · The focused display changed/);
+  assert.match(env.said().at(-1), /Paused · The focused display changed/);
   await live.callbacks.frame(true);
   assert.deepEqual(env.captures, ["DP-3"]);
 
@@ -583,7 +608,7 @@ test("Hyprland rechecks focused output before keyboard input and keeps the camer
     { ...HDMI, focused: false },
     { ...DP3, focused: false },
   ]);
-  await command(null, "type hello");
+  await command(env.event, "type hello");
   assert.deepEqual(env.keys, []);
   assert.equal(live.closed, false);
   await live.callbacks.frame(true);

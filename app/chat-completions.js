@@ -1,6 +1,6 @@
 const { conversation } = require("./conversation");
-const { Speech } = require("./speech");
-const { readMessage } = require("./chat-stream");
+const { Speech, noTranscript } = require("./speech");
+const { readMessage, IncompleteResponseError } = require("./chat-stream");
 const { instructions } = require("./realtime");
 const { tool, validate, LocalCommands } = require("./commands");
 
@@ -18,6 +18,42 @@ function desktopAsText(content) {
     return true;
   } catch {
     return false;
+  }
+}
+
+// A rejected request can quote the Authorization header, for example when the
+// key contains a line break. Match only known causes. Never show the raw error.
+function requestFailure(error) {
+  if (error?.name === "TimeoutError") return "{provider} timed out. Try again.";
+  if (error instanceof IncompleteResponseError)
+    return "The response from {provider} ended early. Check your connection.";
+  switch (error?.cause?.code) {
+    case "ENOTFOUND":
+    case "EAI_AGAIN":
+      return "Could not resolve {provider}. Check your network and DNS.";
+    case "ECONNREFUSED":
+      return "The {provider} connection was refused. Check your network or proxy settings.";
+    case "ENETUNREACH":
+    case "EHOSTUNREACH":
+    case "ENETDOWN":
+    case "ETIMEDOUT":
+    case "UND_ERR_CONNECT_TIMEOUT":
+      return "Could not reach {provider}. Check your network or proxy settings.";
+    case "CERT_NOT_YET_VALID":
+    case "CERT_HAS_EXPIRED":
+    case "CERT_REVOKED":
+    case "CERT_UNTRUSTED":
+    case "CERT_REJECTED":
+    case "CERT_SIGNATURE_FAILURE":
+    case "DEPTH_ZERO_SELF_SIGNED_CERT":
+    case "SELF_SIGNED_CERT_IN_CHAIN":
+    case "UNABLE_TO_GET_ISSUER_CERT":
+    case "UNABLE_TO_GET_ISSUER_CERT_LOCALLY":
+    case "UNABLE_TO_VERIFY_LEAF_SIGNATURE":
+    case "ERR_TLS_CERT_ALTNAME_INVALID":
+      return "Could not verify the {provider} server certificate. Check your device clock or contact your network administrator.";
+    default:
+      return "{provider} request failed. Check your network and API key.";
   }
 }
 
@@ -40,6 +76,7 @@ class ChatCompletions {
     );
   }
   audio(data) {
+    if (this.closed) return;
     this.speech.push(data);
   }
   async ask(text, audio, pending) {
@@ -55,8 +92,8 @@ class ChatCompletions {
         this.status("Transcribing locally…");
         text = await this.speech.transcript(audio, turn.signal, pending);
         if (turn.signal.aborted) return;
-        if (text) this.partial?.(text);
-        if (!text) return this.done("Listening…");
+        if (!text) return noTranscript(this);
+        this.partial?.(text);
         const workflow = this.workflow?.(text);
         if (workflow) {
           const result = await workflow;
@@ -128,24 +165,9 @@ class ChatCompletions {
             "Content-Type": "application/json",
             ...this.constructor.headers,
           },
-          body: JSON.stringify({
-            model: this.model,
-            ...(this.constructor.stream ? { stream: true } : {}),
-            messages,
-            tools: dialogue
-              ? undefined
-              : [
-                  {
-                    type: "function",
-                    function: {
-                      name: tool.name,
-                      description: tool.description,
-                      parameters: tool.parameters,
-                    },
-                  },
-                ],
-            ...this.options?.(),
-          }),
+          body: JSON.stringify(this.payload(messages, dialogue)),
+        }).catch((e) => {
+          throw Error(this.failure(e));
         });
         if (!res.ok)
           throw Error(
@@ -156,7 +178,7 @@ class ChatCompletions {
             }[res.status] ||
               label + " returned " + res.status + ". Check model availability.",
           );
-        const message = await readMessage(
+        const message = await this.read(
           res,
           requestSignal,
           (partial) => {
@@ -211,8 +233,36 @@ class ChatCompletions {
       }
       throw Error("Paused after 20 steps.");
     } catch (e) {
-      if (!turn.signal.aborted) this.fail(e.message);
+      if (turn.signal.aborted) return;
+      this.fail(
+        e?.name === "TimeoutError" || e instanceof IncompleteResponseError
+          ? this.failure(e)
+          : e.message,
+      );
     }
+  }
+  // Services with another request format replace these two.
+  payload(messages, dialogue) {
+    const { name, description, parameters } = tool;
+    return {
+      model: this.model,
+      ...(this.constructor.stream ? { stream: true } : {}),
+      messages,
+      tools: dialogue
+        ? undefined
+        : [{ type: "function", function: { name, description, parameters } }],
+      ...this.options?.(),
+    };
+  }
+  read(...args) {
+    return readMessage(...args);
+  }
+  failure(error) {
+    const text = requestFailure(error);
+    const values = { provider: this.constructor.label };
+    return (
+      this.tr?.(text, values) ?? text.replace("{provider}", values.provider)
+    );
   }
   interrupt() {
     this.turn?.abort();

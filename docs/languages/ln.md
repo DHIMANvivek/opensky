@@ -22,19 +22,19 @@
 
 ## Kozwa Opensky
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Sistɛmɛ | Kozwa Opensky | Kokɔtisa |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Fungolá DMG, bendá Opensky na **Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Bandisá `Setup.exe`. Mpo na ZIP, bimisé dosye mobimba, fungolá `Opensky.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Tyá [bisaleli ya biro](../linux.md), bimisé bafichye mpe bandisá `./opensky`. Mpo na kobandisa AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.8.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Fungolá DMG, bendá Opensky na **Applications**. |
+| Windows · x64 · 0.8.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Bandisá `Setup.exe`. Mpo na ZIP, bimisé dosye mobimba, fungolá `Opensky.exe`. |
+| Linux · x64 · 0.8.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | Tyá [bisaleli ya biro](../linux.md), bimisé bafichye mpe bandisá `./opensky`. Mpo na kobandisa AppImage (`chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`). |
 
 Bapakɛ ya Mac mpe Windows ezali na sinyatire. Apple endimi aplikasyo ya Mac na elilingi ya disiki. X11 esalelaka `xdotool`. Na Omarchy landá buku ya Hyprland mpo barre etikalaka likoló mpe mpo na banzela ya mokuse. Hyprland esɛngi ekran moko oyo ezali kosala.
 
-[GNOME / Wayland · Kotonga na code](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Luká mbongwana na **Settings → Preferences → Check for Updates** to na esika ya bilembo ya sistɛmɛ. Soki olingi, pelisá **Check GitHub daily for updates**. Na Mac mpe Linux AppImage, okoki kotya mbongwana na kati ya programɛ. Bongisá pake tar.gz na mabɔkɔ.
 
@@ -122,8 +122,8 @@ Na video Opensky ezwaki Instax Mini 13 ya langi ya roze na JB Hi-Fi, efungolaki 
 | ChatGPT · [Codex CLI](https://developers.openai.com/codex/cli/) | Poná **Sign in** to bandisá `codex login`. Ntango opemi, clip ya mongongo na elilingi etindami. Na bamodelɛ oyo endimaka, **Fast** mpe **Ultrafast** ekitisaka ntango ya kopema uta 360 kino 260 ms mpe ekoki kosalela ndambo monene ya ndelo ya Codex. Soki elongi te, efutisaka yo na API te. |
 | Gemini Live · [Google AI Studio](https://aistudio.google.com/apikey)<br>Gemini Live · [OpenRouter](https://openrouter.ai/settings/keys) | Etindaka mongongo mpe ekran ya liboso ntango eyokaka. Salelá `gemini-4-live` na fungola ya Google to `google/gemini-3.8-live` na fungola ya OpenRouter oyo endimi realtime (alpha). Na makomi, bililingi ekendaka ntango esengami. |
 | OpenAI API · Realtime | Salelá fungola mosusu ya OpenAI API oyo endimi Realtime. `gpt-realtime-2.1` nde ya liboso. Meká mini mpo na mitindo ya mokuse. Elilingi ekendaka ntango obandi koloba mpe lisusu soki ekran ebongwani. |
-| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Tyá fungola ya gateway. Poná `google/gemini-4-neon-fast`, modelɛ oyo ezwaka bililingi mpe bisaleli, to ID `provider/model`. Fast ezali na ntalo mingi. Whisper ekomaka mongongo na ordinatɛrɛ. Vercel mpe mopesi ya modelɛ bazwaka makomi mpe bililingi oyo esengami. |
-| [OpenRouter API](https://openrouter.ai/settings/keys) | `google/gemini-4-neon` nde ya liboso soki ezali. Poná modelɛ oyo ezwaka bililingi mpe bisaleli. **Voice** ezwaka clip ya mongongo. OpenRouter mpe mopesi ya modelɛ bazwaka lisɛngi. |
+| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Tyá fungola ya gateway. Poná `openai/gpt-6.1-terra`, modelɛ oyo ezwaka bililingi mpe bisaleli, to ID `provider/model`. Whisper ekomaka mongongo na ordinatɛrɛ. Vercel mpe mopesi ya modelɛ bazwaka makomi mpe bililingi oyo esengami. |
+| [OpenRouter API](https://openrouter.ai/settings/keys) | `openai/gpt-6.1-terra` nde ya liboso soki ezali. Poná modelɛ oyo ezwaka bililingi mpe bisaleli. **Voice** ezwaka clip ya mongongo. OpenRouter mpe mopesi ya modelɛ bazwaka lisɛngi. |
 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 

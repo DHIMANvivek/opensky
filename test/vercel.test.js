@@ -96,6 +96,21 @@ test("public catalog filters out text-only, batch and non-tool models without se
     assert.equal(init.headers, undefined);
     return json({
       data: [
+        null,
+        { ...model, id: 17 },
+        { ...model, id: "bad id" },
+        {
+          ...model,
+          id: "wrong-input",
+          modalities: { input: "image", output: ["text"] },
+        },
+        {
+          ...model,
+          id: "wrong-output",
+          modalities: { input: ["image"], output: "text" },
+        },
+        { ...model, id: "wrong-tools", supported_parameters: "tools" },
+        { ...model, id: "wrong-tags", tags: "tool-use" },
         { ...model, id: "a/vision-batch" },
         { ...model, id: "b/nontool", supported_parameters: [] },
         {
@@ -104,6 +119,7 @@ test("public catalog filters out text-only, batch and non-tool models without se
           modalities: { input: ["text"], output: ["text"] },
         },
         { ...model, id: "d/vision" },
+        { ...model, id: "broken", tags: {} },
         { ...model, id: "a/camera", supported_parameters: ["tools"] },
       ],
     });
@@ -128,7 +144,7 @@ test("Whisper gets the audio, the gateway gets text and one fresh image after ea
       assert(!options.body.includes("YXVkaW8="));
       assert(!options.body.includes("input_audio"));
       const { messages, model, tools } = JSON.parse(options.body);
-      assert.equal(model, "google/gemini-4-neon-fast");
+      assert.equal(model, "openai/gpt-6.1-terra");
       assert.equal(tools[0].function.name, "desktop");
       assert.equal(messages.at(-1).content[1].image_url.url, "screen" + frames);
       if (frames === 1) {

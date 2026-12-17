@@ -22,19 +22,19 @@
 
 ## Khoasolla
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Sistimi | Khoasolla | Ho kenya |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Bula DMG ’me u hulele Opensky ho **Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Qala `Setup.exe`. Ha u sebelisa ZIP, ntša foldara kaofela ’me u bule `Opensky.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Kenya [lisebelisoa tsa desktophong](../linux.md), ntša lifaele ’me u qale `./opensky`. Ho qala AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.8.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Bula DMG ’me u hulele Opensky ho **Applications**. |
+| Windows · x64 · 0.8.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Qala `Setup.exe`. Ha u sebelisa ZIP, ntša foldara kaofela ’me u bule `Opensky.exe`. |
+| Linux · x64 · 0.8.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | Kenya [lisebelisoa tsa desktophong](../linux.md), ntša lifaele ’me u qale `./opensky`. Ho qala AppImage (`chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`). |
 
 Liphutheloana tsa Mac le Windows li tekennoe. Apple e netefalitse lenaneo la Mac le setšoantšo sa diski. X11 e sebelisa `xdotool`. Ho Omarchy latela tataiso ea Hyprland bakeng sa bara e phaphametseng le likhaoletso. Hyprland e hloka skrine se le seng se sebetsang.
 
-[GNOME / Wayland · Haha ka khoutu](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Hlahloba lintlafatso ho **Settings → Preferences → Check for Updates** kapa tereing. Ha u batla, bulela **Check GitHub daily for updates**. Ho Mac le Linux AppImage, kenya lintlafatso ka har’a lenaneo. Ntlafatsa sephutheloana sa tar.gz ka letsoho.
 
@@ -122,8 +122,8 @@ Pontšong Opensky e fumane Instax Mini 13 e pinki ho JB Hi-Fi, ea bula maikutlo 
 | ChatGPT · [Codex CLI](https://developers.openai.com/codex/cli/) | Khetha **Sign in** kapa u sebelise `codex login`. Molumo le setšoantšo li romeloa ha u khefutsa. Ho mehlala e loketseng, **Fast** le **Ultrafast** li fokotsa khefu ho tloha ho 360 ho ea ho 260 ms ’me li ka sebelisa kabelo e khōloanyane ea Codex. Ho hlōleha ha ho fetole tefo ho API. |
 | Gemini Live · [Google AI Studio](https://aistudio.google.com/apikey)<br>Gemini Live · [OpenRouter](https://openrouter.ai/settings/keys) | E romela maekrofono le skrine se seholo nakong ea ho mamela. Sebelisa `gemini-4-live` ka senotlolo sa Google kapa `google/gemini-3.8-live` ka senotlolo sa OpenRouter se nang le realtime (alpha). Ka mongolo litšoantšo li romeloa ha li hlokahala. |
 | OpenAI API · Realtime | Sebelisa senotlolo se seng sa OpenAI API se nang le Realtime. Mohlala oa pele ke `gpt-realtime-2.1`. Leka mini bakeng sa litaelo tse khutšoanyane. Setšoantšo se romeloa qalong ea ho bua le hape haeba skrine se fetoha. |
-| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Kenya senotlolo sa gateway. Khetha `google/gemini-4-neon-fast` kapa mohlala oa litšoantšo le lisebelisoa, kapa ID ea `provider/model`. Fast e theko e phahameng. Whisper e fetola lentsoe hore e be mongolo k’homphieutheng. Vercel le mofani ba fumana mongolo le litšoantšo ha li hlokahala. |
-| [OpenRouter API](https://openrouter.ai/settings/keys) | Khetho ea pele ke `google/gemini-4-neon` ha e le teng. Khetha mohlala o amohelang litšoantšo le lisebelisoa. **Voice** e amohela karolo ea molumo. OpenRouter le mofani ba fumana kopo. |
+| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Kenya senotlolo sa gateway. Khetha `openai/gpt-6.1-terra` kapa mohlala oa litšoantšo le lisebelisoa, kapa ID ea `provider/model`. Whisper e fetola lentsoe hore e be mongolo k’homphieutheng. Vercel le mofani ba fumana mongolo le litšoantšo ha li hlokahala. |
+| [OpenRouter API](https://openrouter.ai/settings/keys) | Khetho ea pele ke `openai/gpt-6.1-terra` ha e le teng. Khetha mohlala o amohelang litšoantšo le lisebelisoa. **Voice** e amohela karolo ea molumo. OpenRouter le mofani ba fumana kopo. |
 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 

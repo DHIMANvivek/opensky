@@ -22,19 +22,19 @@
 
 ## Dhaunirodha
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Opensky 0.8.0](https://github.com/saadkamal/opensky/releases/tag/v0.8.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.8.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Sisitimu | Dhaunirodha | Kuisa |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Vhura DMG wokwevera Opensky mu **Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Mhanyisa `Setup.exe`. PaZIP buritsa forodha yose wovhura `Opensky.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Isa [maturusi edesktop](../linux.md), buritsa mafaira womhanyisa `./opensky`. Kumhanyisa AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.8.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-mac-arm64.zip) | Vhura DMG wokwevera Opensky mu **Applications**. |
+| Windows · x64 · 0.8.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-win-x64.zip) | Mhanyisa `Setup.exe`. PaZIP buritsa forodha yose wovhura `Opensky.exe`. |
+| Linux · x64 · 0.8.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.8.0/Opensky-0.8.0-linux-x64.tar.gz) | Isa [maturusi edesktop](../linux.md), buritsa mafaira womhanyisa `./opensky`. Kumhanyisa AppImage (`chmod +x Opensky-0.8.0-linux-x64.AppImage && ./Opensky-0.8.0-linux-x64.AppImage`). |
 
 Mapakeji eMac neWindows ane siginicha yedhijitari. Apple yakasimbisa app yeMac nemufananidzo wedhisiki. X11 inoshandisa `xdotool`. PaOmarchy tevera gwara reHyprland kuti bha riyangarare uye uise mapfupiso. Hyprland inoda chidzitiro chimwe chinoshanda.
 
-[GNOME / Wayland · Kuvaka nekodhi](../linux.md#gnome-on-wayland)
+[GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-**Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
+**Windows 0.8.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Tarisa zvitsva mu **Settings → Preferences → Check for Updates** kana mutireyi. Kana uchida, batidza **Check GitHub daily for updates**. PaMac neLinux AppImage unogona kuisa zvitsva uri muchirongwa. Gadziridza tar.gz nemaoko.
 
@@ -122,8 +122,8 @@ Muvhidhiyo Opensky yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura ongoro
 | ChatGPT · [Codex CLI](https://developers.openai.com/codex/cli/) | Sarudza **Sign in** kana shandisa `codex login`. Painzwa wambomira, inotumira chikamu chezwi nemufananidzo. Pamodhi dzinozvitsigira **Fast** ne **Ultrafast** zvinoderedza zororo kubva pa360 kusvika pa260 ms uye zvinogona kushandisa mugove mukuru weCodex. Kukundikana hakuchinjiri kubhadhara API. |
 | Gemini Live · [Google AI Studio](https://aistudio.google.com/apikey)<br>Gemini Live · [OpenRouter](https://openrouter.ai/settings/keys) | Inotumira inzwi nechidzitiro chikuru pakuteerera. Shandisa `gemini-4-live` nekiyi yeGoogle, kana `google/gemini-3.8-live` nekiyi yeOpenRouter ine realtime (alpha). Pakushandisa mashoko chete mifananidzo inotumirwa painodiwa. |
 | OpenAI API · Realtime | Shandisa kiyi yakasiyana yeOpenAI API ine Realtime. Sarudzo yokutanga i `gpt-realtime-2.1`. Edza mini pamirayiro mipfupi. Mufananidzo unotumirwa kana wotanga kutaura uye zvakare kana chidzitiro chachinja. |
-| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Isa kiyi yegateway, sarudza `google/gemini-4-neon-fast`, modhi ine mifananidzo nematurusi, kana ID ye `provider/model`. Fast inodhura. Whisper inonyora inzwi mukombiyuta. Vercel nemupi wemodhi vanogamuchira mashoko nemifananidzo inodiwa. |
-| [OpenRouter API](https://openrouter.ai/settings/keys) | Kana iripo inotanga ne `google/gemini-4-neon`. Sarudza modhi inogamuchira mifananidzo nematurusi. **Voice** inogamuchira chidimbu chezwi. OpenRouter nemupi vanogamuchira chikumbiro. |
+| [Vercel AI Gateway](https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys) | Isa kiyi yegateway, sarudza `openai/gpt-6.1-terra`, modhi ine mifananidzo nematurusi, kana ID ye `provider/model`. Whisper inonyora inzwi mukombiyuta. Vercel nemupi wemodhi vanogamuchira mashoko nemifananidzo inodiwa. |
+| [OpenRouter API](https://openrouter.ai/settings/keys) | Kana iripo inotanga ne `openai/gpt-6.1-terra`. Sarudza modhi inogamuchira mifananidzo nematurusi. **Voice** inogamuchira chidimbu chezwi. OpenRouter nemupi vanogamuchira chikumbiro. |
 
 `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 

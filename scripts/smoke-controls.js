@@ -9,6 +9,11 @@ const { translate } = require("../app/i18n");
 const { portalDisplay } = require("../app/gnome");
 
 module.exports = async function checkControls(bar) {
+  const isolated = (window) =>
+    window.webContents.executeJavaScript(
+      "typeof require === 'undefined' && typeof process === 'undefined' && typeof ipcRenderer === 'undefined'",
+    );
+  assert(await isolated(bar), "The bar must not expose Node or raw IPC");
   const step = { action: "click", x: 500, y: 500 };
   const image = (value) =>
     nativeImage
@@ -40,7 +45,7 @@ module.exports = async function checkControls(bar) {
     const visibility = [];
     const approval = approve(
       { ...request, signal: controller.signal },
-      (text) => (allow ? translate("zh-Hans", text) : text),
+      (text, values) => translate(allow ? "zh-Hans" : "en", text, values),
       {
         ...(allow ? { display, globalKeys: false, locale: "zh-Hans" } : {}),
         onVisible: (visible) => visibility.push(visible),
@@ -60,6 +65,10 @@ module.exports = async function checkControls(bar) {
       assert(result, "Approval panel closed before rendering");
       const panel = BrowserWindow.fromWebContents(result[0].sender);
       assert(panel?.webContents.getURL().endsWith("/review.html"));
+      assert(
+        await isolated(panel),
+        "The review must not expose Node or raw IPC",
+      );
       if (!panel.isVisible()) {
         await once(panel, "show", { signal }).catch((error) => {
           throw Error("Approval panel rendered but stayed hidden", {
@@ -72,24 +81,24 @@ module.exports = async function checkControls(bar) {
       if (allow) {
         const area = selected.workArea;
         assert(
-          Math.abs(panel.getBounds().x - (area.x + area.width / 2 - 199)) <= 1,
+          Math.abs(panel.getBounds().x - (area.x + area.width / 2 - 176)) <= 1,
         );
         assert.equal(
           await panel.webContents.executeJavaScript(
-            'document.documentElement.lang === "zh-Hans" && document.getElementById("title").textContent === "确认此操作"',
+            'document.documentElement.lang === "zh-Hans" && document.getElementById("title").textContent.startsWith("点按")',
           ),
           true,
         );
         assert.equal(
           await panel.webContents.executeJavaScript(
-            'document.getElementById("shortcut").textContent === "" && !document.getElementById("note").textContent.includes("Esc")',
+            '!document.getElementById("how").textContent.includes("Esc")',
           ),
           true,
         );
       }
       assert.equal(
         await panel.webContents.executeJavaScript(
-          '!!(document.getElementById("preview").naturalWidth && document.getElementById("details").textContent.includes("#2 · Test button") && !window.sky)',
+          '!!(document.getElementById("preview").naturalWidth && document.getElementById("details").textContent !== undefined && document.getElementById("title").textContent.includes("2 · Test button") && !window.sky)',
         ),
         true,
       );
@@ -109,17 +118,28 @@ module.exports = async function checkControls(bar) {
         { sender: bar.webContents, senderFrame: bar.webContents.mainFrame },
         true,
       );
+      ipcMain.emit(
+        "opensky:review",
+        { sender: panel.webContents, senderFrame: bar.webContents.mainFrame },
+        true,
+      );
       await wait(30);
       assert(reviewing());
       if (allow) {
-        ipcMain.emit(
-          "opensky:review",
-          {
-            sender: panel.webContents,
-            senderFrame: panel.webContents.mainFrame,
-          },
-          true,
-        );
+        const press = () =>
+          ipcMain.emit(
+            "opensky:review",
+            {
+              sender: panel.webContents,
+              senderFrame: panel.webContents.mainFrame,
+            },
+            true,
+          );
+        // A click already on its way when the question appeared doesn't count.
+        press();
+        assert(reviewing());
+        await wait(400);
+        press();
       } else controller.abort();
       assert.equal(await approval, allow);
       assert.equal(reviewing(), false);

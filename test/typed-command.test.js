@@ -1,11 +1,15 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
 const { EventEmitter } = require("node:events");
 const { setImmediate: tick } = require("node:timers/promises");
 
 function loadCommand(t, Client, driver = {}, cursor) {
   const ipcMain = new EventEmitter();
   ipcMain.handle = () => {};
+  if (driver.gnome) t.after(() => ipcMain.emit("stop", {}));
   // Load the real command handler with no desktop, credentials, or provider.
   function stub(name, exports) {
     const id = require.resolve(name);
@@ -18,7 +22,14 @@ function loadCommand(t, Client, driver = {}, cursor) {
   }
   stub("electron", {
     ipcMain,
-    app: { requestSingleInstanceLock: () => false, quit() {}, on() {} },
+    app: {
+      commandLine: { appendSwitch() {} },
+      relaunch() {},
+      exit() {},
+      requestSingleInstanceLock: () => false,
+      quit() {},
+      on() {},
+    },
     globalShortcut: { isRegistered: () => true, unregister() {} },
     screen: { getCursorScreenPoint: cursor },
   });
@@ -31,6 +42,7 @@ function loadCommand(t, Client, driver = {}, cursor) {
     availableKey: () => "chatgpt",
     readKey: () => "",
     modelSettings: () => ({}),
+    slots: {},
   });
   stub("../app/codex", { Subscription: Client });
   const main = require.resolve("../app/main");
@@ -59,9 +71,9 @@ test("a late typed command failure cannot stop its replacement", async (t) => {
     }
   }
   const command = loadCommand(t, Client);
-  const first = command(null, "Describe this picture");
+  const first = command({}, "Describe this picture");
   await tick();
-  const second = command(null, "Describe the other picture");
+  const second = command({}, "Describe the other picture");
   await tick();
   assert.equal(attempts.length, 2);
   attempts[0].reject(Error("stale"));
@@ -73,7 +85,7 @@ test("a late typed command failure cannot stop its replacement", async (t) => {
 
   // OpenAI Realtime interrupts synchronously at the start of ask().
   restartOnAsk = true;
-  const third = command(null, "Describe the last picture");
+  const third = command({}, "Describe the last picture");
   await tick();
   attempts[2].reject(Error("current after restart"));
   await third;
@@ -108,20 +120,54 @@ test("only a held Enter waits and takeover prevents dispatch", async (t) => {
   };
   const command = loadCommand(t, Client, driver, () => ({ x, y: 0 }));
   change = () => (active = "replacement-window");
-  await command(null, "Describe the first picture");
+  await command({}, "Describe the first picture");
   change = () => (x += 80);
-  await command(null, "Describe the second picture");
+  await command({}, "Describe the second picture");
   assert.deepEqual(checks, [false, true, false, true]);
   assert.deepEqual(attempts, []);
 
   change = () => (held = false);
-  await command(null, "Describe the third picture");
+  await command({}, "Describe the third picture");
   // A button submit may have no foreground window as the bar blurs.
   active = null;
-  await command(null, "Describe the fourth picture");
+  await command({}, "Describe the fourth picture");
   assert.deepEqual(checks, [false, true, false, true, false, false]);
   assert.deepEqual(attempts, [
     "Describe the third picture",
     "Describe the fourth picture",
   ]);
+});
+
+test("GNOME asks to share for workflow replay only", async (t) => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "workflows-"));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const file = path.join(directory, "workflows.json");
+  let requests = 0;
+  const driver = {
+    gnome: true,
+    ready: () => true,
+    async open() {
+      requests++;
+      throw Error("Sharing declined");
+    },
+  };
+  const command = loadCommand(t, null, driver);
+  const getPath = t.mock.fn(() => directory);
+  require("electron").app.getPath = getPath;
+  await command({}, 'save workflow demo ["scroll down"]');
+  await command({}, "Please list workflows");
+  await command({}, "delete workflow");
+  assert.equal(requests, 0);
+  assert.equal(getPath.mock.callCount(), 3);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file)), {
+    demo: ["scroll down"],
+  });
+
+  await command({}, "Run workflow demo");
+  assert.equal(requests, 1);
+  assert.equal(getPath.mock.callCount(), 3);
+
+  await command({}, "delete workflow demo");
+  assert.equal(requests, 1);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file)), {});
 });
