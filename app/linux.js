@@ -158,6 +158,9 @@ function hyprMonitor(monitors, pinnedName = null) {
   };
 }
 
+// The output in a label such as “DP-3” or “Dell U2414H (HDMI-A-1)”.
+const connectorOf = (label) =>
+  /(?:^|\()([A-Za-z]+(?:-[A-Z])?-\d+)\)?$/.exec(label || "")?.[1];
 function hyprDisplay(displays, monitor) {
   if (!monitor || !Array.isArray(displays) || displays.length === 0)
     return null;
@@ -201,6 +204,9 @@ function hyprDisplay(displays, monitor) {
   if (byBounds.length > 1 || byNative.length > 1) return null;
   const geometric = [...new Set([...byBounds, ...byNative])];
   if (geometric.length === 1) {
+    // A display can be replaced by another with the same bounds.
+    const connector = connectorOf(geometric[0].label);
+    if (connector && connector !== monitor.name) return null;
     if (byName.length > 0 && !byName.includes(geometric[0])) return null;
     return geometric[0];
   }

@@ -217,7 +217,9 @@ let config = {},
   shortcut,
   barReady = false,
   startedAtLogin = false,
-  hyprTarget = null;
+  hyprTarget = null,
+  // The epoch of a voice session that is still starting.
+  starting;
 const ui = (name, data) =>
   bar && !bar.isDestroyed() && bar.webContents.send("ui", name, data);
 // What the menu says while something happens.
@@ -303,6 +305,12 @@ const shared = () => {
 };
 const sameBounds = (a, b) =>
   ["x", "y", "width", "height"].every((k) => a[k] === b[k]);
+const inside = (bounds, { x, y }) =>
+  x >= bounds.x &&
+  y >= bounds.y &&
+  x < bounds.x + bounds.width &&
+  y < bounds.y + bounds.height;
+const leftDisplay = "Paused · The pointer left the shared display. Ask again.";
 async function verifyHyprFocus(token) {
   if (!driver.hypr) return;
   let focused;
@@ -871,10 +879,10 @@ handle("testAccess", async () => {
   if (driver.gnome) await testSharing();
   let frame;
   try {
-    if (driver.hypr) await hyprMonitor(!busy && !voice);
+    if (driver.hypr) await hyprMonitor(!busy && !voice && starting !== epoch);
     frame = await media("frame");
   } finally {
-    if (!busy && !voice) hyprTarget = null;
+    if (!busy && !voice && starting !== epoch) hyprTarget = null;
   }
   const image = nativeImage.createFromDataURL(frame);
   if (image.isEmpty()) throw Error("Opensky couldn’t see the screen.");
@@ -954,10 +962,10 @@ async function show() {
       const target = await wayland.target(signal).catch((error) => ({ error }));
       if (signal.aborted || bar.isDestroyed()) return;
       previous = target;
-    } else if (driver.hypr && !busy && !voice) {
+    } else if (driver.hypr && !busy && !voice && starting !== epoch) {
       const token = epoch;
       const selected = await driver.monitor().catch(() => null);
-      if (token !== epoch || busy || voice) return;
+      if (token !== epoch || busy || voice || starting === epoch) return;
       if (bar.isDestroyed()) return;
       if (selected) {
         hyprTarget = selected;
@@ -1322,6 +1330,15 @@ async function execute(steps, localOnly, resolveStep) {
       throw Error("Paused · You took control");
     return current;
   };
+  // The small movement allowed while acting can cross onto a display that
+  // was never shared, so ask where the pointer really is. Built-in commands
+  // act wherever it is, as before.
+  const checkPointer = async () => {
+    const current = await check();
+    if (driver.hypr && !localOnly && !inside(bounds, current))
+      throw Error(tr(leftDisplay));
+    return current;
+  };
   for (const [index, step] of steps.entries()) {
     let s = step;
     if (resolveStep) {
@@ -1346,12 +1363,16 @@ async function execute(steps, localOnly, resolveStep) {
         y = ((last.y - bounds.y) * 1000) / bounds.height;
       if (!(x >= 0 && y >= 0 && x < 1000 && y < 1000))
         throw Error(
-          compositor
-            ? "Pointer outside the active display."
-            : "Pointer outside the primary display.",
+          driver.hypr
+            ? tr(leftDisplay)
+            : compositor
+              ? "Pointer outside the active display."
+              : "Pointer outside the primary display.",
         );
       s = { ...s, x, y };
     }
+    // Don't ask someone to approve a scroll that can't be allowed.
+    if (a === "scroll" && s.x == null) await checkPointer();
     // Bind each key step before review. An earlier click may legitimately
     // select a window, but approval must never transfer to another one.
     const target =
@@ -1474,6 +1495,7 @@ async function execute(steps, localOnly, resolveStep) {
         const current = await check();
         if (process.platform === "win32")
           alignWindowsPointer(last, current, screen, driver.move, mode);
+        if (driver.hypr) await checkPointer();
       }
       await driver.click(
         last,
@@ -1482,7 +1504,7 @@ async function execute(steps, localOnly, resolveStep) {
       );
     }
     if (a === "scroll") {
-      await check();
+      await checkPointer();
       await driver.scroll(s.dy);
     }
     if (a === "press") {
@@ -1771,8 +1793,12 @@ async function startListening(requested, automatic) {
   }
   if (requested !== epoch) return;
   const target = previous;
+  // Nothing is shared yet, but the display is already promised. Keep it through
+  // release(), or the first frame could show another one.
+  let pinned;
   if (driver.hypr) {
-    await hyprMonitor(true);
+    starting = requested;
+    pinned = await hyprMonitor(true);
     if (requested !== epoch) return;
   }
   try {
@@ -1782,6 +1808,12 @@ async function startListening(requested, automatic) {
     if (requested === epoch) throw e;
   }
   if (requested !== epoch) return;
+  if (driver.hypr) {
+    if (hyprTarget !== pinned) throw Error(tr("Display changed. Ask again."));
+    await hyprMonitor();
+    if (requested !== epoch) return;
+    starting = undefined;
+  }
   // Windows can leave the bar focused after blur and SetForegroundWindow.
   // Yield once before listening; a later refocus must still interrupt the turn.
   if (
@@ -2139,6 +2171,11 @@ else
             ? hyprTarget
             : null;
         if (compositor && !selected) return callback({});
+        // Electron can still describe a display that has just been replaced.
+        const shown = driver.hypr
+          ? hyprDisplay(screen.getAllDisplays(), selected)
+          : null;
+        if (driver.hypr && !shown) return callback({});
         try {
           const sources = await desktopCapturer.getSources({
             types: ["screen"],
@@ -2152,9 +2189,17 @@ else
             return callback(source ? { video: source } : {});
           }
           if (driver.hypr) {
+            const current = await driver.monitor(selected.name);
+            if (
+              token !== epoch ||
+              selected !== hyprTarget ||
+              !sameBounds(current, selected)
+            )
+              return callback({});
+            const displays = screen.getAllDisplays();
             const source =
-              selected === hyprTarget &&
-              hyprSource(sources, screen.getAllDisplays(), selected);
+              hyprDisplay(displays, selected)?.id === shown.id &&
+              hyprSource(sources, displays, selected);
             return callback(source ? { video: source } : {});
           }
           const video =
@@ -2251,7 +2296,7 @@ else
       if (bar.isDestroyed()) return;
       if (
         busy ||
-        (driver.hypr && voice) ||
+        (driver.hypr && (voice || starting === epoch)) ||
         reviewing() ||
         numbers.active ||
         numberedEpoch === epoch

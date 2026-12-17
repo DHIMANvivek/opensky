@@ -636,3 +636,143 @@ test("Hyprland rechecks focused output before keyboard input and keeps the camer
   await live.callbacks.frame(true);
   assert.deepEqual(env.captures.at(-1), "DP-3");
 });
+
+test("Hyprland voice stops when its display goes away while it is still starting", async (t) => {
+  const env = await loadHyprMain(t);
+  const only = [{ ...HDMI, focused: true }];
+  const both = [
+    { ...HDMI, focused: false },
+    { ...DP3, focused: true },
+  ];
+  // Hold release() at the point where nothing is marked busy or listening yet.
+  const start = async (change) => {
+    env.setMonitors(both);
+    env.bar.focus();
+    const reached = Promise.withResolvers(),
+      held = Promise.withResolvers();
+    env.setDispatch(() => {
+      reached.resolve();
+      return held.promise;
+    });
+    const started = env.handlers.get("voice")(env.event);
+    await reached.promise;
+    await change();
+    held.resolve();
+    const result = await started;
+    env.setDispatch(async () => {});
+    env.bar.blur();
+    return { result, live: env.clients.at(-1) };
+  };
+
+  // The event arrives in time.
+  const removed = await start(() => {
+    env.setMonitors(only);
+    env.screen.emit("display-removed");
+  });
+  assert.equal(removed.result, undefined);
+  assert.equal(removed.live.closed, true);
+
+  // The compositor already knows, but Electron hasn't said so yet.
+  const silent = await start(() => env.setMonitors(only));
+  assert.equal(silent.result, undefined);
+  assert.equal(silent.live.closed, true);
+  assert.deepEqual(env.captures, []);
+
+  // Showing the bar from another display meanwhile doesn't move the pin.
+  const moved = await start(async () => {
+    env.setMonitors([
+      { ...HDMI, focused: true },
+      { ...DP3, focused: false },
+    ]);
+    env.bar.blur();
+    env.app.emit("second-instance", {}, ["opensky"], "", {
+      waylandOnly: false,
+    });
+    await tick();
+  });
+  assert.equal(moved.live.closed, false);
+  await moved.live.callbacks.frame(true);
+  assert.deepEqual(env.captures, ["DP-3"]);
+});
+
+test("Hyprland sends no model click or scroll while the pointer is on another display", async (t) => {
+  let onApprove = async () => true;
+  const env = await loadHyprMain(t, {
+    onApprove: (...a) => onApprove(...a),
+  });
+  await env.handlers.get("voice")(env.event);
+  const live = env.clients[0];
+  const left = /Paused · The pointer left the shared display/;
+  const act = (step) => live.callbacks.act([step], false);
+
+  // A scroll without coordinates goes wherever the pointer is.
+  env.setCursor(100, 100);
+  await assert.rejects(act({ action: "scroll", dy: 3 }), left);
+  await assert.rejects(act({ action: "click" }), left);
+
+  // One pixel short of DP-3 is within the movement tolerance, not within DP-3.
+  env.setCursor(1920, 200);
+  env.setDispatch(async (expr) => {
+    if (expr.includes("cursor.move")) env.setCursor(1919, 200);
+  });
+  await assert.rejects(act({ action: "click", x: 0, y: 185 }), left);
+  env.setDispatch(async () => {});
+
+  // The same has to hold after someone has approved the click.
+  env.setCursor(1920, 200);
+  onApprove = async () => {
+    env.setCursor(1919, 200);
+    return true;
+  };
+  await assert.rejects(act({ action: "click" }), left);
+  assert.deepEqual(env.pointer, []);
+  assert.equal(live.closed, false);
+
+  // Back on the shared display both work.
+  onApprove = async () => true;
+  env.setCursor(2200, 200);
+  await act({ action: "scroll", dy: 3 });
+  assert.deepEqual(
+    env.pointer.map(([, kind]) => kind),
+    ["scroll"],
+  );
+});
+
+test("Hyprland never records a display that replaced the pinned one during enumeration", async (t) => {
+  const env = await loadHyprMain(t);
+  const both = [
+    { ...HDMI, x: -1920, focused: false },
+    { ...DP3, focused: true },
+  ];
+  const grant = async (change) => {
+    env.setMonitors(both);
+    env.setDisplays([DISPLAY_2]);
+    await env.handlers.get("voice")(env.event);
+    const pending = Promise.withResolvers();
+    env.setGetSources(() => pending.promise);
+    const request = env.requestDisplayMedia();
+    await tick();
+    change();
+    pending.resolve([{ display_id: "2" }, { display_id: "3" }]);
+    const result = await request;
+    env.ipcMain.emit("stop", env.event);
+    return result;
+  };
+  const replaced = { ...DP3, name: "HDMI-A-1", focused: true };
+  const label = "Dell Inc. DELL U2414H (HDMI-A-1)";
+
+  assert.deepEqual(await grant(() => {}), { video: { display_id: "2" } });
+  // Hyprland has the new display. Electron still describes the old one.
+  assert.deepEqual(await grant(() => env.setMonitors([replaced])), {});
+  // Electron has the new display under the old or a new ID.
+  for (const id of [2, 3])
+    assert.deepEqual(
+      await grant(() => env.setDisplays([{ ...DISPLAY_2, id, label }])),
+      {},
+    );
+  assert.deepEqual(
+    await grant(() => env.setDisplays([{ ...DISPLAY_2, id: 3, label: "" }])),
+    {},
+  );
+  assert.deepEqual(await grant(() => env.ipcMain.emit("stop", env.event)), {});
+});
