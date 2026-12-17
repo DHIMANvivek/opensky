@@ -263,7 +263,7 @@ const updates = new Updates({
   busy: () => busy || voice,
   beforeRestart: () => stop(),
   progress: (text) => {
-    tray?.setToolTip(text || (voice ? listeningTip() : "Opensky"));
+    tray?.setToolTip(text || (voice ? listeningTip() : "Aviator"));
     ui("updateProgress", text);
   },
 });
@@ -459,7 +459,7 @@ function stop(message = "") {
   view = undefined;
   voice = busy = false;
   visibility?.restore();
-  tray?.setToolTip("Opensky");
+  tray?.setToolTip("Aviator");
   globalShortcut.unregister("Escape");
   ui("reset");
   status(message);
@@ -467,8 +467,8 @@ function stop(message = "") {
 }
 function listeningTip() {
   return liveModels[provider()] || provider() === "minicpm"
-    ? tr("Opensky · Sharing screen and microphone")
-    : tr("Opensky · Listening");
+    ? tr("Aviator · Sharing screen and microphone")
+    : tr("Aviator · Listening");
 }
 function finish(message) {
   request = null;
@@ -477,7 +477,7 @@ function finish(message) {
     message = tr("No visible change. Check the result before continuing.");
   guard.reset();
   visibility?.restore();
-  tray?.setToolTip(voice ? listeningTip() : "Opensky");
+  tray?.setToolTip(voice ? listeningTip() : "Aviator");
   disarm();
   busy = false;
   if (driver.hypr) holdPointer(300);
@@ -807,7 +807,7 @@ async function execute(steps, localOnly) {
       if (token !== epoch) return;
       const file = path.join(
         app.getPath("videos"),
-        "Opensky-" + Date.now() + ".webm",
+        "Aviator-" + Date.now() + ".webm",
       );
       await fs.promises.writeFile(file, Buffer.from(data));
       result = "Saved " + (localOnly ? file : path.basename(file));
@@ -1077,7 +1077,7 @@ function connect() {
   let settled;
   function prepare() {
     if (visibility.park()) {
-      tray.setToolTip(voice ? listeningTip() : tr("Opensky · Working"));
+      tray.setToolTip(voice ? listeningTip() : tr("Aviator · Working"));
       settled = delay(55);
     }
   }
@@ -1577,7 +1577,7 @@ else
     if (driver.hypr) {
       home = new BarHome({
         driver,
-        title: "Opensky",
+        title: "Aviator",
         place: config.barPlace,
         save: (barPlace) => {
           const next = { ...config, barPlace };
@@ -1615,14 +1615,14 @@ else
         .createFromPath(path.join(__dirname, "../assets/tray.png"))
         .resize({ width: 18, height: 18 }),
     );
-    tray.setToolTip("Opensky");
+    tray.setToolTip("Aviator");
     tray.setContextMenu(
       Menu.buildFromTemplate([
-        { label: tr("Show Opensky"), click: show },
+        { label: tr("Show Aviator"), click: show },
         { label: tr("Stop"), click: () => stop() },
         { label: tr("Check for Updates…"), click: () => updates.check() },
         { type: "separator" },
-        { label: tr("Quit Opensky"), click: () => app.quit() },
+        { label: tr("Quit Aviator"), click: () => app.quit() },
       ]),
     );
     tray.on("click", show);
